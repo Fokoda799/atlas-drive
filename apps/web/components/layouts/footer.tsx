@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Container } from "@/components/ui/container";
+import Image from "next/image";
 
 const NAV_LINKS = [
   { key: "cars", href: "cars", split: "/" },
@@ -28,9 +29,12 @@ export function Footer() {
       <Container className="flex flex-col gap-8 py-12 sm:flex-row sm:justify-between">
         {/* Brand */}
         <div className="max-w-xs">
-          <span className="text-lg font-bold text-secondary-foreground">
-            Atlas Drive
-          </span>
+          <Image 
+            src="/images/logo.png"
+            alt="atlas drive"
+            width={200}
+            height={100}
+          />
 
           <p className="mt-2 text-sm text-secondary-foreground/70">
             {t("description")}

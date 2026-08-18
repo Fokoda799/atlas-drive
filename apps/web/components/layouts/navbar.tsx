@@ -8,6 +8,7 @@ import { LanguageSwitcher } from "./language-switcher";
 import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -72,7 +73,12 @@ export function Navbar() {
             !glass ? "text-foreground" : "text-white"
           )}
         >
-          Atlas Drive
+          <Image 
+            src="/images/logo.png"
+            alt="atlas drive"
+            width={200}
+            height={100}
+          />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">

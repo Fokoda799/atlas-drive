@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 /**
  * A plain, directive-free component — no hooks, no server-only APIs.
@@ -32,16 +33,6 @@ export function DrivingCarAnimation({
 
   return (
     <div className={cn("flex flex-col items-center", className)}>
-      {/*
-        Two nested wrappers, on purpose:
-        - the outer one only ever flips the car for RTL (`rtl:-scale-x-100`)
-        - the inner one only ever runs the up/down "suspension bob"
-        A CSS animation's `transform` value replaces the element's whole
-        transform for every frame — it doesn't merge with a sibling
-        utility's transform. Putting the flip and the bob on the same
-        element would make the animation silently cancel the flip. Two
-        elements, two separate transforms, no fighting.
-      */}
       <div className={cn(car, "rtl:-scale-x-100")}>
         <div className="motion-safe:animate-[car-bob_1.4s_ease-in-out_infinite]">
           <svg
@@ -153,8 +144,12 @@ export function AppLoading({
       )}
     >
       <p className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-        {firstWord}
-        {restOfTitle && <span className="text-primary"> {restOfTitle}</span>}
+        {restOfTitle && <Image 
+                    src="/images/logo.png"
+                    alt="atlas drive"
+                    width={200}
+                    height={100}
+                  />}
       </p>
 
       <DrivingCarAnimation size="lg" />
