@@ -11,7 +11,7 @@ import { CheckCarAvailabilityDto } from './dto/check-car-availability.dto';
 import { CarStatus, Prisma, ReservationStatus } from '@prisma/client';
 import { PublicCarDto } from './dto/public-car.dto';
 import { UpdateCarDto } from './dto/update-car.dto';
-import { CloudinaryService } from 'src/cloudinary/cloudinary.service';
+import { CloudinaryService } from '../cloudinary/cloudinary.service';
 import { CreateCarImageDto } from './dto/creat-car-image.dto';
 import { UpdateCarImageDto } from './dto/update-car-image.dto';
 import { CarSort, GetCarsDto } from './dto/get-cars.dto';

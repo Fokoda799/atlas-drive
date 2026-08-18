@@ -2,11 +2,11 @@ import { Module } from '@nestjs/common';
 
 import { ReservationsService } from './reservations.service';
 import { ReservationsController } from './reservations.controller';
-import { AuthModule } from 'src/auth/auth.module';
-import { PricingModule } from 'src/pricing/pricing.module';
-import { CarsModule } from 'src/cars/cars.module';
+import { AuthModule } from '../auth/auth.module';
+import { PricingModule } from '../pricing/pricing.module';
+import { CarsModule } from '../cars/cars.module';
 import { JwtModule } from '@nestjs/jwt';
-import { PrismaModule } from 'src/prisma/prisma.module';
+import { PrismaModule } from '../prisma/prisma.module';
 import { ReservationStateService } from './reservation-state.service';
 
 @Module({

@@ -12,10 +12,10 @@ import { UseGuards } from '@nestjs/common';
 
 import { CreateCarDto } from './dto/create-car.dto';
 import { CarsService } from './cars.service';
-import { AccessTokenGuard } from 'src/auth/guards/access_token.guard';
-import { RolesGuard } from 'src/auth/guards/roles.guard';
+import { AccessTokenGuard } from '../auth/guards/access_token.guard';
+import { RolesGuard } from '../auth/guards/roles.guard';
 import { Role } from '@prisma/client/edge';
-import { Roles } from 'src/auth/decorators/roles.decorator';
+import { Roles } from '../auth/decorators/roles.decorator';
 import { UpdateCarDto } from './dto/update-car.dto';
 import { CheckCarAvailabilityDto } from './dto/check-car-availability.dto';
 import { CreateCarImageDto } from './dto/creat-car-image.dto';
