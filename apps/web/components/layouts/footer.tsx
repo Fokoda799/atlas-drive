@@ -15,8 +15,8 @@ const WHATSAPP_NUMBERS = [
     href: "https://wa.me/212712181985",
   },
   {
-    number: "+212 700000000",
-    href: "https://wa.me/212700000000",
+    number: "+212 645629694",
+    href: "https://wa.me/212645629694",
   },
 ];
 
