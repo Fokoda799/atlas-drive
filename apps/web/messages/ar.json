@@ -1,0 +1,283 @@
+{
+  "nav": {
+    "cars": "السيارات",
+    "howItWorks": "كيف يعمل",
+    "about": "من نحن",
+    "findCar": "ابحث عن سيارة",
+    "language": "اللغة",
+    "openMenu": "افتح القائمة",
+    "closeMenu": "أغلق القائمة"
+  },
+  "hero": {
+    "title": "اعثر على السيارة المناسبة لرحلتك",
+    "description": "اختر موقعك وتواريخ رحلتك وسنعرض لك السيارات المتاحة.",
+    "locationPlaceholder": "أدخل موقعك",
+    "pickupDate": "تاريخ الاستلام",
+    "returnDate": "تاريخ الإرجاع",
+    "stepTwo": "الخطوة 2",
+    "selectDates": "اختر تاريخ الاستلام والمغادرة",
+    "selectPickupDate": "اختر تاريخ الاستلام",
+    "selectReturnDate": "اختر تاريخ الإرجاع",
+    "searchButton": "ابحث عن سيارة",
+    "matchingLocations": "المواقع المطابقة",
+    "popularLocations": "المواقع الشائعة",
+    "noMatchingLocations": "لا توجد مواقع مطابقة",
+    "dateError": "يجب أن يكون وقت الإرجاع بعد وقت الاستلام.",
+    "pickupLocationLabel": "مكان الاستلام",
+    "selectDate": "اختر التاريخ", "selectTime": "اختر الوقت", "timeInterval": "متاح كل 30 دقيقة", "close": "إغلاق", "previousMonth": "الشهر السابق", "nextMonth": "الشهر التالي",
+    "pickup": "الاستلام",
+    "return": "الإرجاع",
+    "chooseDateAndTime": "اختر التاريخ والوقت",
+    "closeDatePicker": "إغلاق محدد التاريخ"
+  },
+  "trustStrip": {
+    "flexible": "أماكن استلام مرنة",
+    "transparent": "أسعار شفافة",
+    "easy": "حجز سهل",
+    "local": "دعم محلي"
+  },
+  "fleet": {
+    "label": "أسطولنا",
+    "title": "اختر سيارتك",
+    "description": "اكتشف مجموعتنا من السيارات المريحة والموثوقة لجميع أنواع الرحلات.",
+    "viewCar": "عرض السيارة",
+    "viewAll": "عرض جميع السيارات",
+    "available": "متاحة",
+    "unavailable": "غير متاحة",
+    "perDay": "/ اليوم",
+    "petrol": "بنزين",
+    "diesel": "ديزل",
+    "hybrid": "هجينة",
+    "electric": "كهربائية",
+    "automatic": "أوتوماتيك",
+    "manual": "يدوية",
+    "seats": "{count} مقاعد",
+    "noImage": "لا توجد صورة"
+  },
+  "whyAtlasDrive": {
+    "title": "لماذا تختار Atlas Drive؟",
+    "features": {
+      "flexible": {
+        "title": "أماكن مرنة",
+        "description": "استلم سيارتك في المكان الذي يناسب رحلتك أفضل."
+      },
+      "transparent": {
+        "title": "أسعار شفافة",
+        "description": "اعرف سعر الإيجار اليومي قبل الحجز."
+      },
+      "simple": {
+        "title": "حجوزات سهلة",
+        "description": "اختر سيارتك وأرسل الحجز خلال دقائق."
+      },
+      "local": {
+        "title": "خدمة محلية",
+        "description": "احصل على دعم من فريق يعمل في المغرب."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "استأجر سيارة في ثلاث خطوات سهلة",
+    "steps": {
+      "one": {
+        "title": "اختر موقعك",
+        "description": "أخبرنا أين تريد السيارة."
+      },
+      "two": {
+        "title": "اختر سيارتك",
+        "description": "تصفح المركبات المناسبة لرحلتك."
+      },
+      "three": {
+        "title": "احجز سيارتك",
+        "description": "أرسل بياناتك وانتظر التأكيد."
+      }
+    }
+  },
+  "finalCta": {
+    "title": "هل أنت مستعد لبدء رحلتك؟",
+    "description": "ابحث عن سيارة تناسب خططك.",
+    "button": "تصفح السيارات"
+  },
+   "errors": {
+    "somethingWentWrong": "حدث خطأ ما",
+    "unexpectedError": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
+    "tryAgain": "حاول مرة أخرى",
+    "pageNotFound": "الصفحة غير موجودة",
+    "pageNotFoundDescription": "الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها.",
+    "backHome": "العودة إلى الرئيسية"
+  },
+  "cars": {
+    "title": "سياراتنا",
+    "loading": "جارٍ تحميل السيارات...",
+    "description": "تصفح أسطول Atlas Drive واعثر على السيارة المناسبة لرحلتك.",
+    "searchSummary": {
+      "pickupCity": "مكان الاستلام",
+      "pickup": "الاستلام",
+      "return": "الإرجاع",
+      "edit": "تعديل البحث",
+      "updateRentalDetails": "تعديل تفاصيل الإيجار",
+      "cancel": "إلغاء",
+      "applyChanges": "تطبيق التعديلات",
+      "close": "إغلاق"
+    },
+    "results": {
+      "available": "{count, plural, zero {لا توجد سيارات متاحة} one {سيارة واحدة متاحة} two {سيارتان متاحتان} few {# سيارات متاحة} many {# سيارة متاحة} other {# سيارة متاحة}}"
+    },
+    "filters": {
+      "title": "الفلاتر",
+      "brand": "الماركة",
+      "fuelType": "نوع الوقود",
+      "transmission": "ناقل الحركة",
+      "seats": "عدد المقاعد",
+      "minPrice": "أقل سعر (درهم)",
+      "maxPrice": "أعلى سعر (درهم)",
+      "clear": "مسح الفلاتر"
+    },
+    "sort": {
+      "label": "ترتيب حسب",
+      "recommended": "موصى به",
+      "priceLow": "السعر: من الأقل إلى الأعلى",
+      "priceHigh": "السعر: من الأعلى إلى الأقل",
+      "newest": "الأحدث"
+    },
+    "empty": {
+      "title": "لم يتم العثور على سيارات",
+      "description": "حاول تعديل الفلاتر أو مسحها لعرض المزيد من النتائج.",
+      "clear": "مسح الفلاتر"
+    },
+    "pagination": {
+      "previous": "السابق",
+      "next": "التالي",
+      "page": "صفحة {current} من {total}"
+    }
+  },
+  "carCard": {
+    "transmission": { "automatic": "أوتوماتيكي", "manual": "يدوي" },
+    "fuelType": { "petrol": "بنزين", "diesel": "ديزل", "hybrid": "هجين", "electric": "كهربائي" },
+    "seats": "{count, plural, zero {بدون مقاعد} one {مقعد واحد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}",
+    "perDay": "/ يوم",
+    "available": "متاح",
+    "unavailable": "غير متاح",
+    "viewCar": "عرض السيارة",
+    "noImage": "لا توجد صورة",
+    "reserve": "احجز"
+  },
+  "reservation": {
+    "title": "احجز سيارتك",
+    "loading": "جارٍ تحميل حجزك...",
+    "steps": {
+      "progressLabel": "خطوات الحجز",
+      "rentalDetails": "تفاصيل الإيجار",
+      "customerInfo": "معلوماتك",
+      "review": "المراجعة والتأكيد"
+    },
+    "rentalDetails": {
+      "location": "مكان الاستلام",
+      "changeLocation": "تغيير",
+      "pickupDate": "تاريخ ووقت الاستلام",
+      "returnDate": "تاريخ ووقت الإرجاع",
+      "dateError": "يجب أن يكون وقت الإرجاع بعد وقت الاستلام.",
+      "duration": "المدة (بالأيام)",
+      "pricePerDayLabel": "السعر لليوم",
+      "estimatedTotal": "المجموع التقديري",
+      "airConditioning": "تكييف الهواء",
+      "continue": "متابعة",
+      "checkingAvailability": "جارٍ التحقق من التوفر...",
+      "unavailable": "عذرًا، هذه السيارة لم تعد متاحة لهذه التواريخ.",
+      "unavailableFrom": "تصبح متاحة مجددًا ابتداءً من {date}."
+    },
+    "summary": {
+      "perDay": "/ يوم",
+      "location": "الموقع",
+      "pickup": "الاستلام",
+      "return": "الإرجاع",
+      "days": "{count, plural, zero {بدون أيام} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+      "total": "المجموع التقديري"
+    },
+    "customerForm": {
+      "fullName": "الاسم الكامل",
+      "fullNamePlaceholder": "أدخل اسمك الكامل",
+      "nameRequired": "يرجى إدخال اسمك الكامل.",
+      "phone": "رقم الهاتف",
+      "phonePlaceholder": "+212 6XX XXX XXX",
+      "phoneRequired": "يرجى إدخال رقم هاتفك.",
+      "phoneInvalid": "يرجى إدخال رقم هاتف صحيح.",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "you@example.com",
+      "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح.",
+      "notes": "ملاحظات إضافية",
+      "notesPlaceholder": "أي معلومات إضافية...",
+      "back": "رجوع",
+      "continue": "متابعة",
+      "pickupAddress": "عنوان الاستلام",
+      "pickupAddressPlaceholder": "أدخل عنوان الاستلام",
+      "pickupAddressInvalid": "يرجى إدخال عنوان استلام صحيح."
+    },
+    "review": {
+      "vehicleHeading": "السيارة",
+      "rentalHeading": "الإيجار",
+      "customerHeading": "معلوماتك",
+      "priceHeading": "السعر",
+      "location": "مكان الاستلام",
+      "pickup": "الاستلام",
+      "return": "الإرجاع",
+      "duration": "المدة",
+      "days": "{count, plural, zero {بدون أيام} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+      "name": "الاسم",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "pricePerDay": "السعر لليوم",
+      "total": "المجموع التقديري",
+      "disclaimer": "هذا طلب حجز. لن يتم تأكيد حجزك إلا بعد موافقة Atlas Drive عليه.",
+      "back": "رجوع",
+      "submit": "طلب الحجز",
+      "submitting": "جارٍ إرسال طلب الحجز..."
+    },
+    "success": {
+      "heading": "تم استلام طلب الحجز",
+      "message": "تم إرسال طلب حجزك بنجاح.",
+      "referenceLabel": "الرقم المرجعي",
+      "vehicleLabel": "السيارة",
+      "locationLabel": "مكان الاستلام",
+      "pickupLabel": "الاستلام",
+      "returnLabel": "الإرجاع",
+      "totalLabel": "المجموع التقديري",
+      "pendingNote": "طلبك الآن قيد انتظار التأكيد.",
+      "contact": "سوف نتواصل معك عبر الهاتف أو البريد الإلكتروني لتأكيد حجزك.",
+      "backToCars": "العودة إلى السيارات",
+      "viewReservation": "عرض الحجز"
+    },
+    "errors": {
+      "missingCarTitle": "السيارة غير موجودة",
+      "missingCarDescription": "لم نتمكن من العثور على السيارة التي تحاول حجزها.",
+      "invalidDatesTitle": "تواريخ غير صالحة",
+      "invalidDatesDescription": "تواريخ الاستلام والإرجاع غير صالحة. يرجى اختيار تواريخ جديدة.",
+      "unavailableTitle": "السيارة غير متاحة",
+      "unavailableDescription": "عذرًا، هذه السيارة لم تعد متاحة للتواريخ المحددة.",
+      "unavailableFrom": "تصبح متاحة مجددًا ابتداءً من {date}.",
+      "networkTitle": "مشكلة في الاتصال",
+      "networkDescription": "لم نتمكن من تحميل هذا الحجز. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+      "submitFailedTitle": "حدث خطأ ما",
+      "submitFailedDescription": "لم نتمكن من إرسال طلب حجزك. يرجى المحاولة مرة أخرى.",
+      "changeDates": "تغيير التواريخ",
+      "backToCars": "العودة إلى السيارات",
+      "tryAgain": "إعادة المحاولة"
+    }
+  },
+  "checkout": {
+    "secureCheckout": "دفع آمن",
+    "terms": "الشروط",
+    "privacy": "الخصوصية",
+    "copyright": "© {year} Atlas Drive. جميع الحقوق محفوظة."
+  },
+  "footer": {
+    "description": "كراء السيارات في جميع أنحاء المغرب.",
+    "navigation": "التنقل",
+    "cars": "السيارات",
+    "howItWorks": "كيف يعمل",
+    "about": "من نحن",
+    "contact": "اتصل بنا",
+    "legal": "معلومات قانونية",
+    "terms": "الشروط والأحكام",
+    "privacy": "سياسة الخصوصية"
+  }
+}

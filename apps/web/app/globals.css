@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-primary: #F59E0B;
+  --color-primary-foreground: #111827;
+  --color-secondary: #111827;
+  --color-secondary-foreground: #FFFFFF;
+
+  /* Surfaces */
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-foreground: #111827;
+  --color-muted: #F1F5F9;
+  --color-muted-foreground: #64748B;
+  --color-border: #E2E8F0;
+
+  /* Feedback */
+  --color-success: #16A34A;
+  --color-success-foreground: #FFFFFF;
+  --color-warning: #D97706;
+  --color-warning-foreground: #111827;
+  --color-destructive: #DC2626;
+  --color-destructive-foreground: #FFFFFF;
+
+  /* Shared radius scale — every primitive below pulls from this */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+
+@keyframes car-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes road-scroll {
+  from {
+    background-position-x: 0px;
+  }
+  to {
+    background-position-x: -32px;
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  scroll-behavior: smooth;
+}
+
+button {
+  cursor: pointer;
+}

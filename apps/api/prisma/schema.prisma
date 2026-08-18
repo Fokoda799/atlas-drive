@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  role          Role           @default(STAFF)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  refreshTokens RefreshToken[]
+
+  @@index([role])
+}
+
+model Car {
+  id                 String        @id @default(cuid())
+  registrationNumber String        @unique
+  brand              String
+  model              String
+  year               Int?
+  basePricePerDay    Decimal       @db.Decimal(10, 2)
+  markupRate         Decimal       @db.Decimal(5, 2)
+  transmission       Transmission
+  fuelType           FuelType
+  seats              Int
+  airConditioning    Boolean       @default(true)
+  currentMileage     Int?
+  status             CarStatus     @default(ACTIVE)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  images             CarImage[]
+  reservations       Reservation[]
+
+  @@index([status])
+  @@index([brand, model])
+}
+
+model CarImage {
+  id        String   @id @default(cuid())
+  carId     String
+  url       String
+  publicId  String
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  car       Car      @relation(fields: [carId], references: [id], onDelete: Cascade)
+
+  @@index([carId, position])
+}
+
+model Reservation {
+  id                  String            @id @default(cuid())
+  carId               String
+  customerName        String
+  customerPhone       String
+  customerEmail       String?
+  pickupAt            DateTime          @db.Timestamptz(3)
+  returnAt            DateTime          @db.Timestamptz(3)
+  basePricePerDay     Decimal           @db.Decimal(10, 2)
+  markupRate          Decimal           @db.Decimal(5, 2)
+  customerPricePerDay Decimal           @db.Decimal(10, 2)
+  rentalDays          Int
+  totalPrice          Decimal           @db.Decimal(10, 2)
+  status              ReservationStatus @default(PENDING)
+  customerNotes       String?
+  adminNotes          String?
+  rejectionReason     String?
+  cancellationReason  String?
+  lastContactedAt     DateTime?
+  contactAttempts     Int               @default(0)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  confirmedAt         DateTime?
+  rejectedAt          DateTime?
+  cancelledAt         DateTime?
+  expiresAt           DateTime?
+  pickupAddress       String?
+  pickupCity          String
+  car                 Car               @relation(fields: [carId], references: [id])
+
+  @@index([carId, pickupAt, returnAt])
+  @@index([carId, status])
+  @@index([status, createdAt])
+  @@index([customerPhone])
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum CarStatus {
+  ACTIVE
+  MAINTENANCE
+  HIDDEN
+}
+
+enum Transmission {
+  MANUAL
+  AUTOMATIC
+}
+
+enum FuelType {
+  PETROL
+  DIESEL
+  HYBRID
+  ELECTRIC
+}
+
+enum ReservationStatus {
+  PENDING
+  WAITING
+  CONFIRMED
+  REJECTED
+  CANCELLED
+  EXPIRED
+}

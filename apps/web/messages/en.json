@@ -1,0 +1,283 @@
+{
+  "nav": {
+    "cars": "Cars",
+    "howItWorks": "How it works",
+    "about": "About",
+    "findCar": "Find a car",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "title": "Find the right car for your trip",
+    "description": "Choose your location and dates, and we'll show you the cars available for your journey.",
+    "locationPlaceholder": "Pick-up location",
+    "pickupDate": "Pick-up date",
+    "returnDate": "Return date",
+    "stepTwo": "Step 2",
+    "selectDates": "Choose your pick-up and return dates",
+    "selectPickupDate": "Choose your pick-up date",
+    "selectReturnDate": "Choose your return date",
+    "searchButton": "Find available cars",
+    "matchingLocations": "Matching locations",
+    "popularLocations": "Popular locations",
+    "noMatchingLocations": "No matching locations",
+    "dateError": "Return time must be after pickup time.",
+    "pickupLocationLabel": "Pick-up location",
+    "selectDate": "Select a date", "selectTime": "Select a time", "timeInterval": "Available every 30 minutes", "close": "Close", "previousMonth": "Previous month", "nextMonth": "Next month",
+    "pickup": "Pick-up",
+    "return": "Return",
+    "chooseDateAndTime": "Choose date and time",
+    "closeDatePicker": "Close date picker"
+  },
+  "trustStrip": {
+    "flexible": "Flexible pickup locations",
+    "transparent": "Transparent pricing",
+    "easy": "Easy reservation",
+    "local": "Local support"
+  },
+  "fleet": {
+    "label": "Our fleet",
+    "title": "Choose your ride",
+    "description": "Explore our selection of comfortable and reliable vehicles for every kind of journey.",
+    "viewCar": "View car",
+    "viewAll": "View all cars",
+    "available": "Available",
+    "unavailable": "Unavailable",
+    "perDay": "/ day",
+    "petrol": "Petrol",
+    "diesel": "Diesel",
+    "hybrid": "Hybrid",
+    "electric": "Electric",
+    "automatic": "Automatic",
+    "manual": "Manual",
+    "seats": "{count} seats",
+    "noImage": "No image"
+  },
+  "whyAtlasDrive": {
+    "title": "Why choose Atlas Drive?",
+    "features": {
+      "flexible": {
+        "title": "Flexible locations",
+        "description": "Pick up your car where it works best for your trip."
+      },
+      "transparent": {
+        "title": "Transparent pricing",
+        "description": "Know the daily rental price before you reserve."
+      },
+      "simple": {
+        "title": "Simple reservations",
+        "description": "Choose your car and send your reservation in minutes."
+      },
+      "local": {
+        "title": "Local service",
+        "description": "Get support from a team operating in Morocco."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Rent a car in three simple steps",
+    "steps": {
+      "one": {
+        "title": "Choose your location",
+        "description": "Tell us where you want the car."
+      },
+      "two": {
+        "title": "Choose your car",
+        "description": "Browse vehicles that fit your trip."
+      },
+      "three": {
+        "title": "Reserve your car",
+        "description": "Send your details and wait for confirmation."
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Ready to start your trip?",
+    "description": "Find a car that fits your plans.",
+    "button": "Browse cars"
+  },
+  "errors": {
+    "somethingWentWrong": "Something went wrong",
+    "unexpectedError": "An unexpected error occurred. Please try again.",
+    "tryAgain": "Try again",
+    "pageNotFound": "Page not found",
+    "pageNotFoundDescription": "The page you're looking for doesn't exist or may have been moved.",
+    "backHome": "Back to home"
+  },
+  "cars": {
+    "title": "Our cars",
+    "loading": "Loading cars...",
+    "description": "Browse the Atlas Drive fleet and find the car that fits your trip.",
+    "searchSummary": {
+      "pickupCity": "Pick-up location",
+      "pickup": "Pickup",
+      "return": "Return",
+      "edit": "Edit search",
+      "updateRentalDetails": "Update your rental details",
+      "cancel": "Cancel",
+      "applyChanges": "Apply changes",
+      "close": "Close"
+    },
+    "results": {
+      "available": "{count, plural, =0 {No cars available} one {# car available} other {# cars available}}"
+    },
+    "filters": {
+      "title": "Filters",
+      "brand": "Brand",
+      "fuelType": "Fuel type",
+      "transmission": "Transmission",
+      "seats": "Seats",
+      "minPrice": "Minimum price (MAD)",
+      "maxPrice": "Maximum price (MAD)",
+      "clear": "Clear filters"
+    },
+    "sort": {
+      "label": "Sort by",
+      "recommended": "Recommended",
+      "priceLow": "Price: low to high",
+      "priceHigh": "Price: high to low",
+      "newest": "Newest"
+    },
+    "empty": {
+      "title": "No cars found",
+      "description": "Try adjusting or clearing your filters to see more results.",
+      "clear": "Clear filters"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {current} of {total}"
+    }
+  },
+  "carCard": {
+    "transmission": { "automatic": "Automatic", "manual": "Manual" },
+    "fuelType": { "petrol": "Petrol", "diesel": "Diesel", "hybrid": "Hybrid", "electric": "Electric" },
+    "seats": "{count, plural, one {# seat} other {# seats}}",
+    "perDay": "/ day",
+    "available": "Available",
+    "unavailable": "Unavailable",
+    "viewCar": "View car",
+    "noImage": "No image",
+    "reserve": "Reserve"
+  },
+  "reservation": {
+    "title": "Reserve your car",
+    "loading": "Loading your reservation...",
+    "steps": {
+      "progressLabel": "Reservation steps",
+      "rentalDetails": "Rental details",
+      "customerInfo": "Your information",
+      "review": "Review & confirm"
+    },
+    "rentalDetails": {
+      "location": "Pickup location",
+      "changeLocation": "Change",
+      "pickupDate": "Pickup date & time",
+      "returnDate": "Return date & time",
+      "dateError": "Return time must be after pickup time.",
+      "duration": "Duration (days)",
+      "pricePerDayLabel": "Price per day",
+      "estimatedTotal": "Estimated total",
+      "airConditioning": "Air conditioning",
+      "continue": "Continue",
+      "checkingAvailability": "Checking availability...",
+      "unavailable": "Sorry, this car is no longer available for these dates.",
+      "unavailableFrom": "It becomes available again from {date}."
+    },
+    "summary": {
+      "perDay": "/ day",
+      "location": "Location",
+      "pickup": "Pickup",
+      "return": "Return",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "total": "Estimated total"
+    },
+    "customerForm": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Enter your full name",
+      "nameRequired": "Please enter your full name.",
+      "phone": "Phone number",
+      "phonePlaceholder": "+212 6XX XXX XXX",
+      "phoneRequired": "Please enter your phone number.",
+      "phoneInvalid": "Please enter a valid phone number.",
+      "pickupAddress": "Pickup address",
+      "pickupAddressPlaceholder": "Enter your pickup address",
+      "pickupAddressInvalid": "Please enter a valid pickup address.",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "emailInvalid": "Please enter a valid email address.",
+      "notes": "Additional notes",
+      "notesPlaceholder": "Any additional information...",
+      "back": "Back",
+      "continue": "Continue"
+    },
+    "review": {
+      "vehicleHeading": "Vehicle",
+      "rentalHeading": "Rental",
+      "customerHeading": "Your information",
+      "priceHeading": "Price",
+      "location": "Pickup location",
+      "pickup": "Pickup",
+      "return": "Return",
+      "duration": "Duration",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "pricePerDay": "Price per day",
+      "total": "Estimated total",
+      "disclaimer": "This is a reservation request. Your booking is not confirmed until Atlas Drive confirms it.",
+      "back": "Back",
+      "submit": "Request reservation",
+      "submitting": "Submitting reservation..."
+    },
+    "success": {
+      "heading": "Reservation request received",
+      "message": "Your reservation request has been submitted successfully.",
+      "referenceLabel": "Reference",
+      "vehicleLabel": "Vehicle",
+      "locationLabel": "Pickup location",
+      "pickupLabel": "Pickup",
+      "returnLabel": "Return",
+      "totalLabel": "Estimated total",
+      "pendingNote": "Your request is currently pending confirmation.",
+      "contact": "We will contact you via phone or email to confirm your reservation.",
+      "backToCars": "Back to cars",
+      "viewReservation": "View reservation"
+    },
+    "errors": {
+      "missingCarTitle": "Car not found",
+      "missingCarDescription": "We couldn't find the car you're trying to reserve.",
+      "invalidDatesTitle": "Invalid dates",
+      "invalidDatesDescription": "Your pickup and return dates aren't valid. Please choose new dates.",
+      "unavailableTitle": "Car unavailable",
+      "unavailableDescription": "Sorry, this car is no longer available for the selected dates.",
+      "unavailableFrom": "It becomes available again from {date}.",
+      "networkTitle": "Connection problem",
+      "networkDescription": "We couldn't load this reservation. Please check your connection and try again.",
+      "submitFailedTitle": "Something went wrong",
+      "submitFailedDescription": "We couldn't submit your reservation request. Please try again.",
+      "changeDates": "Change dates",
+      "backToCars": "Back to cars",
+      "tryAgain": "Try again"
+    }
+  },
+  "checkout": {
+    "secureCheckout": "Secure checkout",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "copyright": "© {year} Atlas Drive. All rights reserved."
+  },
+  "footer": {
+    "description": "Car rental anywhere in Morocco.",
+    "navigation": "Navigation",
+    "cars": "Cars",
+    "howItWorks": "How it works",
+    "about": "About",
+    "contact": "Contact",
+    "legal": "Legal",
+    "terms": "Terms",
+    "privacy": "Privacy"
+  }
+}

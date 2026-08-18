@@ -1,0 +1,284 @@
+{
+  "nav": {
+    "cars": "Voitures",
+    "howItWorks": "Comment ça marche",
+    "about": "À propos",
+    "findCar": "Trouver une voiture",
+    "language": "Langue",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
+  "hero": {
+    "title": "Trouvez la voiture idéale pour votre voyage",
+    "description": "Choisissez votre lieu et vos dates pour découvrir les voitures disponibles pour votre trajet.",
+    "locationPlaceholder": "Lieu de prise en charge",
+    "pickupDate": "Date de prise en charge",
+    "returnDate": "Date de retour",
+    "stepTwo": "Étape 2",
+    "selectDates": "Choisissez vos dates de départ et de retour",
+    "selectPickupDate": "Choisissez votre date de prise en charge",
+    "selectReturnDate": "Choisissez votre date de retour",
+    "searchButton": "Rechercher des voitures disponibles",
+    "matchingLocations": "Lieux correspondants",
+    "popularLocations": "Lieux populaires",
+    "noMatchingLocations": "Aucun lieu correspondant",
+    "dateError": "L'heure de retour doit être postérieure à l'heure de départ.",
+    "pickupLocationLabel": "Lieu de prise en charge",
+    "pickup": "Départ",
+    "return": "Retour",
+    "chooseDateAndTime": "Choisir la date et l'heure",
+    "closeDatePicker": "Fermer le sélecteur de date"
+  },
+  "trustStrip": {
+    "flexible": "Points de retrait flexibles",
+    "transparent": "Tarification transparente",
+    "easy": "Réservation facile",
+    "local": "Support local"
+  },
+  "fleet": {
+    "label": "Notre flotte",
+    "title": "Choisissez votre voiture",
+    "description": "Découvrez notre sélection de véhicules confortables et fiables pour tous vos trajets.",
+    "viewCar": "Voir la voiture",
+    "viewAll": "Voir toutes les voitures",
+    "available": "Disponible",
+    "unavailable": "Indisponible",
+    "perDay": "/ jour",
+    "petrol": "Essence",
+    "diesel": "Diesel",
+    "hybrid": "Hybride",
+    "electric": "Électrique",
+    "automatic": "Automatique",
+    "manual": "Manuelle",
+    "seats": "{count} places",
+    "noImage": "Aucune image"
+  },
+  "whyAtlasDrive": {
+    "title": "Pourquoi choisir Atlas Drive ?",
+    "features": {
+      "flexible": {
+        "title": "Emplacements flexibles",
+        "description": "Récupérez votre voiture là où cela convient le mieux à votre voyage."
+      },
+      "transparent": {
+        "title": "Tarification transparente",
+        "description": "Connaissez le prix journalier avant de réserver."
+      },
+      "simple": {
+        "title": "Réservations simples",
+        "description": "Choisissez votre voiture et envoyez votre réservation en quelques minutes."
+      },
+      "local": {
+        "title": "Service local",
+        "description": "Bénéficiez du soutien d'une équipe basée au Maroc."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Louez une voiture en trois étapes simples",
+    "steps": {
+      "one": {
+        "title": "Choisissez votre lieu",
+        "description": "Indiquez-nous où vous souhaitez récupérer la voiture."
+      },
+      "two": {
+        "title": "Choisissez votre voiture",
+        "description": "Parcourez les véhicules qui correspondent à votre voyage."
+      },
+      "three": {
+        "title": "Réservez votre voiture",
+        "description": "Envoyez vos informations et attendez la confirmation."
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Prêt à commencer votre voyage ?",
+    "description": "Trouvez une voiture qui correspond à votre plan.",
+    "button": "Parcourir les voitures"
+  },
+  "errors": {
+    "somethingWentWrong": "Une erreur s'est produite",
+    "unexpectedError": "Une erreur inattendue s'est produite. Veuillez réessayer.",
+    "tryAgain": "Réessayer",
+    "pageNotFound": "Page introuvable",
+    "pageNotFoundDescription": "La page que vous recherchez n'existe pas ou a peut-être été déplacée.",
+    "backHome": "Retour à l'accueil"
+  },
+  "cars": {
+    "title": "Nos voitures",
+    "loading": "Chargement des voitures...",
+    "description": "Découvrez la flotte Atlas Drive et trouvez la voiture qui convient à votre voyage.",
+    "searchSummary": {
+      "pickupCity": "Lieu de prise en charge",
+      "pickup": "Prise en charge",
+      "return": "Retour",
+      "edit": "Modifier la recherche",
+      "updateRentalDetails": "Modifier vos détails de location",
+      "cancel": "Annuler",
+      "applyChanges": "Appliquer les modifications",
+      "close": "Fermer"
+    },
+    "results": {
+      "available": "{count, plural, =0 {Aucune voiture disponible} one {# voiture disponible} other {# voitures disponibles}}"
+    },
+    "filters": {
+      "title": "Filtres",
+      "brand": "Marque",
+      "fuelType": "Type de carburant",
+      "transmission": "Transmission",
+      "seats": "Places",
+      "minPrice": "Prix minimum (MAD)",
+      "maxPrice": "Prix maximum (MAD)",
+      "clear": "Effacer les filtres"
+    },
+    "sort": {
+      "label": "Trier par",
+      "recommended": "Recommandées",
+      "priceLow": "Prix : du moins cher au plus cher",
+      "priceHigh": "Prix : du plus cher au moins cher",
+      "newest": "Plus récentes"
+    },
+    "empty": {
+      "title": "Aucune voiture trouvée",
+      "description": "Essayez de modifier ou d'effacer vos filtres pour afficher davantage de résultats.",
+      "clear": "Effacer les filtres"
+    },
+    "pagination": {
+      "previous": "Précédent",
+      "next": "Suivant",
+      "page": "Page {current} sur {total}"
+    }
+  },
+  "carCard": {
+    "transmission": {
+      "automatic": "Automatique",
+      "manual": "Manuelle"
+    },
+    "fuelType": {
+      "petrol": "Essence",
+      "diesel": "Diesel",
+      "hybrid": "Hybride",
+      "electric": "Électrique"
+    },
+    "seats": "{count, plural, one {# place} other {# places}}",
+    "perDay": "/ jour",
+    "available": "Disponible",
+    "unavailable": "Indisponible",
+    "viewCar": "Voir la voiture",
+    "noImage": "Aucune image",
+    "reserve": "Réserver"
+  },
+  "reservation": {
+    "title": "Réservez votre voiture",
+    "loading": "Chargement de votre réservation...",
+    "steps": {
+      "progressLabel": "Étapes de la réservation",
+      "rentalDetails": "Détails de la location",
+      "customerInfo": "Vos informations",
+      "review": "Vérification et confirmation"
+    },
+    "rentalDetails": {
+      "location": "Lieu de prise en charge",
+      "changeLocation": "Modifier",
+      "pickupDate": "Date et heure de départ",
+      "returnDate": "Date et heure de retour",
+      "dateError": "L'heure de retour doit être postérieure à l'heure de départ.",
+      "duration": "Durée (jours)",
+      "pricePerDayLabel": "Prix par jour",
+      "estimatedTotal": "Total estimé",
+      "airConditioning": "Climatisation",
+      "continue": "Continuer",
+      "checkingAvailability": "Vérification de la disponibilité...",
+      "unavailable": "Désolé, cette voiture n'est plus disponible pour ces dates.",
+      "unavailableFrom": "Elle redevient disponible à partir du {date}."
+    },
+    "summary": {
+      "perDay": "/ jour",
+      "location": "Lieu",
+      "pickup": "Départ",
+      "return": "Retour",
+      "days": "{count, plural, one {# jour} other {# jours}}",
+      "total": "Total estimé"
+    },
+    "customerForm": {
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "Entrez votre nom complet",
+      "nameRequired": "Veuillez entrer votre nom complet.",
+      "phone": "Numéro de téléphone",
+      "phonePlaceholder": "+212 6XX XXX XXX",
+      "phoneRequired": "Veuillez entrer votre numéro de téléphone.",
+      "phoneInvalid": "Veuillez entrer un numéro de téléphone valide.",
+      "email": "E-mail",
+      "emailPlaceholder": "vous@exemple.com",
+      "emailInvalid": "Veuillez entrer une adresse e-mail valide.",
+      "notes": "Notes complémentaires",
+      "notesPlaceholder": "Toute information complémentaire...",
+      "back": "Retour",
+      "continue": "Continuer",
+      "pickupAddress": "Adresse de prise en charge",
+      "pickupAddressPlaceholder": "Entrez votre adresse de prise en charge",
+      "pickupAddressInvalid": "Veuillez entrer une adresse de prise en charge valide."
+    },
+    "review": {
+      "vehicleHeading": "Véhicule",
+      "rentalHeading": "Location",
+      "customerHeading": "Vos informations",
+      "priceHeading": "Prix",
+      "location": "Lieu de prise en charge",
+      "pickup": "Départ",
+      "return": "Retour",
+      "duration": "Durée",
+      "days": "{count, plural, one {# jour} other {# jours}}",
+      "name": "Nom",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "pricePerDay": "Prix par jour",
+      "total": "Total estimé",
+      "disclaimer": "Ceci est une demande de réservation. Votre réservation n'est pas confirmée tant qu'Atlas Drive ne l'a pas validée.",
+      "back": "Retour",
+      "submit": "Demander la réservation",
+      "submitting": "Envoi de la demande..."
+    },
+    "success": {
+      "heading": "Demande de réservation reçue",
+      "message": "Votre demande de réservation a été envoyée avec succès.",
+      "referenceLabel": "Référence",
+      "vehicleLabel": "Véhicule",
+      "locationLabel": "Lieu de prise en charge",
+      "pickupLabel": "Départ",
+      "returnLabel": "Retour",
+      "totalLabel": "Total estimé",
+      "pendingNote": "Votre demande est actuellement en attente de confirmation.",
+      "contact": "Nous vous contacterons par téléphone ou par e-mail pour confirmer votre réservation.",
+      "backToCars": "Retour aux voitures",
+      "viewReservation": "Voir la réservation"
+    },
+    "errors": {
+      "missingCarTitle": "Voiture introuvable",
+      "missingCarDescription": "Nous n'avons pas trouvé la voiture que vous essayez de réserver.",
+      "invalidDatesTitle": "Dates invalides",
+      "invalidDatesDescription": "Vos dates de départ et de retour ne sont pas valides. Veuillez choisir de nouvelles dates.",
+      "unavailableTitle": "Voiture indisponible",
+      "unavailableDescription": "Désolé, cette voiture n'est plus disponible pour les dates sélectionnées.",
+      "unavailableFrom": "Elle redevient disponible à partir du {date}.",
+      "networkTitle": "Problème de connexion",
+      "networkDescription": "Nous n'avons pas pu charger cette réservation. Vérifiez votre connexion et réessayez.",
+      "submitFailedTitle": "Une erreur est survenue",
+      "submitFailedDescription": "Nous n'avons pas pu envoyer votre demande de réservation. Veuillez réessayer.",
+      "changeDates": "Modifier les dates",
+      "backToCars": "Retour aux voitures",
+      "tryAgain": "Réessayer"
+    }
+  },
+  "footer": {
+    "description": "Location de voitures partout au Maroc.",
+    "navigation": "Navigation",
+    "cars": "Voitures",
+    "howItWorks": "Comment ça marche",
+    "about": "À propos",
+    "contact": "Contact",
+    "legal": "Informations légales",
+    "terms": "Conditions générales",
+    "privacy": "Politique de confidentialité"
+  }
+}
