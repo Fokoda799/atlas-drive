@@ -1,5 +1,5 @@
-import { apiFetch } from "@/lib/api/client";
-import { GetCarsParams, PublicCarDto, CarsResponse
+import { apiFetch } from "@/lib/api/api-fetch";
+import { GetCarsParams, PublicCarDto, CarsResponse, CreateCarPayload, UpdateCarPayload
 } from "@/lib/types";
 
 export async function getCars(searchParams: GetCarsParams = {}): Promise<CarsResponse> {
@@ -17,6 +17,7 @@ export async function getCars(searchParams: GetCarsParams = {}): Promise<CarsRes
     queryString ? `/cars?${queryString}` : "/cars",
     {
       cache: "no-store",
+      skipAuth: true,
     }
   );
 }
@@ -24,5 +25,39 @@ export async function getCars(searchParams: GetCarsParams = {}): Promise<CarsRes
 export async function getCarById(carId: string): Promise<PublicCarDto | null> {
   return apiFetch<PublicCarDto>(`/cars/${carId}`, {
     cache: "no-store",
+    skipAuth: true,
   }).then((response) => response.data);
+}
+
+export async function createCar(payload: CreateCarPayload): Promise<PublicCarDto> {
+  const response = await apiFetch<PublicCarDto>("/cars", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  return response.data;
+}
+
+export async function updateCar(id: string, payload: UpdateCarPayload): Promise<PublicCarDto> {
+  const response = await apiFetch<PublicCarDto>(`/cars/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+  return response.data;
+}
+
+export async function deleteCar(id: string): Promise<void> {
+  await apiFetch(`/cars/${id}`, { method: "DELETE" });
+}
+
+// Admin car listing reuses the public GetCarsParams/CarsResponse shapes —
+// GetCarsDto server-side has no `status` filter, so this can't scope to
+// e.g. only ACTIVE cars; every car the query matches comes back regardless
+// of status (same limitation noted in lib/api/dashboard.ts).
+export async function getCarsAdmin(params: GetCarsParams): Promise<CarsResponse> {
+  const query = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== "") query.set(key, String(value));
+  });
+  const response = await apiFetch<PublicCarDto[]>(`/cars?${query.toString()}`);
+  return { success: true, data: response.data, meta: response.meta };
 }

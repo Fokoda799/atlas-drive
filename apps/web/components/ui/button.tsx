@@ -9,6 +9,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;
+  asChild?: boolean;
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
@@ -27,11 +28,12 @@ const sizeStyles: Record<ButtonSize, string> = {
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { className, variant = "primary", size = "md", loading = false, disabled, children, ...props },
+    { className, variant = "primary", size = "md", loading = false, disabled, children, asChild, ...props },
     ref
   ) => {
     return (
       <button
+        { ...asChild ? { as: "span" } : {}}
         ref={ref}
         disabled={disabled || loading}
         aria-busy={loading}

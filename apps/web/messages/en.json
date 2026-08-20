@@ -159,7 +159,41 @@
     "unavailable": "Unavailable",
     "viewCar": "View car",
     "noImage": "No image",
-    "reserve": "Reserve"
+    "reserve": "Reserve",
+    "transmission_label": "Transmission",
+    "fuelType_label": "Fuel",
+    "seats_label": "Seats"
+  },
+  "carDetails": {
+    "specsHeading": "Specifications",
+    "specs": { "ac": "Air conditioning", "acYes": "Yes", "acNo": "No", "year": "Year" },
+    "gallery": {
+      "noImages": "No images available",
+      "previous": "Previous image",
+      "next": "Next image",
+      "viewImage": "View image {index}",
+      "imageAlt": "{alt} — photo {index}"
+    },
+    "availability": { "available": "Available", "unavailable": "Currently unavailable" },
+    "reservationCard": {
+      "day": "day",
+      "reserveCta": "Reserve this car",
+      "trustSecure": "Secure reservation request",
+      "trustFlexiblePickup": "Flexible pickup locations",
+      "trustSupport": "Local customer support"
+    },
+    "related": { "heading": "You may also like" },
+    "breadcrumb": { "home": "Home", "cars": "Cars" },
+    "notFound": {
+      "title": "Car not found",
+      "description": "This vehicle doesn't exist or may have been removed.",
+      "backToCars": "Back to cars"
+    },
+    "loadError": {
+      "title": "Unable to load this vehicle",
+      "description": "Something went wrong while loading this car. Please try again.",
+      "retry": "Try again"
+    }
   },
   "reservation": {
     "title": "Reserve your car",

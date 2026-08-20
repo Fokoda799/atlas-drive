@@ -127,3 +127,94 @@ export type CreateReservationPayload = ReservationFormData;
 export interface CreateReservationResult {
   referenceNumber: string;
 }
+
+
+export type Role = "ADMIN" | "STAFF";
+
+export interface CurrentUser {
+  id: string;
+  email: string | null;
+  name: string | null;
+  role: Role;
+}
+
+export interface LoginPayload {
+  email?: string;
+  name?: string;
+  password: string;
+}
+
+export interface AuthTokens {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export interface LoginResponse extends AuthTokens {
+  user: CurrentUser;
+}
+
+export type ReservationStatus = "PENDING" | "WAITING" | "CONFIRMED" | "REJECTED" | "CANCELLED" | "EXPIRED";
+export type CarStatus = "ACTIVE" | "MAINTENANCE" | "HIDDEN";
+
+export interface AdminReservationDto {
+  id: string;
+  carId: string;
+  car?: { id: string; brand: string; model: string };
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string | null;
+  pickupAt: string;
+  returnAt: string;
+  pickupCity: string;
+  pickupAddress: string | null;
+  rentalDays: number;
+  customerPricePerDay: string;
+  totalPrice: string;
+  status: ReservationStatus;
+  customerNotes: string | null;
+  adminNotes: string | null;
+  rejectionReason: string | null;
+  cancellationReason: string | null;
+  createdAt: string;
+  confirmedAt: string | null;
+  rejectedAt: string | null;
+  cancelledAt: string | null;
+}
+
+export interface ListReservationsParams {
+  page?: number;
+  limit?: number;
+  status?: ReservationStatus;
+}
+
+export interface PaginatedMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface RejectReservationPayload {
+  reason: string;
+}
+
+export interface CancelReservationPayload {
+  reason: string;
+}
+
+
+export interface CreateCarPayload {
+  registrationNumber: string;
+  brand: string;
+  model: string;
+  year: number;
+  basePricePerDay: number;
+  markupRate: number;
+  transmission: "MANUAL" | "AUTOMATIC";
+  fuelType: "PETROL" | "DIESEL" | "HYBRID" | "ELECTRIC";
+  seats: number;
+  airConditioning?: boolean;
+  currentMileage?: number;
+}
+
+export type UpdateCarPayload = Partial<Omit<CreateCarPayload, "registrationNumber">>;

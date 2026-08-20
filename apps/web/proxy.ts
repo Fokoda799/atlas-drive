@@ -4,12 +4,11 @@ import { routing } from "./i18n/routing";
 
 const intlMiddleware = createMiddleware(routing);
 
-// Country is only a sensible first-visit default. Explicit locale URLs and
-// the NEXT_LOCALE cookie set by the language switcher always take precedence.
 const ARABIC_COUNTRIES = new Set([
   "AE", "BH", "DJ", "DZ", "EG", "IQ", "JO", "KM", "KW", "LB", "LY",
   "MA", "MR", "OM", "PS", "QA", "SA", "SD", "SO", "SY", "TN", "YE",
 ]);
+
 const FRENCH_COUNTRIES = new Set([
   "BE", "BJ", "BF", "BI", "CA", "CD", "CF", "CG", "CH", "CI", "CM",
   "FR", "GA", "GF", "GN", "GP", "LU", "MC", "MG", "ML", "NC", "NE",
@@ -19,25 +18,53 @@ const FRENCH_COUNTRIES = new Set([
 function localeForCountry(country: string | null) {
   if (country && ARABIC_COUNTRIES.has(country)) return "ar";
   if (country && FRENCH_COUNTRIES.has(country)) return "fr";
+
   return "en";
 }
 
 export default function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+
+  // --------------------------------------------------
+  // ADMIN PANEL
+  // Do not apply next-intl locale routing to admin pages.
+  // --------------------------------------------------
+  if (
+    pathname === "/admin-panel" ||
+    pathname.startsWith("/admin-panel/")
+  ) {
+    return NextResponse.next();
+  }
+
+  // --------------------------------------------------
+  // LOCALE ROUTING
+  // --------------------------------------------------
   const hasLocalePrefix = routing.locales.some(
-    (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
+    (locale) =>
+      pathname === `/${locale}` ||
+      pathname.startsWith(`/${locale}/`),
   );
 
-  if (hasLocalePrefix) return intlMiddleware(request);
+  if (hasLocalePrefix) {
+    return intlMiddleware(request);
+  }
 
   const preferredLocale = request.cookies.get("NEXT_LOCALE")?.value;
-  const country = request.headers.get("x-vercel-ip-country") ?? request.headers.get("cf-ipcountry");
-  const locale = routing.locales.includes(preferredLocale as "en" | "fr" | "ar")
+
+  const country =
+    request.headers.get("x-vercel-ip-country") ??
+    request.headers.get("cf-ipcountry");
+
+  const locale = routing.locales.includes(
+    preferredLocale as "en" | "fr" | "ar",
+  )
     ? preferredLocale!
     : localeForCountry(country?.toUpperCase() ?? null);
 
   const url = request.nextUrl.clone();
+
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+
   return NextResponse.redirect(url);
 }
 

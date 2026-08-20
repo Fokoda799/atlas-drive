@@ -30,7 +30,7 @@ export function Footer() {
         {/* Brand */}
         <div className="max-w-xs">
           <Image 
-            src="/images/logo.png"
+            src="/images/footer-logo.png"
             alt="atlas drive"
             width={200}
             height={100}

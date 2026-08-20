@@ -166,7 +166,41 @@
     "unavailable": "Indisponible",
     "viewCar": "Voir la voiture",
     "noImage": "Aucune image",
-    "reserve": "Réserver"
+    "reserve": "Réserver",
+    "transmission_label": "Boîte de vitesses",
+    "fuelType_label": "Carburant",
+    "seats_label": "Places"
+  },
+  "carDetails": {
+    "specsHeading": "Caractéristiques",
+    "specs": { "ac": "Climatisation", "acYes": "Oui", "acNo": "Non", "year": "Année" },
+    "gallery": {
+      "noImages": "Aucune image disponible",
+      "previous": "Image précédente",
+      "next": "Image suivante",
+      "viewImage": "Voir l'image {index}",
+      "imageAlt": "{alt} — photo {index}"
+    },
+    "availability": { "available": "Disponible", "unavailable": "Actuellement indisponible" },
+    "reservationCard": {
+      "day": "jour",
+      "reserveCta": "Réserver cette voiture",
+      "trustSecure": "Demande de réservation sécurisée",
+      "trustFlexiblePickup": "Lieux de prise en charge flexibles",
+      "trustSupport": "Support client local"
+    },
+    "related": { "heading": "Vous aimerez peut-être aussi" },
+    "breadcrumb": { "home": "Accueil", "cars": "Voitures" },
+    "notFound": {
+      "title": "Voiture introuvable",
+      "description": "Ce véhicule n'existe pas ou a peut-être été retiré.",
+      "backToCars": "Retour aux voitures"
+    },
+    "loadError": {
+      "title": "Impossible de charger ce véhicule",
+      "description": "Une erreur s'est produite lors du chargement. Veuillez réessayer.",
+      "retry": "Réessayer"
+    }
   },
   "reservation": {
     "title": "Réservez votre voiture",

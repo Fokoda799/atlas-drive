@@ -159,7 +159,41 @@
     "unavailable": "غير متاح",
     "viewCar": "عرض السيارة",
     "noImage": "لا توجد صورة",
-    "reserve": "احجز"
+    "reserve": "احجز",
+    "transmission_label": "ناقل الحركة",
+    "fuelType_label": "الوقود",
+    "seats_label": "المقاعد"
+  },
+  "carDetails": {
+    "specsHeading": "المواصفات",
+    "specs": { "ac": "تكييف الهواء", "acYes": "نعم", "acNo": "لا", "year": "سنة الصنع" },
+    "gallery": {
+      "noImages": "لا توجد صور متاحة",
+      "previous": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "viewImage": "عرض الصورة {index}",
+      "imageAlt": "{alt} — صورة {index}"
+    },
+    "availability": { "available": "متاحة", "unavailable": "غير متاحة حاليًا" },
+    "reservationCard": {
+      "day": "يوم",
+      "reserveCta": "احجز هذه السيارة",
+      "trustSecure": "طلب حجز آمن",
+      "trustFlexiblePickup": "مواقع استلام مرنة",
+      "trustSupport": "دعم محلي للعملاء"
+    },
+    "related": { "heading": "قد يعجبك أيضًا" },
+    "breadcrumb": { "home": "الرئيسية", "cars": "السيارات" },
+    "notFound": {
+      "title": "السيارة غير موجودة",
+      "description": "هذه السيارة غير موجودة أو ربما تمت إزالتها.",
+      "backToCars": "العودة إلى السيارات"
+    },
+    "loadError": {
+      "title": "تعذر تحميل هذه السيارة",
+      "description": "حدث خطأ أثناء التحميل. يرجى المحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    }
   },
   "reservation": {
     "title": "احجز سيارتك",

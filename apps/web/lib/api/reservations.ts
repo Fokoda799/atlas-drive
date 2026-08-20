@@ -4,10 +4,16 @@ import {
   AvailabilityResult,
   CreateReservationPayload,
   CreateReservationResult,
+  ListReservationsParams,
+  PaginatedMeta,
+  AdminReservationDto,
+  RejectReservationPayload,
+  CancelReservationPayload,
 } from "@/lib/types";
 import { FEATURED_CARS } from "@/lib/mock-data";
 import { getCarById } from "./cars";
-import { apiCreate, apiFetch } from "./client";
+import { getAccessToken } from "./token-storage";
+import { apiFetch } from "./api-fetch";
 
 const MOCK_DELAY_MS = 500;
 
@@ -51,14 +57,55 @@ export async function checkReservationAvailability(
   return delay({ available: true, availableFrom: null });
 }
 
-// TODO: Connect to POST /api/v1/reservations
 export async function createReservation(
   payload: CreateReservationPayload
 ): Promise<CreateReservationResult> {
-  const reservation = await apiCreate<CreateReservationResult>(
+  const reservation = await apiFetch<CreateReservationResult>(
     "/reservations",
-    payload
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+      skipAuth: true,
+    } 
   );
 
   return reservation.data;
+}
+
+export async function getReservations(
+  params: ListReservationsParams
+): Promise<{ data: AdminReservationDto[]; meta: PaginatedMeta }> {
+  const query = new URLSearchParams();
+  if (params.page) query.set("page", String(params.page));
+  if (params.limit) query.set("limit", String(params.limit));
+  if (params.status) query.set("status", params.status);
+
+  const response = await apiFetch<AdminReservationDto[]>(`/reservations?${query.toString()}`);
+  return { data: response.data, meta: response.meta };
+}
+
+export async function getReservationById(id: string): Promise<AdminReservationDto> {
+  const response = await apiFetch<AdminReservationDto>(`/reservations/${id}`);
+  return response.data;
+}
+
+export async function confirmReservation(id: string): Promise<AdminReservationDto> {
+  const response = await apiFetch<AdminReservationDto>(`/reservations/${id}/confirm`, { method: "POST" });
+  return response.data;
+}
+
+export async function rejectReservation(id: string, payload: RejectReservationPayload): Promise<AdminReservationDto> {
+  const response = await apiFetch<AdminReservationDto>(`/reservations/${id}/reject`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  return response.data;
+}
+
+export async function cancelReservation(id: string, payload: CancelReservationPayload): Promise<AdminReservationDto> {
+  const response = await apiFetch<AdminReservationDto>(`/reservations/${id}/cancel`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  return response.data;
 }

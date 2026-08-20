@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ZapIcon, SettingsIcon, UsersIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Money } from "@/components/currency/money";
+import { navigate } from "next/dist/client/components/segment-cache/navigation";
 
 interface CarCardProps {
   car: PublicCarDto;
@@ -39,6 +41,7 @@ const reserveButtonClasses =
 export function CarCard({ car, copy, pickupAt, returnAt, pickupCity }: CarCardProps) {
   const t = useTranslations("carCard");
   const locale = useLocale();
+  const navigate = useRouter();
   const [isHovered, setIsHovered] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const reserveParams = new URLSearchParams({ carId: car.id });
@@ -78,6 +81,7 @@ export function CarCard({ car, copy, pickupAt, returnAt, pickupCity }: CarCardPr
     <Card
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onClick={() => navigate.push(`/${locale}/cars/${car.id}`)}
       className={cn(
         "group relative w-full overflow-hidden rounded-2xl border border-neutral-100 bg-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl",
         !noBadge && !car.availability?.available && "opacity-75 grayscale-[0.3]"
