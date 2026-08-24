@@ -1,0 +1,165 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { LocationHero } from "@/components/location/location-hero";
+import { LocationBreadcrumbs } from "@/components/location/location-breadcrumbs";
+import { LocationSection } from "@/components/location/location-section";
+import { LocationFaq } from "@/components/location/location-faq";
+import { LocationCta } from "@/components/location/location-cta";
+import { buildLocaleAlternates } from "@/lib/seo/alternates";
+import { buildLocalBusinessJsonLd } from "@/lib/seo/json-ld";
+import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
+
+const PATH = "/location-voiture/casablanca";
+
+interface PageProps {
+  params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "locationCasablanca.meta" });
+  const alternates = buildLocaleAlternates(PATH, locale);
+
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates,
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title: t("title"),
+      description: t("description"),
+      url: alternates.canonical,
+      // Reusing the existing site OG image rather than creating a new one —
+      // update this path if the project's real OG image lives elsewhere.
+      images: [{ url: `${SITE_URL}/og-image.jpg` }],
+    },
+  };
+}
+
+export default async function CasablancaLocationPage({ params }: PageProps) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "locationCasablanca" });
+  const alternates = buildLocaleAlternates(PATH, locale);
+
+  const faqItems = [1, 2, 3, 4, 5, 6].map((i) => ({
+    question: t(`faq.items.${i}.question`),
+    answer: t(`faq.items.${i}.answer`),
+  }));
+
+  const destinations = ["rabat", "elJadida", "marrakech", "chefchaouen"].map((key) => ({
+    name: t(`destinations.items.${key}.name`),
+    description: t(`destinations.items.${key}.description`),
+  }));
+
+  const vehicleTypes = ["economy", "automatic", "family", "suv"].map((key) => ({
+    name: t(`vehicleTypes.items.${key}.name`),
+    description: t(`vehicleTypes.items.${key}.description`),
+  }));
+
+  return (
+    <main>
+      <div className="border-b border-border bg-background">
+        <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 lg:px-8">
+          <LocationBreadcrumbs
+            items={[
+              { label: t("breadcrumb.home"), href: `/${locale}` },
+              { label: t("breadcrumb.carRental"), href: `/${locale}/cars` },
+              { label: t("breadcrumb.casablanca") },
+            ]}
+            jsonLdItems={[
+              { name: t("breadcrumb.home"), url: `${SITE_URL}/${locale}` },
+              { name: t("breadcrumb.carRental"), url: `${SITE_URL}/${locale}/cars` },
+              { name: t("breadcrumb.casablanca"), url: alternates.canonical },
+            ]}
+          />
+        </div>
+      </div>
+
+      <LocationHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} />
+
+      <LocationSection heading={t("whyRent.heading")}>
+        <p>{t("whyRent.paragraph1")}</p>
+        <p>{t("whyRent.paragraph2")}</p>
+      </LocationSection>
+
+      <LocationSection heading={t("howItWorks.heading")} tone="muted">
+        <p>{t("howItWorks.paragraph1")}</p>
+        <p>{t("howItWorks.paragraph2")}</p>
+      </LocationSection>
+
+      <LocationSection heading={t("pickupOptions.heading")}>
+        <p>{t("pickupOptions.paragraph1")}</p>
+      </LocationSection>
+
+      <LocationSection heading={t("airport.heading")} tone="muted">
+        <p>{t("airport.paragraph1")}</p>
+        <p>{t("airport.paragraph2")}</p>
+        {/*
+          Future internal link target, per the brief:
+          /[locale]/location-voiture/aeroport-casablanca-mohammed-v
+          Intentionally NOT linked yet — that route doesn't exist.
+          Add a <Link> here once it's built.
+        */}
+      </LocationSection>
+
+      <LocationSection heading={t("driving.heading")}>
+        <p>{t("driving.paragraph1")}</p>
+        <p>{t("driving.paragraph2")}</p>
+        <p>{t("driving.paragraph3")}</p>
+      </LocationSection>
+
+      <LocationSection heading={t("parking.heading")} tone="muted">
+        <p>{t("parking.paragraph1")}</p>
+      </LocationSection>
+
+      <LocationSection heading={t("destinations.heading")}>
+        <p>{t("destinations.intro")}</p>
+        <ul className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {destinations.map((d) => (
+            <li key={d.name} className="rounded-lg border border-border bg-surface p-3">
+              <p className="font-medium text-foreground">{d.name}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{d.description}</p>
+            </li>
+          ))}
+        </ul>
+      </LocationSection>
+
+      <LocationSection heading={t("vehicleTypes.heading")} tone="muted">
+        <p>{t("vehicleTypes.intro")}</p>
+        <ul className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {vehicleTypes.map((v) => (
+            <li key={v.name} className="rounded-lg border border-border bg-surface p-3">
+              <p className="font-medium text-foreground">{v.name}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{v.description}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="pt-2">
+          <a href={`/${locale}/cars`} className="font-medium text-primary hover:underline">
+            {t("vehicleTypes.browseFleetLink")}
+          </a>
+        </p>
+      </LocationSection>
+
+      <LocationSection heading={t("requirements.heading")}>
+        <p>{t("requirements.paragraph1")}</p>
+        <p>{t("requirements.paragraph2")}</p>
+      </LocationSection>
+
+      <LocationFaq heading={t("faq.heading")} items={faqItems} />
+
+      <LocationCta
+        heading={t("cta.heading")}
+        description={t("cta.description")}
+        ctaLabel={t("cta.button")}
+        href={`/${locale}/cars`}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Casablanca")) }}
+      />
+    </main>
+  );
+}

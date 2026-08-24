@@ -321,5 +321,88 @@
     "legal": "Legal",
     "terms": "Terms",
     "privacy": "Privacy"
+  },
+  "locationCasablanca": {
+    "meta": {
+      "title": "Car Rental in Casablanca, Morocco | Atlas Drive",
+      "description": "Rent a car in Casablanca with Atlas Drive and explore Morocco from the country's largest city. Browse available vehicles and plan your trip with practical local information."
+    },
+    "breadcrumb": { "home": "Home", "carRental": "Car Rental", "casablanca": "Casablanca" },
+    "hero": {
+      "eyebrow": "Morocco · Casablanca",
+      "title": "Car Rental in Casablanca",
+      "description": "Pick a car, choose your dates, and get moving around Morocco's largest city and beyond."
+    },
+    "whyRent": {
+      "heading": "Why rent a car in Casablanca?",
+      "paragraph1": "Casablanca is Morocco's economic capital and a common first stop for visitors — but its neighborhoods, business districts, and coastline are spread out enough that a car makes getting around far easier than relying on taxis alone.",
+      "paragraph2": "A rental also opens up day trips and longer journeys beyond the city, at your own schedule rather than a fixed tour."
+    },
+    "howItWorks": {
+      "heading": "How car rental works in Casablanca",
+      "paragraph1": "Browse the available fleet, choose your pickup and return dates, and submit a reservation request online.",
+      "paragraph2": "Atlas Drive will confirm your reservation before your rental period begins."
+    },
+    "pickupOptions": {
+      "heading": "Casablanca pickup options",
+      "paragraph1": "Choose your preferred pickup location when booking. Exact pickup details are confirmed with you as part of the reservation process."
+    },
+    "airport": {
+      "heading": "Casablanca Mohammed V Airport",
+      "paragraph1": "Mohammed V International Airport sits roughly 30 km southeast of central Casablanca, making it a common arrival point for visitors heading into the city or on to other parts of Morocco.",
+      "paragraph2": "Renting a car around your arrival gives you flexibility from the moment you land, rather than coordinating transfers for every leg of the trip."
+    },
+    "driving": {
+      "heading": "Driving in Casablanca",
+      "paragraph1": "Central Casablanca can get busy, particularly during weekday rush hours — leaving some buffer time for city trips is a good habit.",
+      "paragraph2": "A smaller or automatic car can make stop-and-go traffic and tighter streets noticeably less stressful if you're not used to driving in a busy North African city.",
+      "paragraph3": "Once you're outside the city center, roads open up and Casablanca becomes a comfortable base for exploring further afield."
+    },
+    "parking": {
+      "heading": "Parking and city-driving advice",
+      "paragraph1": "Central areas can have limited street parking during busy hours — planning your parking ahead of time, especially near business districts, will save you time."
+    },
+    "destinations": {
+      "heading": "Where can you drive from Casablanca?",
+      "intro": "Casablanca's location makes it a practical starting point for exploring more of Morocco.",
+      "items": {
+        "rabat": { "name": "Rabat", "description": "Morocco's capital, an easy and popular day trip from Casablanca." },
+        "elJadida": { "name": "El Jadida", "description": "A coastal town with a well-known Portuguese old town, a relaxed day away from the city." },
+        "marrakech": { "name": "Marrakech", "description": "Further south, a classic longer road trip destination." },
+        "chefchaouen": { "name": "Chefchaouen", "description": "The blue-washed mountain town in the north — a memorable multi-day trip." }
+      }
+    },
+    "vehicleTypes": {
+      "heading": "Choosing the right rental car",
+      "intro": "Different trips call for different cars.",
+      "items": {
+        "economy": { "name": "Economy", "description": "Easy to park and drive around the city, with lower running costs." },
+        "automatic": { "name": "Automatic", "description": "A convenient choice for stop-and-go city traffic." },
+        "family": { "name": "Family", "description": "More room for passengers and luggage on family trips." },
+        "suv": { "name": "SUV", "description": "Extra space and comfort for longer road trips." }
+      },
+      "browseFleetLink": "Browse the full fleet"
+    },
+    "requirements": {
+      "heading": "Rental requirements",
+      "paragraph1": "You'll need a valid driving licence and identification to rent a car. Reservation and rental details are confirmed as part of your booking.",
+      "paragraph2": "Specific conditions apply to each rental — these are shared with you when your reservation is confirmed."
+    },
+    "faq": {
+      "heading": "Frequently asked questions",
+      "items": {
+        "1": { "question": "Where can I rent a car in Casablanca?", "answer": "Browse the Atlas Drive fleet online, choose your dates and pickup preferences, and submit a reservation request." },
+        "2": { "question": "Can I rent a car near Casablanca Mohammed V Airport?", "answer": "You can arrange pickup around your arrival as part of your reservation — pickup details are confirmed with you directly." },
+        "3": { "question": "Is driving in Casablanca difficult?", "answer": "Central areas can be busy at peak times, but driving is manageable, especially with an automatic car if you're not used to city traffic." },
+        "4": { "question": "What type of car is best for Casablanca?", "answer": "An economy or automatic car suits most city driving. For trips further afield, a family car or SUV may be more comfortable." },
+        "5": { "question": "Can I drive from Casablanca to other cities in Morocco?", "answer": "Yes — Casablanca is a convenient base for day trips and longer road trips across the country." },
+        "6": { "question": "What documents do I need to rent a car in Casablanca?", "answer": "A valid driving licence and identification are required. Full details are confirmed as part of your reservation." }
+      }
+    },
+    "cta": {
+      "heading": "Ready to explore Casablanca?",
+      "description": "Browse available cars and start your reservation request.",
+      "button": "Browse available cars"
+    }
   }
 }

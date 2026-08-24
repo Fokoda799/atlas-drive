@@ -4,8 +4,7 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { routing } from "@/i18n/routing";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
 
 type Locale = (typeof routing.locales)[number];
 
@@ -62,7 +61,7 @@ export async function generateMetadata({
 
     openGraph: {
       type: "website",
-      siteName: "Atlas Drive",
+      siteName: SITE_NAME,
       title: seo.title,
       description: seo.description,
       url:

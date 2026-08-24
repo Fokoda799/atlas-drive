@@ -322,5 +322,88 @@
     "legal": "Informations légales",
     "terms": "Conditions générales",
     "privacy": "Politique de confidentialité"
+  },
+  "locationCasablanca": {
+    "meta": {
+      "title": "Location de voiture à Casablanca | Atlas Drive",
+      "description": "Louez une voiture à Casablanca avec Atlas Drive. Découvrez Casablanca et explorez le Maroc avec un véhicule adapté à votre séjour."
+    },
+    "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "casablanca": "Casablanca" },
+    "hero": {
+      "eyebrow": "Maroc · Casablanca",
+      "title": "Location de voiture à Casablanca",
+      "description": "Choisissez une voiture, vos dates, et partez à la découverte de la plus grande ville du Maroc et au-delà."
+    },
+    "whyRent": {
+      "heading": "Pourquoi louer une voiture à Casablanca ?",
+      "paragraph1": "Casablanca est la capitale économique du Maroc et souvent la première étape des visiteurs — mais ses quartiers, ses zones d'affaires et son littoral sont suffisamment étendus pour qu'une voiture facilite grandement les déplacements par rapport aux seuls taxis.",
+      "paragraph2": "Louer une voiture ouvre aussi la possibilité d'excursions et de trajets plus longs en dehors de la ville, à votre propre rythme."
+    },
+    "howItWorks": {
+      "heading": "Comment fonctionne la location de voiture à Casablanca",
+      "paragraph1": "Parcourez la flotte disponible, choisissez vos dates de départ et de retour, et envoyez une demande de réservation en ligne.",
+      "paragraph2": "Atlas Drive confirme votre réservation avant le début de votre location."
+    },
+    "pickupOptions": {
+      "heading": "Options de prise en charge à Casablanca",
+      "paragraph1": "Choisissez votre lieu de prise en charge préféré lors de la réservation. Les détails précis sont confirmés avec vous dans le cadre du processus de réservation."
+    },
+    "airport": {
+      "heading": "Aéroport Mohammed V de Casablanca",
+      "paragraph1": "L'aéroport international Mohammed V se trouve à environ 30 km au sud-est du centre de Casablanca, ce qui en fait un point d'arrivée courant pour les visiteurs se rendant en ville ou ailleurs au Maroc.",
+      "paragraph2": "Louer une voiture dès votre arrivée vous donne de la liberté dès la descente d'avion, sans avoir à coordonner des transferts pour chaque étape du voyage."
+    },
+    "driving": {
+      "heading": "Conduire à Casablanca",
+      "paragraph1": "Le centre de Casablanca peut être animé, notamment aux heures de pointe en semaine — prévoir un peu de marge est une bonne habitude.",
+      "paragraph2": "Une voiture plus petite ou automatique peut rendre la circulation dense et les rues plus étroites nettement moins stressantes si vous n'avez pas l'habitude de conduire dans une grande ville nord-africaine.",
+      "paragraph3": "Une fois sorti du centre-ville, la circulation se fluidifie et Casablanca devient une base pratique pour explorer plus loin."
+    },
+    "parking": {
+      "heading": "Stationnement et conseils de conduite en ville",
+      "paragraph1": "Les zones centrales peuvent avoir un stationnement limité aux heures d'affluence — prévoir son stationnement à l'avance, notamment près des quartiers d'affaires, permet de gagner du temps."
+    },
+    "destinations": {
+      "heading": "Où partir en voiture depuis Casablanca ?",
+      "intro": "La position de Casablanca en fait un point de départ pratique pour découvrir davantage le Maroc.",
+      "items": {
+        "rabat": { "name": "Rabat", "description": "La capitale du Maroc, une excursion d'une journée facile et populaire depuis Casablanca." },
+        "elJadida": { "name": "El Jadida", "description": "Une ville côtière avec une cité portugaise réputée, pour une journée tranquille loin de la ville." },
+        "marrakech": { "name": "Marrakech", "description": "Plus au sud, une destination classique pour un plus long trajet." },
+        "chefchaouen": { "name": "Chefchaouen", "description": "La ville bleue du nord — un trajet de plusieurs jours mémorable." }
+      }
+    },
+    "vehicleTypes": {
+      "heading": "Choisir la bonne voiture de location",
+      "intro": "Chaque type de trajet appelle une voiture différente.",
+      "items": {
+        "economy": { "name": "Économique", "description": "Facile à garer et à conduire en ville, avec un coût d'usage réduit." },
+        "automatic": { "name": "Automatique", "description": "Un choix pratique pour la circulation urbaine dense." },
+        "family": { "name": "Familiale", "description": "Plus d'espace pour les passagers et les bagages en famille." },
+        "suv": { "name": "SUV", "description": "Espace et confort supplémentaires pour les longs trajets." }
+      },
+      "browseFleetLink": "Voir toute la flotte"
+    },
+    "requirements": {
+      "heading": "Conditions de location",
+      "paragraph1": "Un permis de conduire valide et une pièce d'identité sont nécessaires pour louer une voiture. Les détails de réservation sont confirmés lors de votre demande.",
+      "paragraph2": "Des conditions spécifiques s'appliquent à chaque location — elles vous sont communiquées lors de la confirmation de votre réservation."
+    },
+    "faq": {
+      "heading": "Questions fréquentes",
+      "items": {
+        "1": { "question": "Où puis-je louer une voiture à Casablanca ?", "answer": "Parcourez la flotte Atlas Drive en ligne, choisissez vos dates et vos préférences de prise en charge, puis envoyez une demande de réservation." },
+        "2": { "question": "Puis-je louer une voiture près de l'aéroport Mohammed V de Casablanca ?", "answer": "Vous pouvez organiser une prise en charge autour de votre arrivée dans le cadre de votre réservation — les détails sont confirmés directement avec vous." },
+        "3": { "question": "Est-il difficile de conduire à Casablanca ?", "answer": "Le centre peut être animé aux heures de pointe, mais la conduite reste gérable, surtout avec une voiture automatique si vous n'avez pas l'habitude de la circulation urbaine." },
+        "4": { "question": "Quel type de voiture est le mieux adapté à Casablanca ?", "answer": "Une voiture économique ou automatique convient à la plupart des trajets en ville. Pour les trajets plus longs, une voiture familiale ou un SUV peut être plus confortable." },
+        "5": { "question": "Puis-je conduire de Casablanca vers d'autres villes du Maroc ?", "answer": "Oui — Casablanca est une base pratique pour des excursions d'une journée ou des trajets plus longs à travers le pays." },
+        "6": { "question": "Quels documents faut-il pour louer une voiture à Casablanca ?", "answer": "Un permis de conduire valide et une pièce d'identité sont nécessaires. Les détails complets sont confirmés lors de la réservation." }
+      }
+    },
+    "cta": {
+      "heading": "Prêt à découvrir Casablanca ?",
+      "description": "Parcourez les voitures disponibles et démarrez votre demande de réservation.",
+      "button": "Voir les voitures disponibles"
+    }
   }
 }

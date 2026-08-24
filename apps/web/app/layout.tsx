@@ -4,13 +4,12 @@ import "./globals.css";
 import { AlertProvider } from "@/components/providers/alert-provider";
 import { LoadingOverlayProvider } from "@/components/loading/loading-overlay";
 import { CurrencyProvider } from "@/components/providers/currency-provider";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Atlas Drive",
+    default: SITE_NAME,
   template: "%s",
   },
   description: "Car rental in Morocco with Atlas Drive.",
