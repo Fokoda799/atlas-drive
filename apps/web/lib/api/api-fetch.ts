@@ -43,8 +43,6 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
   async function doFetch(): Promise<Response> {
     const accessToken = getAccessToken();
 
-    console.log("TOKEN:", getAccessToken());
-
     return fetch(`${API_BASE_URL}${path}`, {
       ...rest,
       headers: {

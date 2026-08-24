@@ -1,4 +1,10 @@
 {
+  "SEO": {
+    "home": {
+      "title": "كراء السيارات في المغرب | Atlas Drive",
+      "description": "اكترِ سيارة في المغرب مع Atlas Drive. اكتشف سياراتنا، اختر تواريخ كراء السيارة وأرسل طلب الحجز عبر الإنترنت."
+    }
+  },
   "nav": {
     "cars": "السيارات",
     "howItWorks": "كيف يعمل",
@@ -177,6 +183,8 @@
     "availability": { "available": "متاحة", "unavailable": "غير متاحة حاليًا" },
     "reservationCard": {
       "day": "يوم",
+      "days": "{count, plural, zero {بدون أيام} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+      "total": "المجموع التقديري",
       "reserveCta": "احجز هذه السيارة",
       "trustSecure": "طلب حجز آمن",
       "trustFlexiblePickup": "مواقع استلام مرنة",

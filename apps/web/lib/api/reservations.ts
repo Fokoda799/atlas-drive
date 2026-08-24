@@ -12,7 +12,6 @@ import {
 } from "@/lib/types";
 import { FEATURED_CARS } from "@/lib/mock-data";
 import { getCarById } from "./cars";
-import { getAccessToken } from "./token-storage";
 import { apiFetch } from "./api-fetch";
 
 const MOCK_DELAY_MS = 500;

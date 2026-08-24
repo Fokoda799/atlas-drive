@@ -1,4 +1,10 @@
 {
+  "SEO": {
+    "home": {
+      "title": "Location de voiture au Maroc | Atlas Drive",
+      "description": "Louez une voiture au Maroc avec Atlas Drive. Découvrez nos véhicules, choisissez vos dates et envoyez votre demande de réservation en ligne."
+    }
+  },
   "nav": {
     "cars": "Voitures",
     "howItWorks": "Comment ça marche",
@@ -184,6 +190,8 @@
     "availability": { "available": "Disponible", "unavailable": "Actuellement indisponible" },
     "reservationCard": {
       "day": "jour",
+      "days":"{count, plural, one {# jour} other {# jours}}",
+      "total":"Total estimé",
       "reserveCta": "Réserver cette voiture",
       "trustSecure": "Demande de réservation sécurisée",
       "trustFlexiblePickup": "Lieux de prise en charge flexibles",

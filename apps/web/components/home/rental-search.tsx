@@ -263,18 +263,6 @@ export function RentalSearch({
               />
             )}
           </div>
-
-          {/*
-            Portaled straight to document.body. The wrapper above has
-            `backdrop-blur`, which creates its own CSS stacking context —
-            anything absolutely positioned inside it (like this menu used
-            to be) can never paint above elements outside it, no matter
-            how high its z-index goes. Rendering outside that subtree via
-            createPortal sidesteps the trap entirely. Positioning is done
-            manually since `position: absolute` had relied on this
-            wrapper being the nearest positioned ancestor — that
-            relationship no longer exists once portaled.
-          */}
           {locationOpen &&
             menuPosition &&
             createPortal(
@@ -321,7 +309,7 @@ export function RentalSearch({
               <RentalDateField
                 label={t("pickupDate")}
                 value={state.pickupAt}
-                placeholder={t("selectPickupDate")}
+                placeholder={variant === "summary" ? "test" : t("selectPickupDate")}
                 className={dateClassName}
                 onClick={() =>
                   openDatePicker("pickup")

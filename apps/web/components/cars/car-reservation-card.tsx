@@ -6,6 +6,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { ShieldCheck, Headphones, MapPinned } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RentalSearch, type RentalSearchState } from "@/components/home/rental-search";
+import { calculateRentalDays } from "@/lib/rental-days";
+import { Money } from "@/components/currency/money";
+
 
 interface CarReservationCardProps {
   carId: string;
@@ -31,6 +34,13 @@ export function CarReservationCard({
     pickupAt: initialPickupAt ?? "",
     returnAt: initialReturnAt ?? "",
   });
+
+  const days =
+    search.pickupAt && search.returnAt
+      ? calculateRentalDays(search.pickupAt, search.returnAt)
+      : 0;
+
+  const total = days * Number(pricePerDay);
 
   const canReserve = Boolean(search.pickupCity && search.pickupAt && search.returnAt);
 
@@ -59,7 +69,7 @@ export function CarReservationCard({
         value={search}
         onChange={setSearch}
         className="border-none bg-transparent shadow-none"
-        dateClassName="h-11 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        dateClassName="min-h-[44px] w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         showSearchButton={false}
         hideDatePrompt
       />
@@ -68,20 +78,21 @@ export function CarReservationCard({
         {t("reserveCta")}
       </Button>
 
-      <ul className="mt-4 space-y-2 border-t border-border pt-4 text-sm text-muted-foreground">
-        <li className="flex items-center gap-2">
-          <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-success" />
-          {t("trustSecure")}
-        </li>
-        <li className="flex items-center gap-2">
-          <MapPinned aria-hidden="true" className="h-4 w-4 shrink-0 text-success" />
-          {t("trustFlexiblePickup")}
-        </li>
-        <li className="flex items-center gap-2">
-          <Headphones aria-hidden="true" className="h-4 w-4 shrink-0 text-success" />
-          {t("trustSupport")}
-        </li>
-      </ul>
+      
+      {days > 0 && (
+        <div className="mt-4 space-y-1.5 rounded-lg bg-muted p-3 text-sm">
+          <div className="flex justify-between text-muted-foreground">
+            <span>
+              {days} {t("days", { count: days })} × <Money amount={pricePerDay} />
+            </span>
+            <span><Money amount={total} /></span>
+          </div>
+          <div className="flex justify-between border-t border-border pt-1.5 font-semibold text-foreground">
+            <span>{t("total")}</span>
+            <span><Money amount={total} /></span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

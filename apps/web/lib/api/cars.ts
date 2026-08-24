@@ -1,5 +1,5 @@
 import { apiFetch } from "@/lib/api/api-fetch";
-import { GetCarsParams, PublicCarDto, CarsResponse, CreateCarPayload, UpdateCarPayload
+import { GetCarsParams, PublicCarDto, CarsResponse, CreateCarPayload, UpdateCarPayload, AvailabilityResult
 } from "@/lib/types";
 
 export async function getCars(searchParams: GetCarsParams = {}): Promise<CarsResponse> {
@@ -61,3 +61,21 @@ export async function getCarsAdmin(params: GetCarsParams): Promise<CarsResponse>
   const response = await apiFetch<PublicCarDto[]>(`/cars?${query.toString()}`);
   return { success: true, data: response.data, meta: response.meta };
 }
+
+export interface CheckAvailabilityParams {
+  pickupAt: string;
+  returnAt: string;
+}
+
+export async function getCarAvailability(carId: string, params: CheckAvailabilityParams): Promise<AvailabilityResult> {
+  const query = new URLSearchParams({ pickupAt: params.pickupAt, returnAt: params.returnAt });
+  const response = await apiFetch<AvailabilityResult>(`/cars/${carId}/availability?${query.toString()}`);
+  return response.data;
+}
+
+export async function getAvailableCars(params: CheckAvailabilityParams): Promise<PublicCarDto[]> {
+  const query = new URLSearchParams({ pickupAt: params.pickupAt, returnAt: params.returnAt });
+  const response = await apiFetch<PublicCarDto[]>(`/cars/available?${query.toString()}`);
+  return response.data;
+}
+

@@ -1,4 +1,10 @@
 {
+  "SEO": {
+    "home": {
+      "title": "Car Rental in Morocco | Atlas Drive",
+      "description": "Rent a car in Morocco with Atlas Drive. Discover our vehicles, choose your dates and request your rental online."
+    }
+  },
   "nav": {
     "cars": "Cars",
     "howItWorks": "How it works",
@@ -177,6 +183,8 @@
     "availability": { "available": "Available", "unavailable": "Currently unavailable" },
     "reservationCard": {
       "day": "day",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "total":"Estimated total",
       "reserveCta": "Reserve this car",
       "trustSecure": "Secure reservation request",
       "trustFlexiblePickup": "Flexible pickup locations",

@@ -64,7 +64,7 @@ export function RentalDateField({
           </span>
         </div>
       ) : (
-        <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground">
+        <span className="block truncate text-sm font-medium text-muted-foreground group-hover:text-foreground">
           {placeholder}
         </span>
       )}

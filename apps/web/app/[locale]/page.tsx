@@ -8,6 +8,9 @@ import { HowItWorks } from "@/components/home/how-it-works";
 import { FinalCta } from "@/components/home/final-cta";
 
 interface HomePageProps {
+  params: Promise<{
+    locale: string;
+  }>;
   searchParams?: Promise<{
     pickupCity?: string;
     pickupAt?: string;
@@ -15,12 +18,15 @@ interface HomePageProps {
   }>;
 }
 
-export default async function HomePage({ searchParams }: HomePageProps) {
+export default async function HomePage({
+  searchParams,
+}: HomePageProps) {
   const params = searchParams ? await searchParams : {};
 
   return (
     <>
       <Navbar />
+
       <main>
         <Hero initialSearch={params} />
         <TrustStrip />
@@ -29,6 +35,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <HowItWorks />
         <FinalCta />
       </main>
+
       <Footer />
     </>
   );

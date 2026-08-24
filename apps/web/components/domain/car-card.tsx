@@ -83,7 +83,7 @@ export function CarCard({ car, copy, pickupAt, returnAt, pickupCity }: CarCardPr
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => navigate.push(`/${locale}/cars/${car.id}`)}
       className={cn(
-        "group relative w-full overflow-hidden rounded-2xl border border-neutral-100 bg-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl",
+        "group relative w-full overflow-hidden rounded-2xl border border-border cursor-pointer bg-surface shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl",
         !noBadge && !car.availability?.available && "opacity-75 grayscale-[0.3]"
       )}
     >
@@ -157,7 +157,18 @@ export function CarCard({ car, copy, pickupAt, returnAt, pickupCity }: CarCardPr
         </div>
 
         <Link
-          href={`/${locale}/cars/reserve?${reserveParams.toString()}`}
+          href={
+            car.availability?.available || noBadge
+              ? `/${locale}/cars/reserve?${reserveParams.toString()}`
+              : "#"
+          }
+          onClick={(e) => {
+            e.stopPropagation();
+
+            if (!car.availability?.available && !noBadge) {
+              e.preventDefault();
+            }
+          }}
           aria-disabled={!car.availability?.available && !noBadge}
           tabIndex={car.availability?.available || noBadge ? 0 : -1}
           className={reserveButtonClasses}

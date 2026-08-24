@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { ChevronLeft, ChevronRight, Car as CarIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight, Car as CarIcon, Expand, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface CarGalleryProps {
@@ -14,6 +14,51 @@ interface CarGalleryProps {
 export function CarGallery({ images, alt }: CarGalleryProps) {
   const t = useTranslations("carDetails.gallery");
   const [activeIndex, setActiveIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxVisible, setLightboxVisible] = useState(false);
+  const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const goTo = useCallback(
+    (index: number) => setActiveIndex((index + images.length) % images.length),
+    [images.length]
+  );
+
+  // Keep the active thumbnail scrolled into view as the selection changes,
+  // e.g. from arrow-key nav where the user isn't the one who clicked it.
+  useEffect(() => {
+    thumbRefs.current[activeIndex]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "nearest",
+      block: "nearest",
+    });
+  }, [activeIndex]);
+
+  // Two-step open/close so the fade-in and fade-out both get to animate —
+  // mounting and immediately setting opacity in the same tick would skip
+  // the transition on open, and unmounting immediately would skip it on close.
+  useEffect(() => {
+    if (lightboxOpen) {
+      const raf = requestAnimationFrame(() => setLightboxVisible(true));
+      return () => cancelAnimationFrame(raf);
+    }
+    setLightboxVisible(false);
+  }, [lightboxOpen]);
+
+  function closeLightbox() {
+    setLightboxVisible(false);
+    window.setTimeout(() => setLightboxOpen(false), 200);
+  }
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") goTo(activeIndex - 1);
+      if (e.key === "ArrowRight") goTo(activeIndex + 1);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxOpen, activeIndex, goTo]);
 
   if (images.length === 0) {
     return (
@@ -27,20 +72,35 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
   }
 
   const active = images[activeIndex];
-  const goTo = (index: number) => setActiveIndex((index + images.length) % images.length);
 
   return (
     <div>
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-muted">
-        <Image
-          key={active.id}
-          src={active.url}
-          alt={t("imageAlt", { alt, index: activeIndex + 1 })}
-          fill
-          priority={activeIndex === 0}
-          className="object-cover"
-          sizes="(min-width: 1024px) 55vw, 100vw"
-        />
+        {/* All images stay mounted and stacked; only opacity changes,
+            so switching crossfades instead of flashing on remount. */}
+        {images.map((image, index) => (
+          <Image
+            key={image.id}
+            src={image.url}
+            alt={t("imageAlt", { alt, index: index + 1 })}
+            fill
+            priority={index === 0}
+            className={cn(
+              "cursor-zoom-in object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none",
+              index === activeIndex ? "opacity-100" : "pointer-events-none opacity-0"
+            )}
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            onClick={() => setLightboxOpen(true)}
+          />
+        ))}
+
+        {/* <button
+          type="button"
+          onClick={() => setLightboxOpen(true)}
+          className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-foreground shadow-sm transition-colors hover:bg-surface"
+        >
+          <Expand aria-hidden="true" className="h-4 w-4" />
+        </button> */}
 
         {images.length > 1 && (
           <>
@@ -50,7 +110,7 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
               aria-label={t("previous")}
               className="absolute inset-y-0 start-2 flex items-center rtl:rotate-180"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-foreground shadow-sm hover:bg-surface">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-foreground shadow-sm transition-transform hover:scale-105 hover:bg-surface">
                 <ChevronLeft aria-hidden="true" className="h-5 w-5" />
               </span>
             </button>
@@ -60,12 +120,11 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
               aria-label={t("next")}
               className="absolute inset-y-0 end-2 flex items-center rtl:rotate-180"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-foreground shadow-sm hover:bg-surface">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-foreground shadow-sm transition-transform hover:scale-105 hover:bg-surface">
                 <ChevronRight aria-hidden="true" className="h-5 w-5" />
               </span>
             </button>
-
-            <span className="absolute bottom-2 end-2 rounded-full bg-secondary/80 px-2.5 py-1 font-mono text-xs text-secondary-foreground">
+            <span className="absolute bottom-2 end-2 rounded-full bg-secondary/80 px-2.5 py-1 font-mono text-xs text-secondary-foreground transition-opacity duration-300">
               {activeIndex + 1} / {images.length}
             </span>
           </>
@@ -77,18 +136,72 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
           {images.map((image, index) => (
             <button
               key={image.id}
+              ref={(el) => { thumbRefs.current[index] = el; }}
               type="button"
               onClick={() => goTo(index)}
               aria-label={t("viewImage", { index: index + 1 })}
               aria-current={index === activeIndex}
               className={cn(
-                "relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-colors",
-                index === activeIndex ? "border-primary" : "border-transparent"
+                "relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all duration-200",
+                index === activeIndex
+                  ? "border-primary opacity-100"
+                  : "border-transparent opacity-70 hover:opacity-100"
               )}
             >
               <Image src={image.url} alt="" fill className="object-cover" sizes="80px" />
             </button>
           ))}
+        </div>
+      )}
+
+      {lightboxOpen && (
+        <div
+          className={cn(
+            "fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4 transition-opacity duration-200 motion-reduce:transition-none",
+            lightboxVisible ? "opacity-100" : "opacity-0"
+          )}
+          onClick={closeLightbox}
+        >
+          <button
+            type="button"
+            onClick={closeLightbox}
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-surface/10 text-white transition-colors hover:bg-surface/20"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <div
+            className={cn(
+              "relative h-full max-h-[85vh] w-full max-w-5xl transition-all duration-200 motion-reduce:transition-none",
+              lightboxVisible ? "scale-100 opacity-100" : "scale-95 opacity-0"
+            )}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={active.url}
+              alt={t("imageAlt", { alt, index: activeIndex + 1 })}
+              fill
+              className="object-contain"
+              sizes="90vw"
+            />
+          </div>
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); goTo(activeIndex - 1); }}
+                className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/10 text-white transition-colors hover:bg-surface/20"
+              >
+                <ChevronLeft className="h-6 w-6" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); goTo(activeIndex + 1); }}
+                className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/10 text-white transition-colors hover:bg-surface/20"
+              >
+                <ChevronRight className="h-6 w-6" />
+              </button>
+            </>
+          )}
         </div>
       )}
     </div>

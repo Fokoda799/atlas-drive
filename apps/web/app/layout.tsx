@@ -5,9 +5,15 @@ import { AlertProvider } from "@/components/providers/alert-provider";
 import { LoadingOverlayProvider } from "@/components/loading/loading-overlay";
 import { CurrencyProvider } from "@/components/providers/currency-provider";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "Atlas Drive",
-  description: "Find the right car for your trip.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Atlas Drive",
+  template: "%s",
+  },
+  description: "Car rental in Morocco with Atlas Drive.",
 };
 
 export default function RootLayout({
@@ -16,10 +22,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
-        <CurrencyProvider><LoadingOverlayProvider><AlertProvider>{children}</AlertProvider></LoadingOverlayProvider></CurrencyProvider>
-      </body>
-    </html>
+    <CurrencyProvider>
+      <LoadingOverlayProvider>
+        <AlertProvider>{children}</AlertProvider>
+      </LoadingOverlayProvider>
+    </CurrencyProvider>
   );
 }
