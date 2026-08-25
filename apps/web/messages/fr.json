@@ -351,7 +351,8 @@
     "airport": {
       "heading": "Aéroport Mohammed V de Casablanca",
       "paragraph1": "L'aéroport international Mohammed V se trouve à environ 30 km au sud-est du centre de Casablanca, ce qui en fait un point d'arrivée courant pour les visiteurs se rendant en ville ou ailleurs au Maroc.",
-      "paragraph2": "Louer une voiture dès votre arrivée vous donne de la liberté dès la descente d'avion, sans avoir à coordonner des transferts pour chaque étape du voyage."
+      "paragraph2": "Louer une voiture dès votre arrivée vous donne de la liberté dès la descente d'avion, sans avoir à coordonner des transferts pour chaque étape du voyage.",
+      "airportPageLink": "Consultez notre guide de location de voiture à l'aéroport Mohammed V de Casablanca"
     },
     "driving": {
       "heading": "Conduire à Casablanca",
@@ -402,6 +403,97 @@
     },
     "cta": {
       "heading": "Prêt à découvrir Casablanca ?",
+      "description": "Parcourez les voitures disponibles et démarrez votre demande de réservation.",
+      "button": "Voir les voitures disponibles"
+    }
+  },
+  "locationCasablancaAirport": {
+    "meta": {
+      "title": "Location de voiture à l'aéroport Mohammed V de Casablanca | Atlas Drive",
+      "description": "Louez une voiture à l'aéroport Mohammed V de Casablanca avec Atlas Drive. Parcourez les véhicules disponibles, organisez votre prise en charge et explorez Casablanca et le Maroc en voiture."
+    },
+    "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "airport": "Aéroport Mohammed V de Casablanca" },
+    "hero": {
+      "eyebrow": "Maroc · Aéroport Mohammed V",
+      "title": "Location de voiture à l'aéroport Mohammed V de Casablanca",
+      "description": "Vous atterrissez à Casablanca ? Réservez une voiture avant votre arrivée et partez dès la sortie de l'aéroport."
+    },
+    "whyRent": {
+      "heading": "Pourquoi louer une voiture à l'arrivée à l'aéroport Mohammed V ?",
+      "paragraph1": "En arrivant dans un nouveau pays, la dernière chose que l'on souhaite est de passer ses premières heures à organiser un transport pour chaque étape du voyage. Une voiture réservée à l'avance vous offre une solution dès l'atterrissage.",
+      "paragraph2": "Cela vous évite aussi de dépendre d'une seule base : vous pouvez rejoindre Casablanca, ou continuer directement vers une autre ville, selon votre propre rythme."
+    },
+    "airportToCity": {
+      "heading": "L'aéroport Mohammed V et l'accès à Casablanca",
+      "paragraph1": "L'aéroport international Mohammed V est la principale porte d'entrée internationale de Casablanca, situé au sud-est du centre-ville.",
+      "paragraph2": "Depuis l'aéroport, la route rejoint assez directement Casablanca — mais comme pour toute arrivée, prévoyez une marge de manœuvre plutôt qu'un horaire minuté.",
+      "exploreLinkLead": "Si Casablanca elle-même est votre destination principale, consultez notre",
+      "exploreLinkLabel": "guide de location de voiture à Casablanca"
+    },
+    "howItWorks": {
+      "heading": "Comment fonctionne la location à l'aéroport avec Atlas Drive",
+      "step1": "Choisissez vos dates de prise en charge et de retour selon votre vol.",
+      "step2": "Parcourez les véhicules disponibles pour ces dates.",
+      "step3": "Envoyez votre demande de réservation en ligne.",
+      "step4": "Atlas Drive confirme votre réservation.",
+      "step5": "Les détails de prise en charge et de retour sont confirmés avec vous dans le cadre de la réservation."
+    },
+    "pickupReturn": {
+      "heading": "Organiser votre prise en charge et votre retour",
+      "paragraph1": "Vous pouvez choisir votre lieu de prise en charge préféré lors de la réservation — les modalités précises sont confirmées directement avec vous plutôt que fixées à l'avance.",
+      "paragraph2": "Il en va de même pour le retour : planifiez-le selon l'heure de votre vol de départ, et confirmez les détails lors de votre réservation."
+    },
+    "flightPlanning": {
+      "heading": "Organiser votre location autour de votre vol",
+      "paragraph1": "Prévoyez une marge raisonnable après l'atterrissage avant votre heure de prise en charge — passer les arrivées, récupérer les bagages et s'orienter prend un peu de temps.",
+      "paragraph2": "Si des détails de vol sont pertinents pour votre prise en charge, vous pouvez les indiquer en note lors de votre demande de réservation."
+    },
+    "driving": {
+      "heading": "Conduire depuis l'aéroport",
+      "paragraph1": "Les routes à la sortie de l'aéroport sont généralement simples, mais laissez-vous le temps de vous adapter avant de rejoindre une circulation urbaine plus dense.",
+      "paragraph2": "Si votre trajet se poursuit au-delà de Casablanca, mieux vaut définir votre itinéraire avant de prendre la route plutôt qu'en cours de trajet."
+    },
+    "destinations": {
+      "heading": "Où aller depuis l'aéroport de Casablanca ?",
+      "intro": "L'aéroport Mohammed V vous met à portée de plusieurs régions du Maroc.",
+      "items": {
+        "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc, à courte distance de l'aéroport." },
+        "rabat": { "name": "Rabat", "description": "La capitale du Maroc, une étape pratique depuis l'aéroport." },
+        "elJadida": { "name": "El Jadida", "description": "Une ville côtière avec une cité portugaise réputée." },
+        "marrakech": { "name": "Marrakech", "description": "Plus au sud, une destination populaire pour un trajet plus long depuis l'aéroport." },
+        "chefchaouen": { "name": "Chefchaouen", "description": "La ville bleue du nord, pour un trajet de plusieurs jours." }
+      }
+    },
+    "vehicleTypes": {
+      "heading": "Choisir la bonne voiture de location",
+      "intro": "Le bon choix dépend de votre destination après l'atterrissage.",
+      "items": {
+        "economy": { "name": "Économique", "description": "Pratique pour la conduite en ville et un stationnement plus facile." },
+        "automatic": { "name": "Automatique", "description": "Un choix pratique si vous préférez éviter une boîte manuelle après un long vol." },
+        "family": { "name": "Familiale", "description": "Plus d'espace pour les passagers et les bagages." },
+        "suv": { "name": "SUV", "description": "Utile pour les trajets plus longs et un espace supplémentaire." }
+      },
+      "browseFleetLink": "Voir toute la flotte"
+    },
+    "requirements": {
+      "heading": "Conditions de location",
+      "paragraph1": "Un permis de conduire valide et une pièce d'identité sont nécessaires pour louer une voiture. Les détails de réservation sont confirmés lors de votre demande.",
+      "paragraph2": "Des conditions spécifiques s'appliquent à chaque location — elles vous sont communiquées lors de la confirmation de votre réservation."
+    },
+    "faq": {
+      "heading": "Questions fréquentes",
+      "items": {
+        "1": { "question": "Où se trouve l'aéroport Mohammed V de Casablanca ?", "answer": "C'est le principal aéroport international de Casablanca, situé au sud-est du centre-ville." },
+        "2": { "question": "Puis-je louer une voiture à l'aéroport Mohammed V de Casablanca ?", "answer": "Vous pouvez réserver une voiture en ligne avant votre arrivée — les détails de prise en charge sont confirmés avec vous dans le cadre de la réservation." },
+        "3": { "question": "Comment fonctionne la location à l'aéroport avec Atlas Drive ?", "answer": "Choisissez vos dates, parcourez les véhicules disponibles et envoyez une demande de réservation. Atlas Drive confirme votre réservation, et les détails de prise en charge sont organisés directement avec vous." },
+        "4": { "question": "Puis-je conduire de l'aéroport Mohammed V à Casablanca ?", "answer": "Oui — l'aéroport rejoint assez directement le centre-ville." },
+        "5": { "question": "Quelle voiture choisir pour une arrivée à l'aéroport ?", "answer": "Une voiture automatique ou économique convient à la plupart des arrivées. Pour des trajets plus longs au-delà de Casablanca, une voiture familiale ou un SUV peut être plus confortable." },
+        "6": { "question": "Quels documents faut-il pour louer une voiture ?", "answer": "Un permis de conduire valide et une pièce d'identité sont nécessaires. Les détails complets sont confirmés lors de la réservation." },
+        "7": { "question": "Puis-je rendre ma voiture de location autour de ma date de départ ?", "answer": "Oui — planifiez votre date et heure de retour selon votre vol de départ, et confirmez les détails lors de votre réservation." }
+      }
+    },
+    "cta": {
+      "heading": "Prêt à organiser votre arrivée ?",
       "description": "Parcourez les voitures disponibles et démarrez votre demande de réservation.",
       "button": "Voir les voitures disponibles"
     }

@@ -8,6 +8,7 @@ import { LocationCta } from "@/components/location/location-cta";
 import { buildLocaleAlternates } from "@/lib/seo/alternates";
 import { buildLocalBusinessJsonLd } from "@/lib/seo/json-ld";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
+import Link from "next/link";
 
 const PATH = "/location-voiture/casablanca";
 
@@ -95,12 +96,11 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
       <LocationSection heading={t("airport.heading")} tone="muted">
         <p>{t("airport.paragraph1")}</p>
         <p>{t("airport.paragraph2")}</p>
-        {/*
-          Future internal link target, per the brief:
-          /[locale]/location-voiture/aeroport-casablanca-mohammed-v
-          Intentionally NOT linked yet — that route doesn't exist.
-          Add a <Link> here once it's built.
-        */}
+        <p>
+          <Link href={`/${locale}/location-voiture/aeroport-casablanca-mohammed-v`} className="font-medium text-primary hover:underline">
+            {t("airport.airportPageLink")}
+          </Link>
+        </p>
       </LocationSection>
 
       <LocationSection heading={t("driving.heading")}>
@@ -136,9 +136,9 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
           ))}
         </ul>
         <p className="pt-2">
-          <a href={`/${locale}/cars`} className="font-medium text-primary hover:underline">
+          <Link href={`/${locale}/cars`} className="font-medium text-primary hover:underline">
             {t("vehicleTypes.browseFleetLink")}
-          </a>
+          </Link>
         </p>
       </LocationSection>
 

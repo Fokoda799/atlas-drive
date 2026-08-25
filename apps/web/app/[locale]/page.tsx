@@ -6,6 +6,8 @@ import { FeaturedCars } from "@/components/home/featured-cars";
 import { WhyAtlasDrive } from "@/components/home/why-atlas-drive";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { FinalCta } from "@/components/home/final-cta";
+import { getTranslations } from "next-intl/server";
+import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 
 interface HomePageProps {
   params: Promise<{
@@ -19,16 +21,38 @@ interface HomePageProps {
 }
 
 export default async function HomePage({
-  searchParams,
+  params, searchParams,
 }: HomePageProps) {
-  const params = searchParams ? await searchParams : {};
+   const { locale } = await params;
+  const search = searchParams ? await searchParams : {};
+  const t = await getTranslations({ locale, namespace: "SEO.home" });
+
+
+  const pageUrl = locale === "en" ? SITE_URL : `${SITE_URL}/${locale}`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AutoRental",
+    name: SITE_NAME,
+    url: pageUrl,
+    description: t("description"),
+    areaServed: {
+      "@type": "Country",
+      name: "Morocco",
+    },
+    priceRange: "MAD",
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navbar />
-
       <main>
-        <Hero initialSearch={params} />
+        <Hero initialSearch={search} />
         <TrustStrip />
         <FeaturedCars />
         <WhyAtlasDrive />

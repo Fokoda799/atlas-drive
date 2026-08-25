@@ -350,7 +350,8 @@
     "airport": {
       "heading": "Casablanca Mohammed V Airport",
       "paragraph1": "Mohammed V International Airport sits roughly 30 km southeast of central Casablanca, making it a common arrival point for visitors heading into the city or on to other parts of Morocco.",
-      "paragraph2": "Renting a car around your arrival gives you flexibility from the moment you land, rather than coordinating transfers for every leg of the trip."
+      "paragraph2": "Renting a car around your arrival gives you flexibility from the moment you land, rather than coordinating transfers for every leg of the trip.",
+      "airportPageLink": "See our Casablanca Mohammed V Airport car rental guide"
     },
     "driving": {
       "heading": "Driving in Casablanca",
@@ -401,6 +402,97 @@
     },
     "cta": {
       "heading": "Ready to explore Casablanca?",
+      "description": "Browse available cars and start your reservation request.",
+      "button": "Browse available cars"
+    }
+  },
+    "locationCasablancaAirport": {
+    "meta": {
+      "title": "Car Rental at Casablanca Mohammed V Airport | Atlas Drive",
+      "description": "Rent a car at Casablanca Mohammed V Airport with Atlas Drive. Browse available vehicles, plan your pickup and explore Casablanca and Morocco by car."
+    },
+    "breadcrumb": { "home": "Home", "carRental": "Car Rental", "airport": "Casablanca Mohammed V Airport" },
+    "hero": {
+      "eyebrow": "Morocco · Mohammed V Airport",
+      "title": "Car Rental at Casablanca Mohammed V Airport",
+      "description": "Landing in Casablanca? Reserve a car ahead of your arrival and get moving as soon as you're through."
+    },
+    "whyRent": {
+      "heading": "Why rent a car when arriving at Mohammed V Airport?",
+      "paragraph1": "Arriving in a new country, the last thing you want is to spend your first hours coordinating transport for every leg of your trip. A rental car reserved ahead of time gives you a plan the moment you land.",
+      "paragraph2": "It also means you're not tied to a single base — you can head into Casablanca, or continue straight on toward another city, entirely on your own schedule."
+    },
+    "airportToCity": {
+      "heading": "Mohammed V Airport and getting into Casablanca",
+      "paragraph1": "Mohammed V International Airport is Casablanca's main international gateway, located to the southeast of the city center.",
+      "paragraph2": "From the airport, the road connects fairly directly into Casablanca — but as with any arrival, allow some flexibility in your timing rather than planning down to the minute.",
+      "exploreLinkLead": "If Casablanca itself is your main destination, our",
+      "exploreLinkLabel": "Casablanca car rental guide"
+    },
+    "howItWorks": {
+      "heading": "How airport car rental works with Atlas Drive",
+      "step1": "Choose your pickup and return dates around your flight schedule.",
+      "step2": "Browse the available vehicles for those dates.",
+      "step3": "Submit your reservation request online.",
+      "step4": "Atlas Drive confirms your reservation.",
+      "step5": "Pickup and return details are confirmed with you as part of the booking."
+    },
+    "pickupReturn": {
+      "heading": "Planning your pickup and return",
+      "paragraph1": "You can choose your preferred pickup location as part of the reservation process — the specific arrangement is confirmed with you directly rather than fixed in advance.",
+      "paragraph2": "The same applies to your return: plan it around your departure time, and confirm the details as part of your booking."
+    },
+    "flightPlanning": {
+      "heading": "Planning around your flight",
+      "paragraph1": "Give yourself a reasonable buffer after landing before your pickup time — clearing arrivals, collecting luggage, and getting oriented all take a little time.",
+      "paragraph2": "If you have specific flight details relevant to your pickup, you can include them as notes when submitting your reservation request."
+    },
+    "driving": {
+      "heading": "Driving from the airport",
+      "paragraph1": "The roads leaving the airport are generally straightforward, but give yourself time to adjust before merging into busier city traffic.",
+      "paragraph2": "If your trip continues beyond Casablanca, it's worth deciding your route before you're on the road rather than figuring it out mid-drive."
+    },
+    "destinations": {
+      "heading": "Where can you go from Casablanca Airport?",
+      "intro": "Mohammed V Airport puts you within reach of several parts of Morocco.",
+      "items": {
+        "casablanca": { "name": "Casablanca", "description": "Morocco's largest city, a short drive from the airport." },
+        "rabat": { "name": "Rabat", "description": "Morocco's capital, a practical onward stop from the airport." },
+        "elJadida": { "name": "El Jadida", "description": "A coastal town with a well-known Portuguese old town." },
+        "marrakech": { "name": "Marrakech", "description": "Further south, a popular longer road trip from the airport." },
+        "chefchaouen": { "name": "Chefchaouen", "description": "The blue-washed mountain town in the north, for a multi-day trip." }
+      }
+    },
+    "vehicleTypes": {
+      "heading": "Choosing the right rental car",
+      "intro": "The right car depends on where you're headed after landing.",
+      "items": {
+        "economy": { "name": "Economy", "description": "Practical for city driving and easier parking." },
+        "automatic": { "name": "Automatic", "description": "A convenient choice if you'd rather not deal with a manual gearbox after a long flight." },
+        "family": { "name": "Family", "description": "Extra room for passengers and luggage." },
+        "suv": { "name": "SUV", "description": "Useful for longer trips and additional space." }
+      },
+      "browseFleetLink": "Browse the full fleet"
+    },
+    "requirements": {
+      "heading": "Rental requirements",
+      "paragraph1": "You'll need a valid driving licence and identification to rent a car. Reservation details are confirmed as part of your booking.",
+      "paragraph2": "Specific conditions apply to each rental — these are shared with you when your reservation is confirmed."
+    },
+    "faq": {
+      "heading": "Frequently asked questions",
+      "items": {
+        "1": { "question": "Where is Casablanca Mohammed V Airport?", "answer": "It's Casablanca's main international airport, located southeast of the city center." },
+        "2": { "question": "Can I rent a car at Casablanca Mohammed V Airport?", "answer": "You can reserve a car online ahead of your arrival — pickup details are confirmed with you as part of the reservation process." },
+        "3": { "question": "How does airport car rental with Atlas Drive work?", "answer": "Choose your dates, browse available vehicles, and submit a reservation request. Atlas Drive confirms your booking, and pickup details are arranged with you directly." },
+        "4": { "question": "Can I drive from Mohammed V Airport to Casablanca?", "answer": "Yes — the airport connects fairly directly into the city." },
+        "5": { "question": "What car should I choose for an airport arrival?", "answer": "An automatic or economy car suits most arrivals. For longer trips beyond Casablanca, a family car or SUV may be more comfortable." },
+        "6": { "question": "What documents do I need to rent a car?", "answer": "A valid driving licence and identification are required. Full details are confirmed as part of your reservation." },
+        "7": { "question": "Can I return my rental around my departure date?", "answer": "Yes — plan your return date and time around your departure, and confirm the details as part of your booking." }
+      }
+    },
+    "cta": {
+      "heading": "Ready to plan your arrival?",
       "description": "Browse available cars and start your reservation request.",
       "button": "Browse available cars"
     }

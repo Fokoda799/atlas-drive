@@ -93,6 +93,7 @@ export default async function LocaleLayout({
 
   const currentLocale = locale as Locale;
   const messages = await getMessages();
+  
 
   return (
     <html
