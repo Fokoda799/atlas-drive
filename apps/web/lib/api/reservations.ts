@@ -10,8 +10,7 @@ import {
   RejectReservationPayload,
   CancelReservationPayload,
 } from "@/lib/types";
-import { FEATURED_CARS } from "@/lib/mock-data";
-import { getCarById } from "./cars";
+import { getCarAvailability, getCarById } from "./cars";
 import { apiFetch } from "./api-fetch";
 
 const MOCK_DELAY_MS = 500;
@@ -34,8 +33,7 @@ export async function getCarForReservation(carId: string): Promise<ReservationCa
     transmission: car.transmission,
     fuelType: car.fuelType,
     seats: car.seats,
-    airConditioning: car.airConditioning ?? true,
-    images: car.images ? [{ id: `${car.id}_img_1`, url: car.images[0].url, position: 0 }] : [],
+    images: car.images ? [{ id: `${car.id}_img_1`, url: car.images[0].url, position: 0, publicId: car.images[0].publicId }] : [],
   };
 
   return reservationCar
@@ -45,15 +43,7 @@ export async function getCarForReservation(carId: string): Promise<ReservationCa
 export async function checkReservationAvailability(
   params: AvailabilityCheckParams
 ): Promise<AvailabilityResult> {
-  const car = FEATURED_CARS.find((c) => c.id === params.carId);
-
-  // Mock rule only: cars flagged `available: false` in mock data are
-  // treated as unavailable for any date range, with a fixed return date.
-  if (car && !car.availability?.available) {
-    return delay({ available: false, availableFrom: "2026-08-25T10:00:00.000Z" });
-  }
-
-  return delay({ available: true, availableFrom: null });
+  return await getCarAvailability(params.carId, { pickupAt: params.pickupAt, returnAt: params.returnAt });
 }
 
 export async function createReservation(

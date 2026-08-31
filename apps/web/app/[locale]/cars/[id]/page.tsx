@@ -75,7 +75,6 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
     { key: "transmission", icon: "transmission", label: tCard("transmission_label"), value: tCard(`transmission.${car.transmission.toLowerCase()}`) },
     { key: "fuel", icon: "fuel", label: tCard("fuelType_label"), value: tCard(`fuelType.${fuelLabel[car.fuelType]}`) },
     { key: "seats", icon: "seats", label: tCard("seats_label"), value: String(car.seats) },
-    { key: "ac", icon: "ac", label: t("specs.ac"), value: car.airConditioning ? t("specs.acYes") : t("specs.acNo") },
     ...(car.year ? [{ key: "year", icon: "year" as const, label: t("specs.year"), value: String(car.year) }] : []),
   ];
 

@@ -44,7 +44,6 @@ export function ReservationCarSummary({ car }: ReservationCarSummaryProps) {
           <p className="text-sm text-muted-foreground">
             {t(`transmission.${String(car.transmission).toLowerCase()}`)} · {t(`fuelType.${String(car.fuelType).toLowerCase()}`)} ·{" "}
             {t("seats", { count: car.seats })}
-            {car.airConditioning ? ` · ${tr("airConditioning")}` : ""}
           </p>
 
           <div className="flex items-baseline gap-2 border-t border-border pt-3">

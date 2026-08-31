@@ -11,21 +11,6 @@ export async function RelatedCars({ currentCar }: RelatedCarsProps) {
   const t = await getTranslations("carDetails.related");
   const tFleet = await getTranslations("fleet");
 
-  const fleetCopy = {
-        available: tFleet("available"),
-        unavailable: tFleet("unavailable"),
-        perDay: tFleet("perDay"),
-        petrol: tFleet("petrol"),
-        diesel: tFleet("diesel"),
-        hybrid: tFleet("hybrid"),
-        electric: tFleet("electric"),
-        automatic: tFleet("automatic"),
-        manual: tFleet("manual"),
-        seats: tFleet("seats", { count: 0 }),
-        viewCar: tFleet("viewCar"),
-        noImage: tFleet("noImage"),
-    };
-
   let cars: PublicCarDto[] = [];
   try {
     const response = await getCars({ brand: currentCar.brand, limit: 5 });
@@ -44,7 +29,7 @@ export async function RelatedCars({ currentCar }: RelatedCarsProps) {
       <h2 className="mb-4 text-xl font-bold text-foreground">{t("heading")}</h2>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {cars.map((car) => (
-          <CarCard key={car.id} car={car} copy={fleetCopy} />
+          <CarCard key={car.id} car={car} />
         ))}
       </div>
     </section>

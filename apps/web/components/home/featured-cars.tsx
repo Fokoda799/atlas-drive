@@ -50,7 +50,7 @@ export async function FeaturedCars() {
         {cars.length > 0 ? (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3 ">
             {cars.map((car) => (
-              <CarCard key={car.id} car={car} copy={fleetCopy} />
+              <CarCard key={car.id} car={car} />
             ))}
           </div>
         ) : (

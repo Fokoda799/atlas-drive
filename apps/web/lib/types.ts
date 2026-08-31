@@ -52,7 +52,7 @@ export interface PublicCarDto {
   fuelType: FuelType;
   seats: number;
   doors: number;
-  features: CarFeature[]; // replaces airConditioning: boolean
+  features: CarFeature[];
   images?: ReservationCarImage[];
   availability?: { available: boolean; availableFrom: string | null };
 }
@@ -73,7 +73,7 @@ export interface AdminCarDto {
   fuelType: FuelType;
   seats: number;
   doors: number;
-  features: CarFeature[]; // replaces airConditioning: boolean
+  features: CarFeature[];
   images?: ReservationCarImage[];
   availability?: { available: boolean; availableFrom: string | null };
 }
@@ -108,12 +108,6 @@ export interface CarsResponse {
   meta: CarsMeta;
 }
 
-export interface ReservationCarImage {
-  id: string;
-  url: string;
-  position: number;
-}
-
 export interface ReservationCar {
   id: string;
   brand: string;
@@ -123,7 +117,6 @@ export interface ReservationCar {
   transmission: Transmission;
   fuelType: FuelType;
   seats: number;
-  airConditioning: boolean;
   images: ReservationCarImage[];
 }
 

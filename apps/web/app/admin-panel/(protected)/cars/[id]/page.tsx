@@ -98,7 +98,6 @@ export default function AdminCarDetailsPage({ params }: { params: Promise<{ id: 
           <DetailItem label="Transmission" value={car.transmission === "AUTOMATIC" ? "Automatic" : "Manual"} />
           <DetailItem label="Fuel type" value={car.fuelType} />
           <DetailItem label="Seats" value={String(car.seats)} />
-          <DetailItem label="Air conditioning" value={car.airConditioning ? "Yes" : "No"} />
         </dl>
       </section>
 

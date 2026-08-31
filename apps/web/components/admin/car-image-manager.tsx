@@ -18,7 +18,7 @@ interface CarImageManagerProps {
   // reattached) — even if nothing was staged at all. The parent decides
   // what this means (redirect, reset for another car, etc.), this
   // component only reports "done."
-  onFlushed: (carId: string, finalImages: ReservationCarImage[]) => void;
+  onFlushed?: (carId: string, finalImages: ReservationCarImage[]) => void;
   // Images already sitting in Cloudinary from a previous car — seeded once
   // on mount as "pending", so they get attached (not re-uploaded) once
   // this car is created. Only meaningful when carId is not yet set.
@@ -94,8 +94,8 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
 
     console.log("CarImageManager render", flushingRef.current, carId, pending.length, images.length);
     (async () => {
-      if (pending.length === 0) {
-        onFlushed(carId, images);
+      if (pending.length) {
+        onFlushed?.(carId, images);
         flushingRef.current = false;
         return;
       }
@@ -141,7 +141,7 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
       }
 
       setUploading(false);
-      onFlushed(carId, finalImages);
+      onFlushed?.(carId, finalImages);
       flushingRef.current = false;
     })();
   }, [carId]); // eslint-disable-line react-hooks/exhaustive-deps
