@@ -22,7 +22,7 @@ import { CheckCarAvailabilityDto } from './dto/check-car-availability.dto';
 import { CreateCarImageDto } from './dto/creat-car-image.dto';
 import { UpdateCarImageDto } from './dto/update-car-image.dto';
 import { GetCarsDto } from './dto/get-cars.dto';
-import { OptionalAccessTokenGuard } from 'src/auth/guards/optional-auth.guard';
+import { OptionalAccessTokenGuard } from '../auth/guards/optional-auth.guard';
 
 @Controller('cars')
 export class CarsController {
