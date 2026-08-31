@@ -28,7 +28,6 @@ export interface RentalSearchProps {
   buttonClassName?: string;
   showSearchButton?: boolean;
   hideDatePrompt?: boolean;
-  /** Opens the location menu upward when there is not enough viewport space below it. */
   flipLocationSelector?: boolean;
 }
 

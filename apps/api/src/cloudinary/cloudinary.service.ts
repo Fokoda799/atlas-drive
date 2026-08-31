@@ -42,6 +42,25 @@ export class CloudinaryService {
     };
   }
 
+  async listImages(folder: string, nextCursor?: string) {
+    const result = await cloudinary.api.resources({
+      type: 'upload',
+      prefix: folder,
+      max_results: 30,
+      next_cursor: nextCursor,
+    });
+
+    return {
+      images: result.resources.map((r: any) => ({
+        publicId: r.public_id,
+        url: r.secure_url,
+        width: r.width,
+        height: r.height,
+      })),
+      nextCursor: result.next_cursor ?? null,
+    };
+  }
+
   async deleteImage(publicId: string) {
     return cloudinary.uploader.destroy(publicId);
   }

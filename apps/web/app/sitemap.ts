@@ -2,32 +2,22 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/seo/site";
 
-const locales = routing.locales;
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    ...locales.map((locale) => ({
-      url: `${SITE_URL}/${locale}`,
-      changeFrequency: "weekly" as const,
-      priority: 1,
-    })),
-
-    ...locales.map((locale) => ({
-      url: `${SITE_URL}/${locale}/cars`,
-      changeFrequency: "daily" as const,
-      priority: 0.8,
-    })),
-
-    ...locales.map((locale) => ({
-      url: `${SITE_URL}/${locale}/location-voiture/casablanca`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
-
-    ...locales.map((locale) => ({
-      url: `${SITE_URL}/${locale}/location-voiture/aeroport-casablanca-mohammed-v`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
+  const locationPaths = [
+    "/",
+    "/cars",
+    "/location-voiture/casablanca",
+    "/location-voiture/aeroport-casablanca-mohammed-v",
+    "/location-voiture/marrakech",
+    "/location-voiture/aeroport-marrakech-menara",
   ];
+
+  return routing.locales.flatMap((locale) =>
+    locationPaths.map((path) => ({
+      url: `${SITE_URL}/${locale}${path}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    }))
+  );
 }

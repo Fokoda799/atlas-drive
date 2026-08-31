@@ -26,31 +26,58 @@ export type Transmission =
   | "MANUAL"
   | "AUTOMATIC";
 
+export type CarFeature =
+  | "AIR_CONDITIONING"
+  | "BACKUP_CAMERA"
+  | "CRUISE_CONTROL"
+  | "BLUETOOTH"
+  | "START_STOP"
+  | "GPS"
+  | "PARKING_SENSORS"
+  | "USB"
+  | "APPLE_CARPLAY"
+  | "ANDROID_AUTO"
+  | "CHILD_SEAT"
+  | "KEYLESS_ENTRY"
+  | "AUTOMATIC_CLIMATE_CONTROL";
+
 export interface PublicCarDto {
   id: string;
   brand: string;
   model: string;
   year: number | null;
-
   pricePerDay: string;
-
+  category: CarCategory;
   transmission: Transmission;
   fuelType: FuelType;
-
   seats: number;
-  airConditioning: boolean;
-
-  images?: {
-    id: string;
-    url: string;
-    position: number;
-  }[];
-
-  availability?: {
-    available: boolean;
-    availableFrom: string | null;
-  };
+  doors: number;
+  features: CarFeature[]; // replaces airConditioning: boolean
+  images?: ReservationCarImage[];
+  availability?: { available: boolean; availableFrom: string | null };
 }
+
+export interface AdminCarDto {
+  registrationNumber: string;
+  currentMileage: number | null;
+  basePricePerDay: number;
+  markupRate: number;
+  status: CarStatus;
+  id: string;
+  brand: string;
+  model: string;
+  year: number | null;
+  pricePerDay: string;
+  category: CarCategory;
+  transmission: Transmission;
+  fuelType: FuelType;
+  seats: number;
+  doors: number;
+  features: CarFeature[]; // replaces airConditioning: boolean
+  images?: ReservationCarImage[];
+  availability?: { available: boolean; availableFrom: string | null };
+}
+
 
 export interface GetCarsParams {
   page?: number;
@@ -65,6 +92,7 @@ export interface GetCarsParams {
   pickupAt?: string;
   returnAt?: string;
   sort?: "recommended" | "priceLow" | "priceHigh" | "newest";
+  category?: CarCategory;
 }
 
 export interface CarsMeta {
@@ -155,6 +183,7 @@ export interface LoginResponse extends AuthTokens {
 
 export type ReservationStatus = "PENDING" | "WAITING" | "CONFIRMED" | "REJECTED" | "CANCELLED" | "EXPIRED";
 export type CarStatus = "ACTIVE" | "MAINTENANCE" | "HIDDEN";
+export type CarCategory = "ECONOMY" | "COMPACT" | "SEDAN" | "SUV" | "FAMILY" | "LUXURY";
 
 export interface AdminReservationDto {
   id: string;
@@ -210,11 +239,32 @@ export interface CreateCarPayload {
   year: number;
   basePricePerDay: number;
   markupRate: number;
-  transmission: "MANUAL" | "AUTOMATIC";
-  fuelType: "PETROL" | "DIESEL" | "HYBRID" | "ELECTRIC";
+  category: CarCategory;
+  features: CarFeature[];
+  transmission: Transmission;
+  fuelType: FuelType;
   seats: number;
-  airConditioning?: boolean;
+  doors: number;
+  images?: ReservationCarImage[];
   currentMileage?: number;
 }
 
 export type UpdateCarPayload = Partial<Omit<CreateCarPayload, "registrationNumber">>;
+
+export type CarsFilterState = {
+  brand: string | null;
+  category: CarCategory | null;
+  fuelType: FuelType | null;
+  transmission: Transmission | null;
+  seats: number | null;
+  minPrice: string;
+  maxPrice: string;
+};
+
+export interface ReservationCarImage {
+  id: string;
+  url: string;
+  publicId: string; // was missing — the backend already returns this
+  position: number;
+}
+

@@ -48,9 +48,15 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
     answer: t(`faq.items.${i}.answer`),
   }));
 
-  const destinations = ["rabat", "elJadida", "marrakech", "chefchaouen"].map((key) => ({
-    name: t(`destinations.items.${key}.name`),
-    description: t(`destinations.items.${key}.description`),
+  const destinations = [
+    { key: "rabat", href: null },
+    { key: "elJadida", href: null },
+    { key: "marrakech", href: `/${locale}/location-voiture/marrakech` },
+    { key: "chefchaouen", href: null },
+  ].map((d) => ({
+    name: t(`destinations.items.${d.key}.name`),
+    description: t(`destinations.items.${d.key}.description`),
+    href: d.href,
   }));
 
   const vehicleTypes = ["economy", "automatic", "family", "suv"].map((key) => ({
@@ -77,7 +83,7 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
         </div>
       </div>
 
-      <LocationHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} />
+      <LocationHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} city={t("hero.location")} bg="casablanca" />
 
       <LocationSection heading={t("whyRent.heading")}>
         <p>{t("whyRent.paragraph1")}</p>
@@ -120,6 +126,11 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
             <li key={d.name} className="rounded-lg border border-border bg-surface p-3">
               <p className="font-medium text-foreground">{d.name}</p>
               <p className="mt-1 text-sm text-muted-foreground">{d.description}</p>
+              {d.href && (
+                <Link href={d.href} className="mt-2 inline-block text-sm font-medium text-primary hover:underline">
+                  {t("destinations.learnMore")}
+                </Link>
+              )}
             </li>
           ))}
         </ul>

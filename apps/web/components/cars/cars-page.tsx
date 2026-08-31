@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { PublicCarDto, FuelType, Transmission, GetCarsParams, CarsMeta } from "@/lib/types";
+import { PublicCarDto, FuelType, Transmission, GetCarsParams, CarsMeta, CarsFilterState, CarCategory } from "@/lib/types";
 import { CarsSearchSummary } from "@/components/cars/cars-search-summary";
 import { CarsFilters } from "@/components/cars/cars-filters";
 import { CarsSort, SortOption } from "@/components/cars/cars-sort";
@@ -18,15 +18,6 @@ interface CarsPageProps {
   initialSearch: GetCarsParams;
 }
 
-type CarsFilterState = {
-  brand: string | null;
-  fuelType: FuelType | null;
-  transmission: Transmission | null;
-  seats: number | null;
-  minPrice: string;
-  maxPrice: string;
-};
-
 export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
   const t = useTranslations("cars");
   const router = useRouter();
@@ -37,6 +28,7 @@ export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
 
   const [filters, setFilters] = useState<CarsFilterState>({
     brand: initialSearch.brand ?? null,
+    category: initialSearch.category ?? null,
     fuelType: (initialSearch.fuelType as FuelType | undefined) ?? null,
     transmission: (initialSearch.transmission as Transmission | undefined) ?? null,
     seats: initialSearch.seats ?? null,
@@ -44,7 +36,7 @@ export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
     maxPrice: initialSearch.maxPrice?.toString() ?? "",
   });
   const [sort, setSort] = useState<SortOption>((initialSearch.sort as SortOption) ?? "recommended");
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // NOTE: these options are derived only from the *current page* of results,
   // not the full catalog. That's fine for the mock dataset but will produce
@@ -53,6 +45,7 @@ export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
   // with a dedicated filter-metadata endpoint (or a static list) before
   // relying on this in production.
   const brandOptions = useMemo(() => uniqueSorted(cars.map((c) => c.brand)), [cars]);
+  const categoryOptions = useMemo(() => uniqueSorted(cars.map((c) => c.category)) as CarCategory[], [cars]);
   const fuelTypeOptions = useMemo(() => uniqueSorted(cars.map((c) => c.fuelType)) as FuelType[], [cars]);
   const transmissionOptions = useMemo(
     () => uniqueSorted(cars.map((c) => c.transmission)) as Transmission[],
@@ -88,8 +81,9 @@ export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
   }
 
   function handleClearFilters() {
-    const cleared = {
+    const cleared: CarsFilterState = {
       brand: null,
+      category: null,
       fuelType: null,
       transmission: null,
       seats: null,
@@ -99,6 +93,7 @@ export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
     setFilters(cleared);
     updateParams({
       brand: null,
+      category: null,
       fuelType: null,
       transmission: null,
       seats: null,
@@ -111,6 +106,7 @@ export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
     setFilters(next);
     updateParams({
       brand: next.brand,
+      category: next.category,
       fuelType: next.fuelType,
       transmission: next.transmission,
       seats: next.seats?.toString() ?? null,
@@ -143,64 +139,54 @@ export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
-        <aside className="hidden lg:block">
-          <div className="sticky top-24">
-            <CarsFilters
-              filters={filters}
-              onChange={handleFilterChange}
-              onClear={handleClearFilters}
-              brandOptions={brandOptions}
-              fuelTypeOptions={fuelTypeOptions}
-              transmissionOptions={transmissionOptions}
-              seatOptions={seatOptions}
-            />
-          </div>
-        </aside>
-
-        <div>
-          <div className="mb-4 flex items-center justify-between gap-4">
-            <button
-              type="button"
-              onClick={() => setMobileFiltersOpen(true)}
-              className="inline-flex items-center gap-2 rounded-md border border-border px-3.5 py-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
-            >
-              <FilterIcon />
-              {t("filters.title")}
-            </button>
-            <p className="hidden text-sm text-muted-foreground lg:block">
-              {t("results.available", { count: meta.total })}
-            </p>
-            <CarsSort value={sort} onChange={handleSortChange} />
-          </div>
-
-          <p className="mb-4 text-sm text-muted-foreground lg:hidden">
-            {t("results.available", { count: meta.total })}
-          </p>
-
-          {meta.total === 0 ? (
-            <CarsEmptyState onClear={handleClearFilters} />
-          ) : (
-            isLoading ? (<CarCardSkeletonGrid count={9} />)
-              : <CarsGrid cars={cars} pickupAt={initialSearch.pickupAt} returnAt={initialSearch.returnAt} pickupCity={initialSearch.pickupCity} />
-          )}
-
-          <CarsPagination currentPage={meta.page} totalPages={meta.totalPages} onChange={handlePageChange} />
-        </div>
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <button
+          type="button"
+          onClick={() => setFiltersOpen(true)}
+          aria-expanded={filtersOpen}
+          className="inline-flex items-center gap-2 rounded-md border border-border px-3.5 py-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <FilterIcon />
+          {t("filters.title")}
+        </button>
+        <p className="hidden text-sm text-muted-foreground sm:block">
+          {t("results.available", { count: meta.total })}
+        </p>
+        <CarsSort value={sort} onChange={handleSortChange} />
       </div>
 
-      {mobileFiltersOpen && (
-        <MobileFiltersDrawer onClose={() => setMobileFiltersOpen(false)} title={t("filters.title")}>
+      <p className="mb-4 text-sm text-muted-foreground sm:hidden">
+        {t("results.available", { count: meta.total })}
+      </p>
+
+      {meta.total === 0 ? (
+        <CarsEmptyState onClear={handleClearFilters} />
+      ) : isLoading ? (
+        <CarCardSkeletonGrid count={9} />
+      ) : (
+        <CarsGrid
+          cars={cars}
+          pickupAt={initialSearch.pickupAt}
+          returnAt={initialSearch.returnAt}
+          pickupCity={initialSearch.pickupCity}
+        />
+      )}
+
+      <CarsPagination currentPage={meta.page} totalPages={meta.totalPages} onChange={handlePageChange} />
+
+      {filtersOpen && (
+        <FiltersDrawer onClose={() => setFiltersOpen(false)} title={t("filters.title")}>
           <CarsFilters
             filters={filters}
             onChange={handleFilterChange}
             onClear={handleClearFilters}
             brandOptions={brandOptions}
+            categoryOptions={categoryOptions}
             fuelTypeOptions={fuelTypeOptions}
             transmissionOptions={transmissionOptions}
             seatOptions={seatOptions}
           />
-        </MobileFiltersDrawer>
+        </FiltersDrawer>
       )}
     </div>
   );
@@ -218,7 +204,7 @@ function FilterIcon() {
   );
 }
 
-function MobileFiltersDrawer({
+function FiltersDrawer({
   title,
   onClose,
   children,
@@ -229,69 +215,52 @@ function MobileFiltersDrawer({
 }) {
   useEffect(() => {
     const originalOverflow = document.body.style.overflow;
-
-    // Prevent the page behind the drawer from scrolling.
     document.body.style.overflow = "hidden";
-
     return () => {
       document.body.style.overflow = originalOverflow;
     };
   }, []);
 
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 z-50 lg:hidden">
-      {/* Backdrop */}
+    <div className="fixed inset-0 z-50">
+      {/* Backdrop — blurred, per request */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-secondary/50"
+        className="absolute inset-0 bg-secondary/50 backdrop-blur-sm"
         onClick={onClose}
       />
 
-      {/* Drawer */}
+      {/* Drawer — pinned to the inline-start edge (left in LTR, right in
+          RTL) via the `start-0` logical property. Fixes a prior typo
+          (`inser-s-0`) that left the drawer with no horizontal anchor at
+          all. */}
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="
-          absolute inset-y-0 inser-s-0
-          flex w-full max-w-xs flex-col
-          bg-surface shadow-2xl
-        "
+        className="absolute inset-y-0 start-0 flex w-full max-w-xs flex-col bg-surface shadow-2xl"
       >
-        {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-4">
-          <h2 className="font-semibold text-foreground">
-            {title}
-          </h2>
-
+          <h2 className="font-semibold text-foreground">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="
-              rounded p-1
-              text-muted-foreground
-              hover:text-foreground
-              focus-visible:outline-none
-              focus-visible:ring-2
-              focus-visible:ring-primary
-            "
+            className="rounded p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <CloseIcon />
           </button>
         </div>
 
-        {/* Scrollable filters */}
-        <div
-          className="
-            min-h-0
-            flex-1
-            overflow-y-auto
-            overscroll-contain
-            px-5 py-5
-            touch-pan-y
-          "
-        >
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 touch-pan-y">
           {children}
         </div>
       </div>

@@ -1,4 +1,5 @@
 import {
+  IsArray,
   IsEnum,
   IsInt,
   IsISO8601,
@@ -10,7 +11,7 @@ import {
   MinLength,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { FuelType, Transmission } from '@prisma/client';
+import { CarCategory, CarFeature, FuelType, Transmission } from '@prisma/client';
 
 export enum CarSort {
   RECOMMENDED = "recommended",
@@ -38,6 +39,10 @@ export class GetCarsDto {
   brand?: string;
 
   @IsOptional()
+  @IsEnum(CarCategory)
+  category?: CarCategory;
+
+  @IsOptional()
   @IsEnum(FuelType)
   fuelType?: FuelType;
 
@@ -50,6 +55,11 @@ export class GetCarsDto {
   @IsInt()
   @Min(1)
   seats?: number;
+
+  @IsArray()
+  @IsEnum(CarFeature, { each: true })
+  @IsOptional()
+  features?: CarFeature[];  
 
   @IsOptional()
   @Type(() => Number)

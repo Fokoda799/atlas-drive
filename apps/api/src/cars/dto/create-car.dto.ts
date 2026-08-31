@@ -1,4 +1,5 @@
 import {
+  IsArray,
   IsBoolean,
   IsEnum,
   IsInt,
@@ -10,12 +11,17 @@ import {
   MinLength,
 } from 'class-validator';
 
-import { FuelType, Transmission } from '@prisma/client';
+import { CarCategory, CarFeature, FuelType, Transmission } from '@prisma/client';
 
 export class CreateCarDto {
   @IsString()
   @MinLength(1)
   registrationNumber!: string;
+
+  @IsArray()
+  @IsEnum(CarFeature, { each: true })
+  @IsOptional()
+  features?: CarFeature[];
 
   @IsString()
   @MinLength(1)
@@ -38,6 +44,9 @@ export class CreateCarDto {
   @Min(0)
   markupRate!: number;
 
+  @IsEnum(CarCategory)
+  category!: CarCategory;
+
   @IsEnum(Transmission)
   transmission!: Transmission;
 
@@ -48,9 +57,9 @@ export class CreateCarDto {
   @Min(1)
   seats!: number;
 
-  @IsBoolean()
-  @IsOptional()
-  airConditioning?: boolean;
+  @IsInt()
+  @Min(1)
+  doors!: number; 
 
   @IsInt()
   @Min(0)

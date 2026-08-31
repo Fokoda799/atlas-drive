@@ -40,19 +40,27 @@ model Car {
   year               Int?
   basePricePerDay    Decimal       @db.Decimal(10, 2)
   markupRate         Decimal       @db.Decimal(5, 2)
+
+  category           CarCategory
   transmission       Transmission
   fuelType           FuelType
+
   seats              Int
-  airConditioning    Boolean       @default(true)
+  doors              Int
+  features           CarFeature[]  @default([])
+
   currentMileage     Int?
   status             CarStatus     @default(ACTIVE)
+
   createdAt          DateTime      @default(now())
   updatedAt          DateTime      @updatedAt
+
   images             CarImage[]
   reservations       Reservation[]
 
   @@index([status])
   @@index([brand, model])
+  @@index([category])
 }
 
 model CarImage {
@@ -112,6 +120,7 @@ enum CarStatus {
   ACTIVE
   MAINTENANCE
   HIDDEN
+  UNAVAILABLE
 }
 
 enum Transmission {
@@ -134,3 +143,29 @@ enum ReservationStatus {
   CANCELLED
   EXPIRED
 }
+
+enum CarCategory {
+  ECONOMY
+  COMPACT
+  SEDAN
+  SUV
+  FAMILY
+  LUXURY
+}
+
+enum CarFeature {
+  AIR_CONDITIONING
+  BACKUP_CAMERA
+  CRUISE_CONTROL
+  BLUETOOTH
+  START_STOP
+  GPS
+  PARKING_SENSORS
+  USB
+  APPLE_CARPLAY
+  ANDROID_AUTO
+  CHILD_SEAT
+  KEYLESS_ENTRY
+  AUTOMATIC_CLIMATE_CONTROL
+}
+

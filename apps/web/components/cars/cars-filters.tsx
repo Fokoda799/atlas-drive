@@ -2,22 +2,14 @@
 
 import { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { FuelType, Transmission } from "@/lib/types";
-
-interface CarsFilterState {
-  brand: string | null;
-  fuelType: FuelType | null;
-  transmission: Transmission | null;
-  seats: number | null;
-  minPrice: string;
-  maxPrice: string;
-}
+import { FuelType, Transmission, CarsFilterState, CarCategory } from "@/lib/types";
 
 interface CarsFiltersProps {
   filters: CarsFilterState;
   onChange: (next: CarsFilterState) => void;
   onClear: () => void;
   brandOptions: string[];
+  categoryOptions: CarCategory[];
   fuelTypeOptions: FuelType[];
   transmissionOptions: Transmission[];
   seatOptions: number[];
@@ -28,6 +20,7 @@ export function CarsFilters({
   onChange,
   onClear,
   brandOptions,
+  categoryOptions,
   fuelTypeOptions,
   transmissionOptions,
   seatOptions,
@@ -59,6 +52,17 @@ export function CarsFilters({
             label={brand}
             checked={filters.brand === brand}
             onChange={() => onChange({ ...filters, brand: filters.brand === brand ? null : brand })}
+          />
+        ))}
+      </FilterGroup>
+
+      <FilterGroup label={t("category")}>
+        {categoryOptions.map((category) => (
+          <CheckboxRow
+            key={category}
+            label={tCard(`category.${translationKey(category)}`)}
+            checked={filters.category === category}
+            onChange={() => onChange({ ...filters, category: filters.category === category ? null : category })}
           />
         ))}
       </FilterGroup>

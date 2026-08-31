@@ -7,6 +7,7 @@ import {
   Patch,
   Post,
   Query,
+  Request,
 } from '@nestjs/common';
 import { UseGuards } from '@nestjs/common';
 
@@ -21,6 +22,7 @@ import { CheckCarAvailabilityDto } from './dto/check-car-availability.dto';
 import { CreateCarImageDto } from './dto/creat-car-image.dto';
 import { UpdateCarImageDto } from './dto/update-car-image.dto';
 import { GetCarsDto } from './dto/get-cars.dto';
+import { OptionalAccessTokenGuard } from 'src/auth/guards/optional-auth.guard';
 
 @Controller('cars')
 export class CarsController {
@@ -39,9 +41,10 @@ export class CarsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  @UseGuards(OptionalAccessTokenGuard)
+  findOne(@Param('id') id: string, @Request() req: any) {
     console.log("findOne query params:", id);
-    return this.carsService.findOne(id);
+    return this.carsService.findOne(id, req.user?.role || 'user');
   }
 
   @UseGuards(AccessTokenGuard, RolesGuard)
@@ -109,5 +112,13 @@ export class CarsController {
     @Body() dto: UpdateCarImageDto,
   ) {
     return this.carsService.updateImage(id, imageId, dto);
+  }
+
+  // cars.controller.ts — new route, admin-only like the rest of car management
+  @Get('media/library')
+  @UseGuards(AccessTokenGuard, RolesGuard)
+  @Roles(Role.ADMIN, Role.STAFF)
+  listMediaLibrary(@Query('cursor') cursor?: string) {
+    return this.carsService.listImages(cursor);
   }
 }

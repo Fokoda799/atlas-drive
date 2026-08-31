@@ -133,6 +133,8 @@
       "fuelType": "Type de carburant",
       "transmission": "Transmission",
       "seats": "Places",
+      "doors": "Portes",
+      "category": "Catégorie",
       "minPrice": "Prix minimum (MAD)",
       "maxPrice": "Prix maximum (MAD)",
       "clear": "Effacer les filtres"
@@ -157,14 +159,20 @@
   },
   "carCard": {
     "transmission": {
-      "automatic": "Automatique",
-      "manual": "Manuelle"
+      "AUTOMATIC": "Automatique",
+      "MANUAL": "Manuelle"
     },
     "fuelType": {
-      "petrol": "Essence",
-      "diesel": "Diesel",
-      "hybrid": "Hybride",
-      "electric": "Électrique"
+      "PETROL": "Essence",
+      "DIESEL": "Diesel",
+      "HYBRID": "Hybride",
+      "ELECTRIC": "Électrique"
+    },
+    "category": {
+      "economy": "Économique",
+      "automatic": "Automatique",
+      "family": "Familiale",
+      "suv": "SUV"
     },
     "seats": "{count, plural, one {# place} other {# places}}",
     "perDay": "/ jour",
@@ -175,7 +183,27 @@
     "reserve": "Réserver",
     "transmission_label": "Boîte de vitesses",
     "fuelType_label": "Carburant",
-    "seats_label": "Places"
+    "seats_label": "Places",
+    "yearLabel": "Année",
+    "fuelTypeLabel": "Carburant",
+    "transmissionLabel": "Boîte",
+    "seatsLabel": "Places",
+    "airConditioning": "Climatisation",
+    "features": {
+      "AIR_CONDITIONING": "Climatisation",
+      "BACKUP_CAMERA": "Caméra de recul",
+      "CRUISE_CONTROL": "Régulateur de vitesse",
+      "BLUETOOTH": "Bluetooth",
+      "START_STOP": "Start & Stop",
+      "GPS": "GPS",
+      "PARKING_SENSORS": "Capteurs de stationnement",
+      "USB": "USB",
+      "APPLE_CARPLAY": "Apple CarPlay",
+      "ANDROID_AUTO": "Android Auto",
+      "CHILD_SEAT": "Siège enfant",
+      "KEYLESS_ENTRY": "Ouverture sans clé",
+      "AUTOMATIC_CLIMATE_CONTROL": "Climatisation automatique"
+    }
   },
   "carDetails": {
     "specsHeading": "Caractéristiques",
@@ -330,6 +358,7 @@
     },
     "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "casablanca": "Casablanca" },
     "hero": {
+      "location": "Casablanca",
       "eyebrow": "Maroc · Casablanca",
       "title": "Location de voiture à Casablanca",
       "description": "Choisissez une voiture, vos dates, et partez à la découverte de la plus grande ville du Maroc et au-delà."
@@ -372,7 +401,8 @@
         "elJadida": { "name": "El Jadida", "description": "Une ville côtière avec une cité portugaise réputée, pour une journée tranquille loin de la ville." },
         "marrakech": { "name": "Marrakech", "description": "Plus au sud, une destination classique pour un plus long trajet." },
         "chefchaouen": { "name": "Chefchaouen", "description": "La ville bleue du nord — un trajet de plusieurs jours mémorable." }
-      }
+      },
+      "learnMore": "En savoir plus" 
     },
     "vehicleTypes": {
       "heading": "Choisir la bonne voiture de location",
@@ -414,6 +444,7 @@
     },
     "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "airport": "Aéroport Mohammed V de Casablanca" },
     "hero": {
+      "location": "Aéroport Mohammed V Casablanca",
       "eyebrow": "Maroc · Aéroport Mohammed V",
       "title": "Location de voiture à l'aéroport Mohammed V de Casablanca",
       "description": "Vous atterrissez à Casablanca ? Réservez une voiture avant votre arrivée et partez dès la sortie de l'aéroport."
@@ -462,7 +493,8 @@
         "elJadida": { "name": "El Jadida", "description": "Une ville côtière avec une cité portugaise réputée." },
         "marrakech": { "name": "Marrakech", "description": "Plus au sud, une destination populaire pour un trajet plus long depuis l'aéroport." },
         "chefchaouen": { "name": "Chefchaouen", "description": "La ville bleue du nord, pour un trajet de plusieurs jours." }
-      }
+      },
+      "learnMore": "En savoir plus" 
     },
     "vehicleTypes": {
       "heading": "Choisir la bonne voiture de location",
@@ -496,6 +528,251 @@
       "heading": "Prêt à organiser votre arrivée ?",
       "description": "Parcourez les voitures disponibles et démarrez votre demande de réservation.",
       "button": "Voir les voitures disponibles"
+    }
+  },
+  "locationMarrakech": {
+    "meta": {
+      "title": "Location de voiture à Marrakech | Atlas Drive",
+      "description": "Louez une voiture à Marrakech avec Atlas Drive et explorez la médina, l'Atlas et au-delà. Parcourez les véhicules disponibles et planifiez votre séjour."
+    },
+    "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "marrakech": "Marrakech" },
+    "hero": {
+      "location": "Marrakech",
+      "eyebrow": "Maroc · Marrakech",
+      "title": "Location de voiture à Marrakech",
+      "description": "Choisissez une voiture, vos dates, et explorez Marrakech et ses environs à votre propre rythme."
+    },
+    "whyRent": {
+      "heading": "Pourquoi louer une voiture à Marrakech ?",
+      "paragraph1": "La médina de Marrakech se découvre surtout à pied, mais la ville et ses environs — l'Atlas, les routes du désert, la côte — s'ouvrent bien davantage avec une voiture.",
+      "paragraph2": "Une location vous permet d'organiser vos excursions selon votre propre rythme plutôt que selon des circuits de groupe fixes."
+    },
+    "howItWorks": {
+      "heading": "Comment fonctionne la location de voiture à Marrakech",
+      "paragraph1": "Parcourez la flotte disponible, choisissez vos dates de départ et de retour, et envoyez une demande de réservation en ligne.",
+      "paragraph2": "Atlas Drive confirme votre réservation avant le début de votre location."
+    },
+    "pickupOptions": {
+      "heading": "Options de prise en charge à Marrakech",
+      "paragraph1": "Choisissez votre lieu de prise en charge préféré lors de la réservation. Les détails précis sont confirmés avec vous dans le cadre du processus de réservation."
+    },
+    "airport": {
+      "heading": "Aéroport de Marrakech Ménara",
+      "paragraph1": "De nombreux visiteurs arrivent par l'aéroport de Marrakech Ménara, à courte distance de la ville.",
+      "airportPageLink": "Consultez notre guide de location de voiture à l'aéroport de Marrakech Ménara"
+    },
+    "medina": {
+      "heading": "Conduire près de la médina",
+      "paragraph1": "La vieille ville de la médina est en grande partie fermée aux voitures — ruelles étroites, circulation piétonne et zones sans voiture font de la marche (ou d'un court trajet en taxi) le moyen pratique de s'y déplacer.",
+      "paragraph2": "Se garer juste à l'extérieur de la médina et continuer à pied est l'approche habituelle — pensez-y en planifiant vos lieux de prise en charge et de retour."
+    },
+    "desertTrips": {
+      "heading": "Excursions vers l'Atlas et au-delà",
+      "paragraph1": "Marrakech est un point de départ naturel pour des excursions vers l'Atlas, vers Ouarzazate, ou vers le désert d'Agafay — des trajets qui peuvent comporter de longues portions avec peu de services.",
+      "paragraph2": "Pour ces trajets, prévoyez vos arrêts essence à l'avance et accordez-vous du temps supplémentaire sur les routes de montagne, souvent plus sinueuses et plus lentes qu'elles ne paraissent sur une carte."
+    },
+    "destinations": {
+      "heading": "Où partir en voiture depuis Marrakech ?",
+      "intro": "Marrakech vous met à portée des montagnes, du désert et de la côte.",
+      "learnMore": "En savoir plus",
+      "items": {
+        "essaouira": { "name": "Essaouira", "description": "Une ville côtière paisible, excursion d'une journée populaire depuis Marrakech." },
+        "atlasMountains": { "name": "Atlas", "description": "La vallée de l'Ourika et ses villages environnants, une escapade facile." },
+        "ouarzazate": { "name": "Ouarzazate", "description": "La porte du désert, au-delà du col de montagne." },
+        "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc, un trajet plus long vers le nord." }
+      }
+    },
+    "vehicleTypes": {
+      "heading": "Choisir la bonne voiture de location",
+      "intro": "Chaque type d'excursion à Marrakech appelle une voiture différente.",
+      "items": {
+        "economy": { "name": "Économique", "description": "Facile à garer et à conduire dans la ville nouvelle, avec un coût réduit." },
+        "automatic": { "name": "Automatique", "description": "Un choix pratique pour la circulation en ville." },
+        "family": { "name": "Familiale", "description": "Plus d'espace pour les passagers et les bagages." },
+        "suv": { "name": "SUV", "description": "Une garde au sol et un confort supplémentaires pour les routes de montagne et de désert." }
+      },
+      "browseFleetLink": "Voir toute la flotte"
+    },
+    "requirements": {
+      "heading": "Conditions de location",
+      "paragraph1": "Un permis de conduire valide et une pièce d'identité sont nécessaires pour louer une voiture. Les détails de réservation sont confirmés lors de votre demande.",
+      "paragraph2": "Des conditions spécifiques s'appliquent à chaque location — elles vous sont communiquées lors de la confirmation."
+    },
+    "faq": {
+      "heading": "Questions fréquentes",
+      "items": {
+        "1": { "question": "Où puis-je louer une voiture à Marrakech ?", "answer": "Parcourez la flotte Atlas Drive en ligne, choisissez vos dates et vos préférences de prise en charge, puis envoyez une demande de réservation." },
+        "2": { "question": "Puis-je conduire à l'intérieur de la médina de Marrakech ?", "answer": "La vieille ville est en grande partie sans voiture — garez-vous juste à l'extérieur et continuez à pied." },
+        "3": { "question": "Puis-je louer une voiture près de l'aéroport de Marrakech Ménara ?", "answer": "Oui — consultez notre guide dédié à l'aéroport de Marrakech Ménara pour les détails liés à votre arrivée." },
+        "4": { "question": "Quel type de voiture est le mieux adapté à Marrakech ?", "answer": "Une voiture économique ou automatique convient à la conduite en ville. Pour les routes de montagne ou de désert, un SUV peut être plus confortable." },
+        "5": { "question": "Puis-je conduire de Marrakech vers le désert ou la côte ?", "answer": "Oui — Marrakech est un point de départ courant pour des trajets vers l'Atlas, Ouarzazate et Essaouira." },
+        "6": { "question": "Quels documents faut-il pour louer une voiture à Marrakech ?", "answer": "Un permis de conduire valide et une pièce d'identité sont nécessaires. Les détails complets sont confirmés lors de la réservation." }
+      }
+    },
+    "cta": {
+      "heading": "Prêt à découvrir Marrakech ?",
+      "description": "Parcourez les voitures disponibles et démarrez votre demande de réservation.",
+      "button": "Voir les voitures disponibles"
+    }
+  },
+  "locationMarrakechAirport": {
+    "meta": {
+      "title": "Location de voiture à l'aéroport de Marrakech Ménara | Atlas Drive",
+      "description": "Louez une voiture à l'aéroport de Marrakech Ménara avec Atlas Drive. Parcourez les véhicules disponibles et explorez Marrakech et au-delà."
+    },
+    "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "airport": "Aéroport de Marrakech Ménara" },
+    "hero": {
+      "location": "Aéroport Marrakech Ménara",
+      "eyebrow": "Maroc · Aéroport Ménara",
+      "title": "Location de voiture à l'aéroport de Marrakech Ménara",
+      "description": "Vous atterrissez à Marrakech ? Réservez une voiture avant votre arrivée et partez explorer dès votre sortie de l'aéroport."
+    },
+    "whyRent": {
+      "heading": "Pourquoi louer une voiture à l'arrivée à l'aéroport de Marrakech Ménara ?",
+      "paragraph1": "Marrakech est souvent le point de départ de trajets plus lointains — les montagnes, le désert, la côte — et disposer d'une voiture dès l'atterrissage facilite grandement ces projets.",
+      "paragraph2": "Une voiture réservée à l'avance signifie aussi ne pas dépendre de circuits organisés pour chaque excursion."
+    },
+    "airportToCity": {
+      "heading": "L'aéroport de Marrakech Ménara et l'accès à la ville",
+      "paragraph1": "L'aéroport de Marrakech Ménara se trouve à proximité de la ville, ce qui en fait l'un des points d'arrivée les plus pratiques du Maroc.",
+      "paragraph2": "Comme pour toute arrivée, prévoyez une marge de manœuvre plutôt qu'un horaire minuté.",
+      "exploreLinkLead": "Si Marrakech elle-même est votre destination principale, consultez notre",
+      "exploreLinkLabel": "guide de location de voiture à Marrakech"
+    },
+    "howItWorks": {
+      "heading": "Comment fonctionne la location à l'aéroport avec Atlas Drive",
+      "step1": "Choisissez vos dates de prise en charge et de retour selon votre vol.",
+      "step2": "Parcourez les véhicules disponibles pour ces dates.",
+      "step3": "Envoyez votre demande de réservation en ligne.",
+      "step4": "Atlas Drive confirme votre réservation.",
+      "step5": "Les détails de prise en charge et de retour sont confirmés avec vous dans le cadre de la réservation."
+    },
+    "pickupReturn": {
+      "heading": "Organiser votre prise en charge et votre retour",
+      "paragraph1": "Vous pouvez choisir votre lieu de prise en charge préféré lors de la réservation — les modalités précises sont confirmées directement avec vous.",
+      "paragraph2": "Il en va de même pour le retour : planifiez-le selon votre heure de départ, et confirmez les détails lors de votre réservation."
+    },
+    "flightPlanning": {
+      "heading": "Organiser votre location autour de votre vol",
+      "paragraph1": "Prévoyez une marge raisonnable après l'atterrissage avant votre heure de prise en charge — passer les arrivées et récupérer les bagages prend un peu de temps.",
+      "paragraph2": "Si des détails de vol sont pertinents pour votre prise en charge, vous pouvez les indiquer en note lors de votre demande de réservation."
+    },
+    "driving": {
+      "heading": "Conduire depuis l'aéroport",
+      "paragraph1": "La route entre l'aéroport et Marrakech est courte et généralement simple.",
+      "paragraph2": "Si vous poursuivez directement vers les montagnes ou le désert, mieux vaut planifier votre itinéraire et vos arrêts avant de prendre la route."
+    },
+    "destinations": {
+      "heading": "Où aller depuis l'aéroport de Marrakech ?",
+      "intro": "L'aéroport de Marrakech Ménara vous met à portée de la ville, des montagnes et du désert.",
+      "learnMore": "En savoir plus",
+      "items": {
+        "marrakech": { "name": "Marrakech", "description": "La médina et la ville nouvelle, à courte distance de l'aéroport." },
+        "essaouira": { "name": "Essaouira", "description": "Une ville côtière paisible, excursion d'une journée populaire." },
+        "atlasMountains": { "name": "Atlas", "description": "La vallée de l'Ourika et ses villages environnants." },
+        "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc, un trajet plus long vers le nord." }
+      }
+    },
+    "vehicleTypes": {
+      "heading": "Choisir la bonne voiture de location",
+      "intro": "Le bon choix dépend de votre destination après l'atterrissage.",
+      "items": {
+        "economy": { "name": "Économique", "description": "Pratique pour la conduite en ville et un stationnement plus facile." },
+        "automatic": { "name": "Automatique", "description": "Un choix pratique après un long vol." },
+        "family": { "name": "Familiale", "description": "Plus d'espace pour les passagers et les bagages." },
+        "suv": { "name": "SUV", "description": "Garde au sol et confort utiles pour les routes de montagne et de désert." }
+      },
+      "browseFleetLink": "Voir toute la flotte"
+    },
+    "requirements": {
+      "heading": "Conditions de location",
+      "paragraph1": "Un permis de conduire valide et une pièce d'identité sont nécessaires pour louer une voiture. Les détails de réservation sont confirmés lors de votre demande.",
+      "paragraph2": "Des conditions spécifiques s'appliquent à chaque location — elles vous sont communiquées lors de la confirmation."
+    },
+    "faq": {
+      "heading": "Questions fréquentes",
+      "items": {
+        "1": { "question": "Où se trouve l'aéroport de Marrakech Ménara ?", "answer": "C'est l'aéroport principal de Marrakech, situé à proximité de la ville." },
+        "2": { "question": "Puis-je louer une voiture à l'aéroport de Marrakech Ménara ?", "answer": "Vous pouvez réserver une voiture en ligne avant votre arrivée — les détails de prise en charge sont confirmés dans le cadre de la réservation." },
+        "3": { "question": "Comment fonctionne la location à l'aéroport avec Atlas Drive ?", "answer": "Choisissez vos dates, parcourez les véhicules disponibles et envoyez une demande de réservation. Atlas Drive confirme votre réservation et organise la prise en charge directement avec vous." },
+        "4": { "question": "Puis-je conduire directement de l'aéroport vers l'Atlas ou le désert ?", "answer": "Oui — de nombreux voyageurs poursuivent directement depuis l'aéroport, mais il est conseillé de planifier son itinéraire et ses arrêts à l'avance." },
+        "5": { "question": "Quelle voiture choisir pour une arrivée à Marrakech ?", "answer": "Une voiture automatique ou économique convient à la plupart des arrivées. Pour les routes de montagne ou de désert, un SUV peut être plus confortable." },
+        "6": { "question": "Quels documents faut-il pour louer une voiture ?", "answer": "Un permis de conduire valide et une pièce d'identité sont nécessaires. Les détails complets sont confirmés lors de la réservation." },
+        "7": { "question": "Puis-je rendre ma voiture autour de ma date de départ ?", "answer": "Oui — planifiez votre date et heure de retour selon votre vol de départ, et confirmez les détails lors de votre réservation." }
+      }
+    },
+    "cta": {
+      "heading": "Prêt à organiser votre arrivée ?",
+      "description": "Parcourez les voitures disponibles et démarrez votre demande de réservation.",
+      "button": "Voir les voitures disponibles"
+    }
+  },
+  "locationEconomy": {
+    "meta": {
+      "title": "Location de voiture économique au Maroc | Atlas Drive",
+      "description": "Louez une voiture économique au Maroc avec Atlas Drive. Parcourez les véhicules économiques disponibles et choisissez une voiture pratique pour vos trajets en ville et vos découvertes du Maroc."
+    },
+    "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "economy": "Voitures économiques" },
+    "hero": {
+      "eyebrow": "Maroc · Économique",
+      "title": "Location de voiture économique au Maroc",
+      "description": "Un choix pratique et facile à conduire pour vos trajets en ville et vos déplacements quotidiens au Maroc."
+    },
+    "whyEconomy": {
+      "heading": "Pourquoi choisir une voiture économique ?",
+      "paragraph1": "Les voitures économiques sont compactes, faciles à manœuvrer et simples à garer — un choix pratique pour les couples, les voyageurs seuls ou les petits groupes se déplaçant entre villes et quartiers.",
+      "paragraph2": "C'est aussi un choix judicieux si votre trajet se concentre surtout sur la conduite en ville avec des bagages légers, plutôt qu'un long trajet à travers le pays avec une voiture pleine."
+    },
+    "availableCars": {
+      "heading": "Voitures économiques disponibles",
+      "intro": "Il s'agit de véhicules réels de la flotte actuelle d'Atlas Drive — les prix et caractéristiques affichés ici correspondent à ceux que vous verrez lors de la réservation.",
+      "empty": "Aucune voiture économique n'est actuellement listée. Revenez bientôt, ou parcourez toute la flotte pour d'autres options disponibles.",
+      "browseAllLink": "Voir toutes les voitures économiques"
+    },
+    "benefits": {
+      "heading": "Avantages des voitures économiques au Maroc",
+      "paragraph1": "Une voiture plus petite est généralement plus facile à garer dans les zones animées, et peut rendre la navigation dans des rues étroites moins stressante — utile dans les vieux centres-villes et quartiers denses du Maroc.",
+      "paragraph2": "Les véhicules économiques peuvent aussi être une option moins coûteuse que les catégories plus grandes, selon les véhicules et les dates — le prix exact de chaque voiture est indiqué ci-dessus."
+    },
+    "cityDriving": {
+      "heading": "Voitures économiques pour les trajets en ville",
+      "paragraph1": "Pour des trajets centrés sur les déplacements en ville, une voiture économique répond à la plupart des besoins sans taille superflue.",
+      "casablancaLead": "Si vous allez à Casablanca, consultez notre",
+      "casablancaLink": "guide de location de voiture à Casablanca",
+      "marrakechLead": "Si vous allez à Marrakech, consultez notre",
+      "marrakechLink": "guide de location de voiture à Marrakech"
+    },
+    "longerTrips": {
+      "heading": "Voitures économiques pour les trajets plus longs",
+      "paragraph1": "Une voiture économique peut aussi convenir confortablement pour des trajets plus longs, pour un ou deux voyageurs avec des bagages modestes.",
+      "paragraph2": "Si vous voyagez en groupe plus important, avec beaucoup de bagages, ou pour des itinéraires en montagne ou dans le désert, une voiture familiale ou un SUV de la flotte complète conviendra sans doute mieux."
+    },
+    "choosing": {
+      "heading": "Comment choisir sa voiture économique",
+      "paragraph1": "Tenez compte du nombre de voyageurs, de la quantité de bagages, et de la nature de votre trajet — principalement urbain ou avec de plus longues portions de route.",
+      "paragraph2": "Comparez les véhicules et les prix spécifiques ci-dessus, et choisissez selon ce qui convient réellement à votre trajet plutôt que selon la seule catégorie."
+    },
+    "requirements": {
+      "heading": "Conditions de location",
+      "paragraph1": "Un permis de conduire valide et une pièce d'identité sont nécessaires pour louer une voiture. Les détails de réservation sont confirmés lors de votre demande.",
+      "paragraph2": "Des conditions spécifiques s'appliquent à chaque location — elles vous sont communiquées lors de la confirmation."
+    },
+    "faq": {
+      "heading": "Questions fréquentes",
+      "items": {
+        "1": { "question": "Qu'est-ce qu'une voiture de location économique ?", "answer": "Un véhicule compact et facile à conduire, adapté aux trajets en ville et aux déplacements quotidiens, avec généralement un coût d'usage inférieur aux catégories plus grandes." },
+        "2": { "question": "Une voiture économique est-elle adaptée à la conduite au Maroc ?", "answer": "Oui — les voitures économiques conviennent aussi bien à la conduite en ville qu'à des trajets routiers modérés à travers le Maroc." },
+        "3": { "question": "Les voitures économiques conviennent-elles à Casablanca ?", "answer": "Oui — leur taille réduite les rend plus faciles à garer et à manœuvrer dans les zones animées de la ville." },
+        "4": { "question": "Les voitures économiques conviennent-elles à Marrakech ?", "answer": "Oui pour la ville nouvelle et ses environs — la médina elle-même est en grande partie fermée aux voitures, quelle que soit leur taille." },
+        "5": { "question": "Combien de passagers une voiture économique peut-elle accueillir ?", "answer": "Cela varie selon le véhicule — consultez le nombre de places indiqué pour chaque voiture ci-dessus." },
+        "6": { "question": "Puis-je louer une voiture économique automatique ?", "answer": "La disponibilité dépend des véhicules en stock — le type de boîte est indiqué pour chaque voiture ci-dessus." },
+        "7": { "question": "Quels documents faut-il pour louer une voiture au Maroc ?", "answer": "Un permis de conduire valide et une pièce d'identité sont nécessaires. Les détails complets sont confirmés lors de la réservation." }
+      }
+    },
+    "cta": {
+      "heading": "Prêt à réserver une voiture économique ?",
+      "description": "Parcourez les voitures économiques disponibles et démarrez votre demande de réservation.",
+      "button": "Voir les voitures économiques"
     }
   }
 }

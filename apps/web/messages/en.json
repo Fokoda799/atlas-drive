@@ -134,6 +134,8 @@
       "fuelType": "Fuel type",
       "transmission": "Transmission",
       "seats": "Seats",
+      "doors": "Doors",
+      "category": "Category",
       "minPrice": "Minimum price (MAD)",
       "maxPrice": "Maximum price (MAD)",
       "clear": "Clear filters"
@@ -157,8 +159,10 @@
     }
   },
   "carCard": {
-    "transmission": { "automatic": "Automatic", "manual": "Manual" },
-    "fuelType": { "petrol": "Petrol", "diesel": "Diesel", "hybrid": "Hybrid", "electric": "Electric" },
+    "transmission": { "AUTOMATIC": "Automatic", "MANUAL": "Manual" },
+    "fuelType": { "PETROL": "Petrol", "DIESEL": "Diesel", "HYBRID": "Hybrid", "ELECTRIC": "Electric" },
+    "category": { "economy": "Economy", "automatic": "Automatic", "family": "Family", "suv": "SUV" },
+    "doors": "{count, plural, one {# door} other {# doors}}",
     "seats": "{count, plural, one {# seat} other {# seats}}",
     "perDay": "/ day",
     "available": "Available",
@@ -168,7 +172,27 @@
     "reserve": "Reserve",
     "transmission_label": "Transmission",
     "fuelType_label": "Fuel",
-    "seats_label": "Seats"
+    "seats_label": "Seats",
+    "yearLabel": "Year",
+    "fuelTypeLabel": "Fuel",
+    "transmissionLabel": "Gearbox",
+    "seatsLabel": "Seats",
+    "airConditioning": "Air conditioning",
+    "features": {
+      "AIR_CONDITIONING": "Air conditioning",
+      "BACKUP_CAMERA": "Backup camera",
+      "CRUISE_CONTROL": "Cruise control",
+      "BLUETOOTH": "Bluetooth",
+      "START_STOP": "Start & Stop",
+      "GPS": "GPS",
+      "PARKING_SENSORS": "Parking sensors",
+      "USB": "USB",
+      "APPLE_CARPLAY": "Apple CarPlay",
+      "ANDROID_AUTO": "Android Auto",
+      "CHILD_SEAT": "Child seat",
+      "KEYLESS_ENTRY": "Keyless entry",
+      "AUTOMATIC_CLIMATE_CONTROL": "Automatic climate control"
+    }
   },
   "carDetails": {
     "specsHeading": "Specifications",
@@ -311,7 +335,7 @@
     "privacy": "Privacy",
     "copyright": "© {year} Atlas Drive. All rights reserved."
   },
-  "footer": {
+  "footer": { 
     "description": "Car rental anywhere in Morocco.",
     "navigation": "Navigation",
     "cars": "Cars",
@@ -329,6 +353,7 @@
     },
     "breadcrumb": { "home": "Home", "carRental": "Car Rental", "casablanca": "Casablanca" },
     "hero": {
+      "location": "Casablanca",
       "eyebrow": "Morocco · Casablanca",
       "title": "Car Rental in Casablanca",
       "description": "Pick a car, choose your dates, and get moving around Morocco's largest city and beyond."
@@ -371,7 +396,8 @@
         "elJadida": { "name": "El Jadida", "description": "A coastal town with a well-known Portuguese old town, a relaxed day away from the city." },
         "marrakech": { "name": "Marrakech", "description": "Further south, a classic longer road trip destination." },
         "chefchaouen": { "name": "Chefchaouen", "description": "The blue-washed mountain town in the north — a memorable multi-day trip." }
-      }
+      },
+      "learnMore": "Learn more"
     },
     "vehicleTypes": {
       "heading": "Choosing the right rental car",
@@ -406,13 +432,14 @@
       "button": "Browse available cars"
     }
   },
-    "locationCasablancaAirport": {
+  "locationCasablancaAirport": {
     "meta": {
       "title": "Car Rental at Casablanca Mohammed V Airport | Atlas Drive",
       "description": "Rent a car at Casablanca Mohammed V Airport with Atlas Drive. Browse available vehicles, plan your pickup and explore Casablanca and Morocco by car."
     },
     "breadcrumb": { "home": "Home", "carRental": "Car Rental", "airport": "Casablanca Mohammed V Airport" },
     "hero": {
+      "location": "Casablanca Mohammed V Airport",
       "eyebrow": "Morocco · Mohammed V Airport",
       "title": "Car Rental at Casablanca Mohammed V Airport",
       "description": "Landing in Casablanca? Reserve a car ahead of your arrival and get moving as soon as you're through."
@@ -461,7 +488,8 @@
         "elJadida": { "name": "El Jadida", "description": "A coastal town with a well-known Portuguese old town." },
         "marrakech": { "name": "Marrakech", "description": "Further south, a popular longer road trip from the airport." },
         "chefchaouen": { "name": "Chefchaouen", "description": "The blue-washed mountain town in the north, for a multi-day trip." }
-      }
+      },
+      "learnMore": "Learn more"
     },
     "vehicleTypes": {
       "heading": "Choosing the right rental car",
@@ -495,6 +523,251 @@
       "heading": "Ready to plan your arrival?",
       "description": "Browse available cars and start your reservation request.",
       "button": "Browse available cars"
+    }
+  },
+  "locationMarrakech": {
+  "meta": {
+    "title": "Car Rental in Marrakech, Morocco | Atlas Drive",
+    "description": "Rent a car in Marrakech with Atlas Drive and explore the medina, the Atlas Mountains, and beyond. Browse available vehicles and plan your trip."
+  },
+  "breadcrumb": { "home": "Home", "carRental": "Car Rental", "marrakech": "Marrakech" },
+  "hero": {
+    "location": "Marrakech",
+    "eyebrow": "Morocco · Marrakech",
+    "title": "Car Rental in Marrakech",
+    "description": "Pick a car, choose your dates, and explore Marrakech and the roads beyond it at your own pace."
+  },
+  "whyRent": {
+    "heading": "Why rent a car in Marrakech?",
+    "paragraph1": "Marrakech's medina is best explored on foot, but the city and everything around it — the Atlas Mountains, the desert routes, the coast — opens up considerably with a car.",
+    "paragraph2": "A rental gives you the freedom to build day trips around your own schedule rather than fixed group tours."
+  },
+  "howItWorks": {
+    "heading": "How car rental works in Marrakech",
+    "paragraph1": "Browse the available fleet, choose your pickup and return dates, and submit a reservation request online.",
+    "paragraph2": "Atlas Drive will confirm your reservation before your rental period begins."
+  },
+  "pickupOptions": {
+    "heading": "Marrakech pickup options",
+    "paragraph1": "Choose your preferred pickup location when booking. Exact pickup details are confirmed with you as part of the reservation process."
+  },
+  "airport": {
+    "heading": "Marrakech Menara Airport",
+    "paragraph1": "Many visitors arrive through Marrakech Menara Airport, just a short distance from the city.",
+    "airportPageLink": "See our Marrakech Menara Airport car rental guide"
+  },
+  "medina": {
+    "heading": "Driving near the medina",
+    "paragraph1": "The medina's old town is largely closed to cars — narrow streets, foot traffic, and car-free zones make walking (or a short taxi ride) the practical way to get around inside the walls.",
+    "paragraph2": "Parking just outside the medina and continuing on foot is the usual approach — plan your pickup and return locations with this in mind."
+  },
+  "desertTrips": {
+    "heading": "Road trips into the Atlas Mountains and beyond",
+    "paragraph1": "Marrakech is a natural starting point for trips into the Atlas Mountains, toward Ouarzazate, or out to the Agafay desert — routes that can involve long stretches with fewer services.",
+    "paragraph2": "For these trips, plan fuel stops in advance and allow extra time for mountain roads, which are often slower and more winding than they look on a map."
+  },
+  "destinations": {
+    "heading": "Where can you drive from Marrakech?",
+    "intro": "Marrakech puts you within reach of the mountains, the desert, and the coast.",
+    "learnMore": "Learn more",
+    "items": {
+      "essaouira": { "name": "Essaouira", "description": "A relaxed coastal city, a popular day trip from Marrakech." },
+      "atlasMountains": { "name": "Atlas Mountains", "description": "The Ourika Valley and surrounding villages, an easy escape from the city." },
+      "ouarzazate": { "name": "Ouarzazate", "description": "The gateway to the desert, over the mountain pass." },
+      "casablanca": { "name": "Casablanca", "description": "Morocco's largest city, a longer drive north." }
+    }
+  },
+  "vehicleTypes": {
+    "heading": "Choosing the right rental car",
+    "intro": "Different Marrakech trips call for different cars.",
+    "items": {
+      "economy": { "name": "Economy", "description": "Easy to park and drive around the new city, with lower running costs." },
+      "automatic": { "name": "Automatic", "description": "A convenient choice for city traffic." },
+      "family": { "name": "Family", "description": "More room for passengers and luggage on family trips." },
+      "suv": { "name": "SUV", "description": "Extra ground clearance and comfort for mountain and desert routes." }
+    },
+    "browseFleetLink": "Browse the full fleet"
+  },
+  "requirements": {
+    "heading": "Rental requirements",
+    "paragraph1": "You'll need a valid driving licence and identification to rent a car. Reservation details are confirmed as part of your booking.",
+    "paragraph2": "Specific conditions apply to each rental — these are shared with you when your reservation is confirmed."
+  },
+  "faq": {
+    "heading": "Frequently asked questions",
+    "items": {
+      "1": { "question": "Where can I rent a car in Marrakech?", "answer": "Browse the Atlas Drive fleet online, choose your dates and pickup preferences, and submit a reservation request." },
+      "2": { "question": "Can I drive inside the Marrakech medina?", "answer": "The medina's old town is largely car-free — park just outside and continue on foot for the best experience." },
+      "3": { "question": "Can I rent a car near Marrakech Menara Airport?", "answer": "Yes — see our dedicated Marrakech Menara Airport guide for arrival-specific details." },
+      "4": { "question": "What type of car is best for Marrakech?", "answer": "An economy or automatic car suits city driving. For mountain or desert routes, an SUV may be more comfortable." },
+      "5": { "question": "Can I drive from Marrakech to the desert or the coast?", "answer": "Yes — Marrakech is a common starting point for trips toward the Atlas Mountains, Ouarzazate, and Essaouira." },
+      "6": { "question": "What documents do I need to rent a car in Marrakech?", "answer": "A valid driving licence and identification are required. Full details are confirmed as part of your reservation." }
+    }
+  },
+  "cta": {
+    "heading": "Ready to explore Marrakech?",
+    "description": "Browse available cars and start your reservation request.",
+    "button": "Browse available cars"
+  }
+  },
+  "locationMarrakechAirport": {
+    "meta": {
+      "title": "Car Rental at Marrakech Menara Airport | Atlas Drive",
+      "description": "Rent a car at Marrakech Menara Airport with Atlas Drive. Browse available vehicles, plan your pickup and explore Marrakech and beyond."
+    },
+    "breadcrumb": { "home": "Home", "carRental": "Car Rental", "airport": "Marrakech Menara Airport" },
+    "hero": {
+      "location": "Menara Airport",
+      "eyebrow": "Morocco · Menara Airport",
+      "title": "Car Rental at Marrakech Menara Airport",
+      "description": "Landing in Marrakech? Reserve a car ahead of your arrival and start exploring as soon as you're through."
+    },
+    "whyRent": {
+      "heading": "Why rent a car when arriving at Marrakech Menara Airport?",
+      "paragraph1": "Marrakech is a common gateway for trips further afield — the mountains, the desert, the coast — and having a car from the moment you land makes those plans far easier.",
+      "paragraph2": "A rental reserved ahead of time also means you're not tied to organized tours for every excursion."
+    },
+    "airportToCity": {
+      "heading": "Marrakech Menara Airport and getting into the city",
+      "paragraph1": "Marrakech Menara Airport sits close to the city, making it one of the more convenient arrival points in Morocco.",
+      "paragraph2": "As with any arrival, allow some flexibility in your timing rather than planning down to the minute.",
+      "exploreLinkLead": "If Marrakech itself is your main destination, our",
+      "exploreLinkLabel": "Marrakech car rental guide"
+    },
+    "howItWorks": {
+      "heading": "How airport car rental works with Atlas Drive",
+      "step1": "Choose your pickup and return dates around your flight schedule.",
+      "step2": "Browse the available vehicles for those dates.",
+      "step3": "Submit your reservation request online.",
+      "step4": "Atlas Drive confirms your reservation.",
+      "step5": "Pickup and return details are confirmed with you as part of the booking."
+    },
+    "pickupReturn": {
+      "heading": "Planning your pickup and return",
+      "paragraph1": "You can choose your preferred pickup location as part of the reservation process — the specific arrangement is confirmed with you directly.",
+      "paragraph2": "The same applies to your return: plan it around your departure time, and confirm the details as part of your booking."
+    },
+    "flightPlanning": {
+      "heading": "Planning around your flight",
+      "paragraph1": "Give yourself a reasonable buffer after landing before your pickup time — clearing arrivals and collecting luggage takes a little time.",
+      "paragraph2": "If you have flight details relevant to your pickup, you can include them as notes when submitting your reservation request."
+    },
+    "driving": {
+      "heading": "Driving from the airport",
+      "paragraph1": "The road from the airport into Marrakech is short and generally straightforward.",
+      "paragraph2": "If you're continuing straight on toward the mountains or the desert, it's worth planning your route and fuel stops before you're on the road."
+    },
+    "destinations": {
+      "heading": "Where can you go from Marrakech Airport?",
+      "intro": "Marrakech Menara Airport puts you within reach of the city, the mountains, and the desert.",
+      "learnMore": "Learn more",
+      "items": {
+        "marrakech": { "name": "Marrakech", "description": "The medina and the new city, a short drive from the airport." },
+        "essaouira": { "name": "Essaouira", "description": "A relaxed coastal city, a popular day trip." },
+        "atlasMountains": { "name": "Atlas Mountains", "description": "The Ourika Valley and surrounding villages." },
+        "casablanca": { "name": "Casablanca", "description": "Morocco's largest city, a longer drive north." }
+      }
+    },
+    "vehicleTypes": {
+      "heading": "Choosing the right rental car",
+      "intro": "The right car depends on where you're headed after landing.",
+      "items": {
+        "economy": { "name": "Economy", "description": "Practical for city driving and easier parking." },
+        "automatic": { "name": "Automatic", "description": "A convenient choice after a long flight." },
+        "family": { "name": "Family", "description": "Extra room for passengers and luggage." },
+        "suv": { "name": "SUV", "description": "Useful ground clearance and comfort for mountain and desert routes." }
+      },
+      "browseFleetLink": "Browse the full fleet"
+    },
+    "requirements": {
+      "heading": "Rental requirements",
+      "paragraph1": "You'll need a valid driving licence and identification to rent a car. Reservation details are confirmed as part of your booking.",
+      "paragraph2": "Specific conditions apply to each rental — these are shared with you when your reservation is confirmed."
+    },
+    "faq": {
+      "heading": "Frequently asked questions",
+      "items": {
+        "1": { "question": "Where is Marrakech Menara Airport?", "answer": "It's Marrakech's main airport, located close to the city." },
+        "2": { "question": "Can I rent a car at Marrakech Menara Airport?", "answer": "You can reserve a car online ahead of your arrival — pickup details are confirmed as part of the reservation process." },
+        "3": { "question": "How does airport car rental with Atlas Drive work?", "answer": "Choose your dates, browse available vehicles, and submit a reservation request. Atlas Drive confirms your booking and arranges pickup details directly with you." },
+        "4": { "question": "Can I drive from the airport straight to the Atlas Mountains or the desert?", "answer": "Yes — many travelers continue straight on from the airport, though it's worth planning your route and stops in advance." },
+        "5": { "question": "What car should I choose for an airport arrival in Marrakech?", "answer": "An automatic or economy car suits most arrivals. For mountain or desert routes, an SUV may be more comfortable." },
+        "6": { "question": "What documents do I need to rent a car?", "answer": "A valid driving licence and identification are required. Full details are confirmed as part of your reservation." },
+        "7": { "question": "Can I return my rental around my departure date?", "answer": "Yes — plan your return date and time around your departure, and confirm the details as part of your booking." }
+      }
+    },
+    "cta": {
+      "heading": "Ready to plan your arrival?",
+      "description": "Browse available cars and start your reservation request.",
+      "button": "Browse available cars"
+    }
+  },
+  "locationEconomy": {
+    "meta": {
+      "title": "Economy Car Rental in Morocco | Atlas Drive",
+      "description": "Rent an economy car in Morocco with Atlas Drive. Browse available economy vehicles and choose a practical car for city trips and exploring Morocco."
+    },
+    "breadcrumb": { "home": "Home", "carRental": "Car Rental", "economy": "Economy Cars" },
+    "hero": {
+      "eyebrow": "Morocco · Economy",
+      "title": "Economy Car Rental in Morocco",
+      "description": "A practical, easy-to-drive choice for city trips and everyday travel around Morocco."
+    },
+    "whyEconomy": {
+      "heading": "Why choose an economy rental car?",
+      "paragraph1": "Economy cars are compact, easy to maneuver, and simple to park — a practical fit for couples, solo travelers, or small groups moving between cities and neighborhoods.",
+      "paragraph2": "They're also a sensible choice if you're mainly covering city driving with lighter luggage, rather than a long cross-country trip with a full car of passengers and bags."
+    },
+    "availableCars": {
+      "heading": "Available economy cars",
+      "intro": "These are real vehicles from the current Atlas Drive fleet — pricing and specifications shown here match what you'll see when you continue to booking.",
+      "empty": "No economy cars are currently listed. Check back soon, or browse the full fleet for other available options.",
+      "browseAllLink": "Browse all economy cars"
+    },
+    "benefits": {
+      "heading": "Benefits of economy cars in Morocco",
+      "paragraph1": "A smaller car is generally easier to park in busier areas, and can make navigating narrower streets less stressful — useful in Morocco's older city centers and denser neighborhoods.",
+      "paragraph2": "Economy vehicles can also be a lower-cost option compared to larger categories, depending on the specific cars and dates — actual pricing for each vehicle is shown above."
+    },
+    "cityDriving": {
+      "heading": "Economy cars for city trips",
+      "paragraph1": "For trips focused on getting around within a city, an economy car covers most needs without extra size you won't use.",
+      "casablancaLead": "If you're heading to Casablanca, see our",
+      "casablancaLink": "Casablanca car rental guide",
+      "marrakechLead": "If you're heading to Marrakech, see our",
+      "marrakechLink": "Marrakech car rental guide"
+    },
+    "longerTrips": {
+      "heading": "Economy cars for longer trips",
+      "paragraph1": "An economy car can still handle longer road trips comfortably for one or two travelers with modest luggage.",
+      "paragraph2": "If you're traveling as a larger group, carrying significant luggage, or planning mountain or desert routes, a family car or SUV from the full fleet may suit the trip better."
+    },
+    "choosing": {
+      "heading": "How to choose an economy rental car",
+      "paragraph1": "Consider how many people are traveling, how much luggage you're bringing, and whether your trip is mostly city driving or includes longer stretches on the road.",
+      "paragraph2": "Compare the specific vehicles and prices above, and choose based on what actually fits your trip rather than the category label alone."
+    },
+    "requirements": {
+      "heading": "Rental requirements",
+      "paragraph1": "You'll need a valid driving licence and identification to rent a car. Reservation details are confirmed as part of your booking.",
+      "paragraph2": "Specific conditions apply to each rental — these are shared with you when your reservation is confirmed."
+    },
+    "faq": {
+      "heading": "Frequently asked questions",
+      "items": {
+        "1": { "question": "What is an economy rental car?", "answer": "A compact, easy-to-drive vehicle suited to city trips and everyday travel, generally with a lower running cost than larger categories." },
+        "2": { "question": "Is an economy car suitable for driving in Morocco?", "answer": "Yes — economy cars are a practical choice for both city driving and moderate road trips around Morocco." },
+        "3": { "question": "Are economy cars good for Casablanca?", "answer": "Yes — their smaller size makes them easier to park and maneuver in busier parts of the city." },
+        "4": { "question": "Are economy cars suitable for Marrakech?", "answer": "Yes for the new city and surrounding areas — the medina's old town itself is largely closed to cars regardless of vehicle size." },
+        "5": { "question": "How many passengers can an economy rental car accommodate?", "answer": "This varies by specific vehicle — check the seat count listed for each car above." },
+        "6": { "question": "Can I rent an economy car with an automatic transmission?", "answer": "Availability depends on the specific vehicles in stock — transmission type is listed for each car above." },
+        "7": { "question": "What documents do I need to rent a car in Morocco?", "answer": "A valid driving licence and identification are required. Full details are confirmed as part of your reservation." }
+      }
+    },
+    "cta": {
+      "heading": "Ready to book an economy car?",
+      "description": "Browse available economy vehicles and start your reservation request.",
+      "button": "Browse economy cars"
     }
   }
 }

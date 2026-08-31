@@ -5,5 +5,14 @@ export const metadata = {
 };
 
 export default function AdminPanelLayout({ children }: { children: React.ReactNode }) {
-  return <AuthProvider>{children}</AuthProvider>;
+  return (
+    <html
+      lang="en"
+      className="h-full antialiased"
+    >
+      <body>
+        <AuthProvider>{children}</AuthProvider>
+      </body>
+    </html>
+  )
 }

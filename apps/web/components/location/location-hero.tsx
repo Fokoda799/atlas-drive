@@ -9,12 +9,16 @@ interface LocationHeroProps {
   eyebrow: string;
   title: string;
   description: string;
+  city?: string;
+  bg: string;
 }
 
 export function LocationHero({
   eyebrow,
   title,
   description,
+  city,
+  bg,
 }: LocationHeroProps) {
 
   const locale = useLocale();
@@ -33,8 +37,8 @@ export function LocationHero({
         isRtl ? "left-0" : "right-0"
       )}>
         <Image
-          src="/images/hero-city.png"
-          alt=""
+          src={`/images/${bg}-bg.png`}
+          alt={`Background image for ${city}`}
           fill
           priority
           sizes="(min-width: 1024px) 42vw, 45vw"
@@ -66,7 +70,7 @@ export function LocationHero({
           <div className="mt-8 max-w-2xl">
             <RentalSearch
               variant="hero"
-              value={{ pickupCity: "Casablanca" }}
+              value={{ pickupCity: city || "casablanca" }}
             />
           </div>
         </div>

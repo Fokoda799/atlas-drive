@@ -15,6 +15,7 @@ import { CloudinaryService } from '../cloudinary/cloudinary.service';
 import { CreateCarImageDto } from './dto/creat-car-image.dto';
 import { UpdateCarImageDto } from './dto/update-car-image.dto';
 import { CarSort, GetCarsDto } from './dto/get-cars.dto';
+import { AdminCarDto } from './dto/admin-car.dto';
 
 @Injectable()
 export class CarsService {
@@ -52,6 +53,18 @@ export class CarsService {
       status: {
         not: CarStatus.HIDDEN,
       },
+      ...(dto.features && dto.features.length > 0
+        ? {
+            features: {
+              hasSome: dto.features,
+            },
+          }
+        : {}),
+      ...(dto.category
+        ? {
+          category: dto.category,
+        }
+      : {}),
       ...(dto.brand
         ? {
             brand: {
@@ -89,20 +102,22 @@ export class CarsService {
               year: true,
               basePricePerDay: true,
               markupRate: true,
+              category: true,
               transmission: true,
               fuelType: true,
               seats: true,
-              airConditioning: true,
+              doors: true,
+              features: true,
 
               images: {
-                orderBy: {
-                  position: 'asc',
+                where: {
+                  position: 0,
                 },
                 select: {
                   id: true,
                   url: true,
-                  position: true,
                 },
+                take: 1,
               },
 
               ...(rentalPeriod
@@ -193,10 +208,12 @@ export class CarsService {
         year: dto.year,
         basePricePerDay: dto.basePricePerDay,
         markupRate: dto.markupRate,
+        category: dto.category,
         transmission: dto.transmission,
         fuelType: dto.fuelType,
+        features: dto.features,
         seats: dto.seats,
-        airConditioning: dto.airConditioning ?? true,
+        doors: dto.doors,
         currentMileage: dto.currentMileage,
       },
     });
@@ -204,7 +221,7 @@ export class CarsService {
     return this.toPublicCar(car);
   }
 
-  async findOne(id: string) {
+  async findOne(id: string, role: 'admin' | 'user' = 'user') {
     const car = await this.prisma.withRetry(
       () =>
         this.prisma.car.findUnique({
@@ -228,7 +245,7 @@ export class CarsService {
       });
     }
 
-    return this.toPublicCar(car);
+    return role === 'admin' ? this.toAdminCar(car) : this.toPublicCar(car);
   }
 
   async checkAvailability(carId: string, dto: CheckCarAvailabilityDto) {
@@ -559,6 +576,10 @@ export class CarsService {
     });
   }
 
+  async listImages(nextCursor?: string) {
+    return this.cloudinary.listImages('atlas-drive/cars/', nextCursor);
+  }
+
   private toPublicCar(car: any, availability?: any): PublicCarDto {
     const customerPricePerDay = this.calculateCustomerPrice(
       car.basePricePerDay,
@@ -573,11 +594,45 @@ export class CarsService {
 
       pricePerDay: customerPricePerDay.toFixed(2),
 
+      category: car.category,
+      doors: car.doors,
       transmission: car.transmission,
       fuelType: car.fuelType,
       seats: car.seats,
       airConditioning: car.airConditioning,
+      features: car.features,
+      ...(car.images && car.images.length > 0
+        ? {
+            images: car.images.map((image) => ({
+              id: image.id,
+              url: image.url,
+              position: image.position,
+            })),
+          }
+        : {}),
 
+      ...(availability ? { availability } : {}),
+    };
+  }
+
+  private toAdminCar(car: any, availability?: any): AdminCarDto {
+    return {
+      id: car.id,
+      brand: car.brand,
+      model: car.model,
+      year: car.year,
+      registrationNumber: car.registrationNumber,
+      status: car.status,
+      currentMileage: car.currentMileage,
+      basePriceperDay: car.basePricePerDay,
+      markupRate: car.markupRate,
+
+      category: car.category,
+      doors: car.doors,
+      transmission: car.transmission,
+      fuelType: car.fuelType,
+      seats: car.seats,
+      features: car.features,
       ...(car.images && car.images.length > 0
         ? {
             images: car.images.map((image) => ({

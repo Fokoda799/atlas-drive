@@ -5,6 +5,13 @@ interface BreadcrumbEntry {
   url: string;
 }
 
+interface CarOfferInput {
+  name: string;
+  price: string;
+  currency: string;
+  url: string;
+}
+
 export function buildBreadcrumbJsonLd(items: BreadcrumbEntry[]) {
   return {
     "@context": "https://schema.org",
@@ -33,5 +40,26 @@ export function buildLocalBusinessJsonLd(areaServed: string) {
       "@type": "City",
       name: areaServed,
     },
+  };
+}
+
+export function buildCarOffersJsonLd(cars: CarOfferInput[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: cars.map((car, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Product",
+        name: car.name,
+        url: car.url,
+        offers: {
+          "@type": "Offer",
+          price: car.price,
+          priceCurrency: car.currency,
+        },
+      },
+    })),
   };
 }

@@ -1,5 +1,5 @@
 import { apiFetch } from "@/lib/api/api-fetch";
-import { GetCarsParams, PublicCarDto, CarsResponse, CreateCarPayload, UpdateCarPayload, AvailabilityResult
+import { GetCarsParams, PublicCarDto, CarsResponse, CreateCarPayload, UpdateCarPayload, AvailabilityResult, AdminCarDto
 } from "@/lib/types";
 
 export async function getCars(searchParams: GetCarsParams = {}): Promise<CarsResponse> {
@@ -22,10 +22,20 @@ export async function getCars(searchParams: GetCarsParams = {}): Promise<CarsRes
   );
 }
 
-export async function getCarById(carId: string): Promise<PublicCarDto | null> {
+export async function getCarById(
+  carId: string
+): Promise<PublicCarDto | null> {
   return apiFetch<PublicCarDto>(`/cars/${carId}`, {
     cache: "no-store",
     skipAuth: true,
+  }).then((response) => response.data);
+}
+
+export async function getAdminCarById(
+  carId: string
+): Promise<AdminCarDto | null> {
+  return apiFetch<AdminCarDto>(`/cars/${carId}`, {
+    cache: "no-store",
   }).then((response) => response.data);
 }
 
@@ -76,6 +86,24 @@ export async function getCarAvailability(carId: string, params: CheckAvailabilit
 export async function getAvailableCars(params: CheckAvailabilityParams): Promise<PublicCarDto[]> {
   const query = new URLSearchParams({ pickupAt: params.pickupAt, returnAt: params.returnAt });
   const response = await apiFetch<PublicCarDto[]>(`/cars/available?${query.toString()}`);
+  return response.data;
+}
+
+export interface MediaLibraryImage {
+  publicId: string;
+  url: string;
+  width: number;
+  height: number;
+}
+
+export interface MediaLibraryPage {
+  images: MediaLibraryImage[];
+  nextCursor: string | null;
+}
+
+export async function getMediaLibrary(cursor?: string): Promise<MediaLibraryPage> {
+  const query = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
+  const response = await apiFetch<MediaLibraryPage>(`/cars/media/library${query}`);
   return response.data;
 }
 

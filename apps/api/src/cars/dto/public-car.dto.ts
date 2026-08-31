@@ -1,4 +1,4 @@
-import { FuelType, Transmission } from "@prisma/client";
+import { CarCategory, CarFeature, FuelType, Transmission } from "@prisma/client";
 
 export class PublicCarDto {
   id!: string;
@@ -8,10 +8,13 @@ export class PublicCarDto {
 
   pricePerDay!: string;
 
+  category!: CarCategory;
   transmission!: Transmission;
   fuelType!: FuelType;
+  features?: CarFeature[];
 
   seats!: number;
+  doors!: number;
   airConditioning!: boolean;
 
   images?: {

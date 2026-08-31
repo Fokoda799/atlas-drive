@@ -13,6 +13,6 @@ export function buildLocaleAlternates(pathname: string, currentLocale: string) {
 
   return {
     canonical: `${SITE_URL}/${currentLocale}${pathname}`,
-    languages,
+    languages,  
   };
 }
