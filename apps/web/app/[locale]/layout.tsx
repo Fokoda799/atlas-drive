@@ -46,16 +46,13 @@ export async function generateMetadata({
     description: seo.description,
 
     alternates: {
-      canonical:
-        currentLocale === routing.defaultLocale
-          ? SITE_URL
-          : `${SITE_URL}/${currentLocale}`,
+      canonical: `${SITE_URL}/${currentLocale}`,
 
       languages: {
         en: `${SITE_URL}/en`,
         fr: `${SITE_URL}/fr`,
         ar: `${SITE_URL}/ar`,
-        "x-default": SITE_URL,
+        "x-default": `${SITE_URL}/en`,
       },
     },
 
@@ -64,14 +61,11 @@ export async function generateMetadata({
       siteName: SITE_NAME,
       title: seo.title,
       description: seo.description,
-      url:
-        currentLocale === routing.defaultLocale
-          ? SITE_URL
-          : `${SITE_URL}/${currentLocale}`,
+      url: `${SITE_URL}/${currentLocale}`,
       locale: currentLocale,
       images: [
         {
-          url: "/images/og-atlas-drive.jpg",
+          url: `${SITE_URL}/images/og-atlas-drive.jpg`,
           width: 1200,
           height: 630,
           alt: "Atlas Drive - Car Rental in Morocco",

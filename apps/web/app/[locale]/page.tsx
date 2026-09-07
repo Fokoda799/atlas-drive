@@ -28,7 +28,7 @@ export default async function HomePage({
   const t = await getTranslations({ locale, namespace: "SEO.home" });
 
 
-  const pageUrl = locale === "en" ? SITE_URL : `${SITE_URL}/${locale}`;
+  const pageUrl = `${SITE_URL}/${locale}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
