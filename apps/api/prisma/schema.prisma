@@ -111,6 +111,12 @@ model Reservation {
   @@index([customerPhone])
 }
 
+// model CurrentRN {
+//   value     Int      @default(0) @unique
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAtE
+// }
+
 enum Role {
   ADMIN
   STAFF

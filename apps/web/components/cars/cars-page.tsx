@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { PublicCarDto, FuelType, Transmission, GetCarsParams, CarsMeta, CarsFilterState, CarCategory } from "@/lib/types";
+import { PublicCarDto, FuelType, Transmission, GetCarsParams, CarsMeta, CarsFilterState, CarCategory, CarsFiltersOptions } from "@/lib/types";
 import { CarsSearchSummary } from "@/components/cars/cars-search-summary";
 import { CarsFilters } from "@/components/cars/cars-filters";
 import { CarsSort, SortOption } from "@/components/cars/cars-sort";
@@ -16,9 +16,10 @@ interface CarsPageProps {
   cars: PublicCarDto[];
   meta: CarsMeta;
   initialSearch: GetCarsParams;
+  filterOptions: CarsFiltersOptions;
 }
 
-export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
+export function CarsPage({ cars, meta, initialSearch, filterOptions }: CarsPageProps) {
   const t = useTranslations("cars");
   const router = useRouter();
   const pathname = usePathname();
@@ -44,17 +45,6 @@ export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
   // no matches on the current page will vanish from this dropdown. Replace
   // with a dedicated filter-metadata endpoint (or a static list) before
   // relying on this in production.
-  const brandOptions = useMemo(() => uniqueSorted(cars.map((c) => c.brand)), [cars]);
-  const categoryOptions = useMemo(() => uniqueSorted(cars.map((c) => c.category)) as CarCategory[], [cars]);
-  const fuelTypeOptions = useMemo(() => uniqueSorted(cars.map((c) => c.fuelType)) as FuelType[], [cars]);
-  const transmissionOptions = useMemo(
-    () => uniqueSorted(cars.map((c) => c.transmission)) as Transmission[],
-    [cars]
-  );
-  const seatOptions = useMemo(
-    () => Array.from(new Set(cars.map((c) => c.seats))).sort((a, b) => a - b),
-    [cars]
-  );
 
   function updateParams(updates: Record<string, string | null>) {
     const params = new URLSearchParams(searchParams.toString());
@@ -68,7 +58,9 @@ export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
     });
 
     // Every filter/sort change starts back at page 1.
-    params.delete("page");
+    if (updates.page === undefined) {
+      params.delete("page");
+    }
 
     const query = params.toString();
     const href = query ? `${pathname}?${query}` : pathname;
@@ -180,11 +172,11 @@ export function CarsPage({ cars, meta, initialSearch }: CarsPageProps) {
             filters={filters}
             onChange={handleFilterChange}
             onClear={handleClearFilters}
-            brandOptions={brandOptions}
-            categoryOptions={categoryOptions}
-            fuelTypeOptions={fuelTypeOptions}
-            transmissionOptions={transmissionOptions}
-            seatOptions={seatOptions}
+            brandOptions={filterOptions.brands}
+            categoryOptions={filterOptions.categories}
+            fuelTypeOptions={filterOptions.fuelTypes}
+            transmissionOptions={filterOptions.transmissions}
+            seatOptions={filterOptions.seats}
           />
         </FiltersDrawer>
       )}
@@ -234,7 +226,7 @@ function FiltersDrawer({
       {/* Backdrop — blurred, per request */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-secondary/50 backdrop-blur-sm"
+        className="absolute inset-0 "
         onClick={onClose}
       />
 

@@ -161,7 +161,7 @@
   "carCard": {
     "transmission": { "AUTOMATIC": "Automatic", "MANUAL": "Manual" },
     "fuelType": { "PETROL": "Petrol", "DIESEL": "Diesel", "HYBRID": "Hybrid", "ELECTRIC": "Electric" },
-    "category": { "economy": "Economy", "automatic": "Automatic", "family": "Family", "suv": "SUV" },
+    "category": { "ECONOMY": "Economy", "AUTOMATIC": "Automatic", "FAMILY": "Family", "SUV": "SUV", "COMPACT": "Compact", "SEDAN": "Sedan", "LUXURY": "Luxury"   },
     "doors": "{count, plural, one {# door} other {# doors}}",
     "seats": "{count, plural, one {# seat} other {# seats}}",
     "perDay": "/ day",

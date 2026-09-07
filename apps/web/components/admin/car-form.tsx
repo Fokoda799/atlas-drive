@@ -6,9 +6,10 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { MultiSelect } from "@/components/ui/multi-selecet";
 import { Alert } from "@/components/ui/alert";
-import { CreateCarPayload, PublicCarDto, ReservationCarImage } from "@/lib/types";
+import { AdminCarDto, CreateCarPayload, PublicCarDto, ReservationCarImage } from "@/lib/types";
 import { CarImageManager } from "@/components/admin/car-image-manager";
 import { createCar } from "@/lib/api/cars";
+import { CreateCarVariantsDrawer } from "./create-car-variants-drawer";
 
 interface CarFormProps {
   mode: "create" | "edit";
@@ -27,6 +28,8 @@ const PER_VEHICLE_FIELDS: (keyof CreateCarPayload)[] = ["registrationNumber", "c
 export function CarForm({ mode, initialValues, initialCar, onSubmit }: CarFormProps) {
   const [formInstance, setFormInstance] = useState(0);
   const [car, setCar] = useState<PublicCarDto | null>(initialCar ?? null);
+  const [variantsDrawerOpen, setVariantsDrawerOpen] = useState(false);
+  const [bulkCreatedCars, setBulkCreatedCars] = useState<AdminCarDto[] | null>(null);
 
   const [values, setValues] = useState<Partial<CreateCarPayload>>({
     category: "ECONOMY",
@@ -66,6 +69,15 @@ export function CarForm({ mode, initialValues, initialCar, onSubmit }: CarFormPr
     values.seats >= 1 &&
     typeof values.doors === "number" &&
     values.doors >= 1;
+
+  const hasBaseFieldsForVariants =
+    (values.brand?.trim() ?? "").length > 0 &&
+    (values.model?.trim() ?? "").length > 0 &&
+    typeof values.year === "number" && values.year >= 1900 && values.year <= CURRENT_YEAR + 1 &&
+    typeof values.basePricePerDay === "number" && values.basePricePerDay >= 0 &&
+    typeof values.markupRate === "number" && values.markupRate >= 0 &&
+    typeof values.seats === "number" && values.seats >= 1 &&
+    typeof values.doors === "number" && values.doors >= 1;
 
   async function performCreate(): Promise<PublicCarDto | null> {
     if (!isValid) return null;
@@ -146,6 +158,22 @@ export function CarForm({ mode, initialValues, initialCar, onSubmit }: CarFormPr
         />
       )}
 
+      {bulkCreatedCars && (
+        <Alert
+          variant="success"
+          title={`${bulkCreatedCars.length} cars created`}
+          message={bulkCreatedCars.map((c) => c.registrationNumber).join(", ")}
+          onClose={() => setBulkCreatedCars(null)}
+        />
+      )}
+
+      <CreateCarVariantsDrawer
+        open={variantsDrawerOpen}
+        onClose={() => setVariantsDrawerOpen(false)}
+        baseValues={values}
+        onCreated={(cars) => setBulkCreatedCars(cars)}
+      />
+
       {!car && lastImages.length > 0 && (
         <div className="flex items-center justify-between rounded-lg border border-border bg-muted/40 p-4">
           <div>
@@ -172,6 +200,7 @@ export function CarForm({ mode, initialValues, initialCar, onSubmit }: CarFormPr
         images={car?.images ?? []}
         onChange={handleImagesChange}
         onFlushed={handleImagesFlushed}
+        previewValues={values}
         initialReuseImages={
           !car && reuseLastImages && lastImages.length > 0
             ? lastImages.map((img) => ({ url: img.url, publicId: img.publicId }))
@@ -287,6 +316,12 @@ export function CarForm({ mode, initialValues, initialCar, onSubmit }: CarFormPr
               onClick={handleCreateAndAddAnother}
             >
               Create & add another
+            </Button>
+          )}
+
+          {mode === "create" && (
+            <Button type="button" variant="outline" disabled={!hasBaseFieldsForVariants} onClick={() => setVariantsDrawerOpen(true)}>
+              Create multiple variants
             </Button>
           )}
         </div>

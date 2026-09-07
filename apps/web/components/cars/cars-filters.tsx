@@ -28,9 +28,6 @@ export function CarsFilters({
   const t = useTranslations("cars.filters");
   const tCard = useTranslations("carCard");
 
-  function translationKey(value: string): string {
-    return value.toLowerCase();
-  }
 
   return (
     <div className="space-y-6">
@@ -60,7 +57,7 @@ export function CarsFilters({
         {categoryOptions.map((category) => (
           <CheckboxRow
             key={category}
-            label={tCard(`category.${translationKey(category)}`)}
+            label={tCard(`category.${category}`)}
             checked={filters.category === category}
             onChange={() => onChange({ ...filters, category: filters.category === category ? null : category })}
           />
@@ -71,7 +68,7 @@ export function CarsFilters({
         {fuelTypeOptions.map((fuel) => (
           <CheckboxRow
             key={fuel}
-            label={tCard(`fuelType.${translationKey(fuel)}`)}
+            label={tCard(`fuelType.${fuel}`)}
             checked={filters.fuelType === fuel}
             onChange={() => onChange({ ...filters, fuelType: filters.fuelType === fuel ? null : fuel })}
           />
@@ -82,7 +79,7 @@ export function CarsFilters({
         {transmissionOptions.map((transmission) => (
           <CheckboxRow
             key={transmission}
-            label={tCard(`transmission.${translationKey(transmission)}`)}
+            label={tCard(`transmission.${transmission}`)}
             checked={filters.transmission === transmission}
             onChange={() =>
               onChange({

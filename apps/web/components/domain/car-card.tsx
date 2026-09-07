@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
-import { PublicCarDto, CarFeature } from "@/lib/types";
+import { PublicCarDto, CarFeature, CarCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Money } from "@/components/currency/money";
 
@@ -34,6 +34,15 @@ interface CarCardProps {
   returnAt?: string | null;
   pickupCity?: string | null;
 }
+
+const CATEGORY_STYLES: Record<CarCategory, string> = {
+  ECONOMY: "bg-blue-500 text-white",
+  COMPACT: "bg-teal-500 text-white",
+  SEDAN: "bg-indigo-500 text-white",
+  SUV: "bg-emerald-600 text-white",
+  FAMILY: "bg-amber-500 text-black",
+  LUXURY: "bg-purple-700 text-white",
+};
 
 const reserveButtonClasses =
   "inline-flex items-center justify-center rounded-md border border-border bg-transparent px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-50";
@@ -67,8 +76,6 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity }: CarCardProps) {
   const hasAvailabilityData = Boolean(car.availability);
   const isAvailable = !hasAvailabilityData || car.availability?.available === true;
 
-  console.log("CarCard render",  car);
-
   return (
     <Card
       className={cn(
@@ -86,7 +93,7 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity }: CarCardProps) {
               src={car.images[0].url}
               alt={`${car.brand} ${car.model}`}
               fill
-              className="object-cover object-bottom transition-transform duration-700 ease-out group-hover:scale-105"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             />
           ) : (

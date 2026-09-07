@@ -23,6 +23,7 @@ import { CreateCarImageDto } from './dto/creat-car-image.dto';
 import { UpdateCarImageDto } from './dto/update-car-image.dto';
 import { GetCarsDto } from './dto/get-cars.dto';
 import { OptionalAccessTokenGuard } from '../auth/guards/optional-auth.guard';
+import { BulkCreateCarsDto } from './dto/bulk-create-cars.dto';
 
 @Controller('cars')
 export class CarsController {
@@ -40,18 +41,23 @@ export class CarsController {
     return this.carsService.findAvailable(dto);
   }
 
+  @UseGuards(AccessTokenGuard, RolesGuard)
+  @Roles(Role.ADMIN, Role.STAFF)
+  @Post('bulk')
+  createBulk(@Body() dto: BulkCreateCarsDto) {
+    return this.carsService.createBulk(dto);
+  }
+
+  @Get("filters")
+  getFilters() {
+    return this.carsService.getFilters();
+  }
+
   @Get(':id')
   @UseGuards(OptionalAccessTokenGuard)
   findOne(@Param('id') id: string, @Request() req: any) {
     console.log("findOne query params:", id);
     return this.carsService.findOne(id, req.user?.role || 'user');
-  }
-
-  @UseGuards(AccessTokenGuard, RolesGuard)
-  @Roles(Role.ADMIN, Role.STAFF)
-  @Post()
-  create(@Body() dto: CreateCarDto) {
-    return this.carsService.create(dto);
   }
 
   @Get(':id/availability')

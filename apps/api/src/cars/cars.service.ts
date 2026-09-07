@@ -8,7 +8,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateCarDto } from './dto/create-car.dto';
 import { CheckCarAvailabilityDto } from './dto/check-car-availability.dto';
-import { CarStatus, Prisma, ReservationStatus } from '@prisma/client';
+import { CarCategory, CarStatus, FuelType, Prisma, ReservationStatus, Transmission } from '@prisma/client';
 import { PublicCarDto } from './dto/public-car.dto';
 import { UpdateCarDto } from './dto/update-car.dto';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
@@ -16,6 +16,7 @@ import { CreateCarImageDto } from './dto/creat-car-image.dto';
 import { UpdateCarImageDto } from './dto/update-car-image.dto';
 import { CarSort, GetCarsDto } from './dto/get-cars.dto';
 import { AdminCarDto } from './dto/admin-car.dto';
+import { BulkCreateCarsDto } from './dto/bulk-create-cars.dto';
 
 @Injectable()
 export class CarsService {
@@ -25,11 +26,13 @@ export class CarsService {
   ) {}
 
   async findAll(dto: GetCarsDto) {
-    const rentalPeriod = this.validateRentalDates(dto.pickupAt, dto.returnAt);
+    const rentalPeriod = this.validateRentalDates(
+      dto.pickupAt,
+      dto.returnAt,
+    );
 
     const page = dto.page;
     const limit = dto.limit;
-    const skip = (page - 1) * limit;
 
     const orderBy = {
       [CarSort.PRICE_LOW]: {
@@ -53,6 +56,7 @@ export class CarsService {
       status: {
         not: CarStatus.HIDDEN,
       },
+
       ...(dto.features && dto.features.length > 0
         ? {
             features: {
@@ -60,11 +64,13 @@ export class CarsService {
             },
           }
         : {}),
+
       ...(dto.category
         ? {
-          category: dto.category,
-        }
-      : {}),
+            category: dto.category,
+          }
+        : {}),
+
       ...(dto.brand
         ? {
             brand: {
@@ -73,16 +79,19 @@ export class CarsService {
             },
           }
         : {}),
+
       ...(dto.fuelType
         ? {
             fuelType: dto.fuelType,
           }
         : {}),
+
       ...(dto.transmission
         ? {
             transmission: dto.transmission,
           }
         : {}),
+
       ...(dto.seats
         ? {
             seats: dto.seats,
@@ -90,75 +99,163 @@ export class CarsService {
         : {}),
     };
 
-    const [cars, total] = await Promise.all([
-      this.prisma.withRetry(
-        () =>
-          this.prisma.car.findMany({
-            where,
-            select: {
-              id: true,
-              brand: true,
-              model: true,
-              year: true,
-              basePricePerDay: true,
-              markupRate: true,
-              category: true,
-              transmission: true,
-              fuelType: true,
-              seats: true,
-              doors: true,
-              features: true,
+    const cars = await this.prisma.withRetry(
+      () =>
+        this.prisma.car.findMany({
+          where,
 
-              images: {
-                where: {
-                  position: 0,
-                },
-                select: {
-                  id: true,
-                  url: true,
-                },
-                take: 1,
+          select: {
+            id: true,
+            brand: true,
+            model: true,
+            year: true,
+            basePricePerDay: true,
+            markupRate: true,
+            category: true,
+            transmission: true,
+            fuelType: true,
+            seats: true,
+            doors: true,
+            features: true,
+
+            images: {
+              where: {
+                position: 0,
               },
+              select: {
+                id: true,
+                url: true,
+              },
+              take: 1,
+            },
 
-              ...(rentalPeriod
-                ? {
-                    reservations: {
-                      where: {
-                        status: ReservationStatus.CONFIRMED,
-                        pickupAt: {
-                          lt: rentalPeriod.returnAt,
-                        },
-                        returnAt: {
-                          gt: rentalPeriod.pickupAt,
-                        },
+            ...(rentalPeriod
+              ? {
+                  reservations: {
+                    where: {
+                      status: ReservationStatus.CONFIRMED,
+                      pickupAt: {
+                        lt: rentalPeriod.returnAt,
                       },
-                      orderBy: {
-                        returnAt: 'asc',
-                      },
-                      select: {
-                        returnAt: true,
+                      returnAt: {
+                        gt: rentalPeriod.pickupAt,
                       },
                     },
-                  }
-                : {}),
-            },
-            orderBy,
-            skip,
-            take: limit,
-          }),
-        'list cars',
-      ),
+                    orderBy: {
+                      returnAt: 'asc',
+                    },
+                    select: {
+                      returnAt: true,
+                    },
+                  },
+                }
+              : {}),
+          },
 
-      this.prisma.withRetry(
-        () =>
-          this.prisma.car.count({
-            where,
-          }),
-        'count cars',
-      ),
-    ]);
+          orderBy,
+        }),
+      'list cars',
+    );
 
-    const data = cars.map((car) => {
+    /*
+    * Group cars by brand + model.
+    *
+    * Example:
+    *
+    * Renault Clio V
+    *   ├── Automatic Petrol
+    *   ├── Manual Petrol
+    *   ├── Automatic Diesel
+    *   └── Manual Diesel
+    */
+    const groups = new Map<string, typeof cars>();
+
+    for (const car of cars) {
+      const brand = car.brand.trim().toLowerCase();
+      const model = car.model.trim().toLowerCase();
+
+      const key = `${brand}:${model}`;
+
+      if (!groups.has(key)) {
+        groups.set(key, []);
+      }
+
+      groups.get(key)!.push(car);
+    }
+
+    /*
+    * Each group already contains cars in the requested
+    * database sort order because findMany() was ordered above.
+    */
+    const carGroups = Array.from(groups.values());
+
+    /*
+    * Build pages in a round-robin fashion.
+    *
+    * This guarantees that a page never contains the same
+    * brand + model twice, as long as there are enough
+    * unique models to fill the page.
+    */
+    const pages: (typeof cars[number])[][] = [];
+
+    const indexes = new Array(carGroups.length).fill(0);
+
+    let groupPointer = 0;
+
+    while (true) {
+      const pageCars: (typeof cars[number])[] = [];
+      const usedGroups = new Set<number>();
+
+      let checkedGroups = 0;
+
+      while (
+        pageCars.length < limit &&
+        checkedGroups < carGroups.length
+      ) {
+        const groupIndex =
+          (groupPointer + checkedGroups) % carGroups.length;
+
+        const group = carGroups[groupIndex];
+        const variantIndex = indexes[groupIndex];
+
+        if (variantIndex < group.length) {
+          pageCars.push(group[variantIndex]);
+          usedGroups.add(groupIndex);
+        }
+
+        checkedGroups++;
+      }
+
+      if (pageCars.length === 0) {
+        break;
+      }
+
+      /*
+      * Move each used group to its next variant.
+      */
+      for (const groupIndex of usedGroups) {
+        indexes[groupIndex]++;
+      }
+
+      /*
+      * Start the next page from the group after the last
+      * group used on this page.
+      */
+      if (usedGroups.size > 0) {
+        const lastGroup = Math.max(...usedGroups);
+
+        groupPointer = (lastGroup + 1) % carGroups.length;
+      }
+
+      pages.push(pageCars);
+    }
+
+    const total = cars.length;
+    const totalPages = pages.length;
+
+    const pageCars = pages[page - 1] ?? [];
+
+    const data = pageCars.map((car) => {
       const conflictingReservation =
         rentalPeriod && car.reservations.length > 0
           ? car.reservations[0]
@@ -181,45 +278,67 @@ export class CarsService {
         page,
         limit,
         total,
-        totalPages: Math.ceil(total / limit),
+        totalPages,
       },
     };
   }
 
-  async create(dto: CreateCarDto) {
-    const existing = await this.prisma.car.findUnique({
-      where: {
-        registrationNumber: dto.registrationNumber,
-      },
-    });
+  async createBulk(dto: BulkCreateCarsDto) {
+    const registrationNumbers = dto.variants.map((v) => v.registrationNumber);
 
-    if (existing) {
+    // Reject duplicate plates within the same request before touching the DB.
+    const seen = new Set<string>();
+    const duplicatesInPayload = new Set<string>();
+    for (const reg of registrationNumbers) {
+      if (seen.has(reg)) duplicatesInPayload.add(reg);
+      seen.add(reg);
+    }
+    if (duplicatesInPayload.size > 0) {
       throw new ConflictException({
-        code: 'CAR_REGISTRATION_EXISTS',
-        message: 'A car with this registration number already exists.',
+        code: 'DUPLICATE_REGISTRATION_IN_BATCH',
+        message: `Registration numbers must be unique within the batch: ${[...duplicatesInPayload].join(', ')}`,
       });
     }
 
-    const car = await this.prisma.car.create({
-      data: {
-        registrationNumber: dto.registrationNumber,
-        brand: dto.brand,
-        model: dto.model,
-        year: dto.year,
-        basePricePerDay: dto.basePricePerDay,
-        markupRate: dto.markupRate,
-        category: dto.category,
-        transmission: dto.transmission,
-        fuelType: dto.fuelType,
-        features: dto.features,
-        seats: dto.seats,
-        doors: dto.doors,
-        currentMileage: dto.currentMileage,
-      },
+    // One query instead of N findUnique calls to check against existing cars.
+    const existing = await this.prisma.car.findMany({
+      where: { registrationNumber: { in: registrationNumbers } },
+      select: { registrationNumber: true },
     });
-
-    return this.toPublicCar(car);
+    if (existing.length > 0) {
+      throw new ConflictException({
+        code: 'CAR_REGISTRATION_EXISTS',
+        message: `These registration numbers already exist: ${existing.map((c) => c.registrationNumber).join(', ')}`,
+      });
   }
+
+  // $transaction with an array of Prisma operations runs them all in a
+  // single DB transaction — if one insert fails (e.g. a race-condition
+  // duplicate), everything rolls back instead of leaving a half-created batch.
+  const cars = await this.prisma.$transaction(
+    dto.variants.map((variant) =>
+      this.prisma.car.create({
+        data: {
+          registrationNumber: variant.registrationNumber,
+          brand: dto.brand,
+          model: dto.model,
+          year: dto.year,
+          basePricePerDay: dto.basePricePerDay,
+          markupRate: dto.markupRate,
+          category: variant.category ?? dto.category,
+          transmission: variant.transmission ?? dto.transmission,
+          fuelType: variant.fuelType ?? dto.fuelType,
+          features: dto.features,
+          seats: dto.seats,
+          doors: dto.doors,
+          currentMileage: variant.currentMileage,
+        },
+      }),
+    ),
+  );
+
+  return cars.map((car) => this.toPublicCar(car));
+}
 
   async findOne(id: string, role: 'admin' | 'user' = 'user') {
     const car = await this.prisma.withRetry(
@@ -580,6 +699,48 @@ export class CarsService {
     return this.cloudinary.listImages('atlas-drive/cars/', nextCursor);
   }
 
+  async getFilters() {
+    const [brands, seats] = await Promise.all([
+      this.prisma.car.findMany({
+        select: {
+          brand: true,
+        },
+        distinct: ["brand"],
+        orderBy: {
+          brand: "asc",
+        },
+      }),
+
+      this.prisma.car.findMany({
+        select: {
+          seats: true,
+        },
+        distinct: ["seats"],
+        orderBy: {
+          seats: "asc",
+        },
+      }),
+    ]);
+
+    const uniqueBrands = [
+      ...new Set(
+        brands
+          .map(({ brand }) => brand.trim())
+          .filter(Boolean),
+      ),
+    ];
+
+    return {
+      data: {
+        brands: uniqueBrands,
+        categories: Object.values(CarCategory),
+        fuelTypes: Object.values(FuelType),
+        transmissions: Object.values(Transmission),
+        seats: seats.map((car) => car.seats),
+      }
+    };
+  }
+
   private toPublicCar(car: any, availability?: any): PublicCarDto {
     const customerPricePerDay = this.calculateCustomerPrice(
       car.basePricePerDay,
@@ -679,6 +840,13 @@ export class CarsService {
     basePricePerDay: Prisma.Decimal,
     markupRate: Prisma.Decimal,
   ) {
-    return basePricePerDay.mul(new Prisma.Decimal(1).add(markupRate.div(100)));
+    const price = basePricePerDay.mul(
+      new Prisma.Decimal(1).add(markupRate.div(100)),
+    );
+
+    return price
+      .div(10)
+      .round()
+      .mul(10);
   }
 }

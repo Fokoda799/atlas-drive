@@ -233,7 +233,7 @@ export interface CreateCarPayload {
   basePricePerDay: number;
   markupRate: number;
   category: CarCategory;
-  features: CarFeature[];
+  features?: CarFeature[];
   transmission: Transmission;
   fuelType: FuelType;
   seats: number;
@@ -259,5 +259,25 @@ export interface ReservationCarImage {
   url: string;
   publicId: string; // was missing — the backend already returns this
   position: number;
+}
+
+export interface CreateCarVariant {
+  registrationNumber: string;
+  currentMileage?: number;
+  transmission?: CreateCarPayload["transmission"];
+  fuelType?: CreateCarPayload["fuelType"];
+}
+
+export interface BulkCreateCarsPayload
+  extends Omit<CreateCarPayload, "registrationNumber" | "currentMileage"> {
+  variants: CreateCarVariant[];
+}
+
+export interface CarsFiltersOptions {
+  brands: string[];
+  categories: CarCategory[];
+  fuelTypes: FuelType[];
+  transmissions: Transmission[];
+  seats: number[];
 }
 

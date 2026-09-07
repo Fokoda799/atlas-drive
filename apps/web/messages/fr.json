@@ -169,10 +169,13 @@
       "ELECTRIC": "Électrique"
     },
     "category": {
-      "economy": "Économique",
-      "automatic": "Automatique",
-      "family": "Familiale",
-      "suv": "SUV"
+      "ECONOMY": "Économique",
+      "AUTOMATIC": "Automatique",
+      "FAMILY": "Familiale",
+      "SUV": "SUV",
+      "COMPACT": "Compact",
+      "SEDAN": "Berline",
+      "LUXURY": "Luxe"
     },
     "seats": "{count, plural, one {# place} other {# places}}",
     "perDay": "/ jour",

@@ -1,5 +1,5 @@
 import { apiFetch } from "@/lib/api/api-fetch";
-import { GetCarsParams, PublicCarDto, CarsResponse, CreateCarPayload, UpdateCarPayload, AvailabilityResult, AdminCarDto
+import { GetCarsParams, PublicCarDto, CarsResponse, CreateCarPayload, UpdateCarPayload, AvailabilityResult, AdminCarDto, BulkCreateCarsPayload, Transmission, CarCategory, FuelType, CarsFiltersOptions
 } from "@/lib/types";
 
 export async function getCars(searchParams: GetCarsParams = {}): Promise<CarsResponse> {
@@ -89,6 +89,11 @@ export async function getAvailableCars(params: CheckAvailabilityParams): Promise
   return response.data;
 }
 
+export async function getCarFilters() {
+  const response = await apiFetch<CarsFiltersOptions>("/cars/filters");
+  return response.data;
+}
+
 export interface MediaLibraryImage {
   publicId: string;
   url: string;
@@ -105,5 +110,18 @@ export async function getMediaLibrary(cursor?: string): Promise<MediaLibraryPage
   const query = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
   const response = await apiFetch<MediaLibraryPage>(`/cars/media/library${query}`);
   return response.data;
+}
+
+export async function bulkCreateCars(payload: BulkCreateCarsPayload): Promise<AdminCarDto[]> {
+  // Replace this body with however createCar() actually issues its request —
+  // same base URL / headers / error handling, just POST to "/cars/bulk".
+  const res = await apiFetch<AdminCarDto[]>(`/cars/bulk`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    skipAuth: false,
+    body: JSON.stringify(payload),
+  });
+  return res.data;
 }
 

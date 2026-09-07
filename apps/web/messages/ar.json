@@ -161,7 +161,7 @@
   "carCard": {
     "transmission": { "AUTOMATIC": "أوتوماتيكي", "MANUAL": "يدوي" },
     "fuelType": { "PETROL": "بنزين", "DIESEL": "ديزل", "HYBRID": "هجين", "ELECTRIC": "كهربائي" },
-    "category": { "economy": "اقتصادية", "automatic": "أوتوماتيكية", "family": "عائلية", "suv": "SUV" },
+    "category": { "ECONOMY": "اقتصادية", "AUTOMATIC": "أوتوماتيكية", "FAMILY": "عائلية", "SUV": "SUV", "COMPACT": "متوسطة", "SEDAN": "برلو", "LUXURY": "فخمة" },
     "doors": "{count, plural, zero {بدون أبواب} one {باب واحد} two {بابان} few {# أبواب} many {# بابًا} other {# باب}}",
     "seats": "{count, plural, zero {بدون مقاعد} one {مقعد واحد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}",
     "perDay": "/ يوم",
