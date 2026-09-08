@@ -3,8 +3,8 @@ import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/seo/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const locationPaths = [
-    "/",
+  const paths = [
+    "",
     "/cars",
     "/location-voiture/casablanca",
     "/location-voiture/aeroport-casablanca-mohammed-v",
@@ -13,11 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return routing.locales.flatMap((locale) =>
-    locationPaths.map((path) => ({
+    paths.map((path) => ({
       url: `${SITE_URL}/${locale}${path}`,
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
-      priority: 0.8,
+      priority: path === "" ? 1 : 0.8,
     }))
   );
 }
