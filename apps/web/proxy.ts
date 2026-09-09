@@ -36,6 +36,12 @@ export default function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  if (pathname === "/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/en";
+    return NextResponse.redirect(url, 308);
+  }
+
   // --------------------------------------------------
   // LOCALE ROUTING
   // --------------------------------------------------

@@ -34,12 +34,12 @@ export async function generateMetadata({
 
   const alternateLanguages: Record<string, string> = {};
 
-  for (const language of routing.locales) {
-    alternateLanguages[language] =
-      language === routing.defaultLocale
-        ? SITE_URL
-        : `${SITE_URL}/${language}`;
-  }
+  // for (const language of routing.locales) {
+  //   alternateLanguages[language] =
+  //     language === routing.defaultLocale
+  //       ? SITE_URL
+  //       : `${SITE_URL}/${language}`;
+  // }
 
   return {
     title: seo.title,
