@@ -9,7 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         "/admin-panel/",
         "/api/",
-        "/*/cars/*/reserve/",
       ],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,

@@ -32,7 +32,7 @@ export async function generateMetadata({
 
   const seo = messages.SEO.home;
 
-  const alternateLanguages: Record<string, string> = {};
+  // const alternateLanguages: Record<string, string> = {};
 
   // for (const language of routing.locales) {
   //   alternateLanguages[language] =

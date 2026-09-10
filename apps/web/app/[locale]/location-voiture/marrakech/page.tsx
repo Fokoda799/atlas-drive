@@ -169,7 +169,7 @@ export default async function MarrakechLocationPage({ params }: PageProps) {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Marrakech")) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Marrakech", `/${locale}/location-voiture/marrakech`)) }}
       />
     </main>
   );

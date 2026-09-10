@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/location-voiture/aeroport-casablanca-mohammed-v",
     "/location-voiture/marrakech",
     "/location-voiture/aeroport-marrakech-menara",
+    "/location-voiture/economique",
   ];
 
   return routing.locales.flatMap((locale) =>

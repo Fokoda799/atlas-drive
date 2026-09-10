@@ -151,7 +151,7 @@ export default async function EconomyCarsLocationPage({ params }: PageProps) {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Morocco")) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Morocco", `/${locale}/location-voiture/economique`)) }}
       />
       {economyCars.length > 0 && (
         <script

@@ -111,6 +111,10 @@
     "backHome": "Retour à l'accueil"
   },
   "cars": {
+    "meta": {
+      "title": "Flotte de véhicules de location au Maroc | Atlas Drive",
+      "description": "Louez une voiture au Maroc avec Atlas Drive. Parcourez notre flotte, choisissez vos dates et demandez votre location en ligne."
+    },
     "title": "Nos voitures",
     "loading": "Chargement des voitures...",
     "description": "Découvrez la flotte Atlas Drive et trouvez la voiture qui convient à votre voyage.",
@@ -209,6 +213,9 @@
     }
   },
   "carDetails": {
+    "meta": {
+      "description": "Louez la {brand} {model} à partir de {price} MAD/jour. {transmission}, {fuelType}, {seats} places."
+    },
     "specsHeading": "Caractéristiques",
     "specs": { "ac": "Climatisation", "acYes": "Oui", "acNo": "Non", "year": "Année" },
     "gallery": {

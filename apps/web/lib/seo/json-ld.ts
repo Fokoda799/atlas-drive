@@ -30,12 +30,12 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbEntry[]) {
 // brief. Only name, url, and service area (a true statement, not a
 // fabricated one) are included. Add the rest once the business data
 // actually exists rather than inventing it now.
-export function buildLocalBusinessJsonLd(areaServed: string) {
+export function buildLocalBusinessJsonLd(areaServed: string, pageUrl?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "AutoRental",
     name: SITE_NAME,
-    url: SITE_URL,
+    url: `${SITE_URL}${pageUrl || ""}`,
     areaServed: {
       "@type": "City",
       name: areaServed,

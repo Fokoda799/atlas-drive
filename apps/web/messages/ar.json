@@ -112,6 +112,10 @@
     "backHome": "العودة إلى الرئيسية"
   },
   "cars": {
+    "meta": {
+      "title": "أسطول سيارات كراء في المغرب | Atlas Drive",
+      "description": "اكترِ سيارة في المغرب مع Atlas Drive. تصفح أسطولنا، اختر تواريخك واطلب حجزك عبر الإنترنت."
+    },
     "title": "سياراتنا",
     "loading": "جارٍ تحميل السيارات...",
     "description": "تصفح أسطول Atlas Drive واعثر على السيارة المناسبة لرحلتك.",
@@ -195,6 +199,9 @@
     }
   },
   "carDetails": {
+    "meta": {
+      "description": "استأجر {brand} {model} ابتداءً من {price} درهم مغربي/يوم. {transmission}، {fuelType}، {seats} مقعدًا."
+    },
     "specsHeading": "المواصفات",
     "specs": { "ac": "تكييف الهواء", "acYes": "نعم", "acNo": "لا", "year": "سنة الصنع" },
     "gallery": {

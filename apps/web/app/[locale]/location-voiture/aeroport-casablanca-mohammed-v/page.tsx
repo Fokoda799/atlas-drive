@@ -175,7 +175,7 @@ export default async function CasablancaAirportLocationPage({ params }: PageProp
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Casablanca")) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Casablanca", `/${locale}/location-voiture/aeroport-casablanca-mohammed-v`)) }}
       />
     </main>
   );

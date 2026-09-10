@@ -13,22 +13,48 @@ import { getCarById } from "@/lib/api/cars";
 import { PublicCarDto } from "@/lib/types";
 import { SimpleNavbar } from "@/components/layouts/simple-navbar";
 import { SimpleFooter } from "@/components/layouts/simple-footer";
+import { buildLocaleAlternates } from "@/lib/seo/alternates";
+import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 
 interface CarDetailsPageProps {
   params: Promise<{ locale: string; id: string }>;
   searchParams: Promise<{ location?: string; pickupAt?: string; returnAt?: string }>;
 }
 
+const PATH = "/cars/";
+
 export async function generateMetadata({ params }: CarDetailsPageProps): Promise<Metadata> {
   const { id } = await params;
   const car = await getCarById(id).catch(() => null);
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "carDetails.meta" });
+  const alternates = buildLocaleAlternates(PATH+id, locale);
 
   if (!car) return { title: "Atlas Drive" };
 
   const title = `${car.brand} ${car.model}${car.year ? ` ${car.year}` : ""} | Atlas Drive`;
-  const description = `Rent the ${car.brand} ${car.model} from ${car.pricePerDay} MAD/day. ${car.transmission === "AUTOMATIC" ? "Automatic" : "Manual"}, ${car.fuelType.toLowerCase()}, ${car.seats} seats.`;
+  const description = t("description", {
+    brand: car.brand,
+    model: car.model,
+    price: car.pricePerDay,
+    transmission: car.transmission === "AUTOMATIC" ? "Automatic" : "Manual",
+    fuelType: car.fuelType.toLowerCase(),
+    seats: car.seats,
+  });
 
-  return { title, description };
+  return {
+    title,
+    description,
+    alternates,
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title,
+      description,
+      url: alternates.canonical,
+      images: [{ url: `${SITE_URL}/og-image.jpg` }],
+    },
+  };
 }
 
 export default async function CarDetailsPage({ params, searchParams }: CarDetailsPageProps) {

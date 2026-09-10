@@ -1,6 +1,7 @@
 import { SimpleFooter } from "@/components/layouts/simple-footer";
 import { SimpleNavbar } from "@/components/layouts/simple-navbar";
 import { ReservationPage } from "@/components/reservations/reservation-page";
+import type { Metadata } from "next";
 
 interface ReserveRouteProps {
   searchParams: Promise<{
@@ -9,6 +10,15 @@ interface ReserveRouteProps {
     pickupAt?: string;
     returnAt?: string;
   }>;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
 }
 
 export default async function Page({ searchParams }: ReserveRouteProps) {

@@ -112,6 +112,10 @@
     "backHome": "Back to home"
   },
   "cars": {
+    "meta": {
+      "title": "Car Rental Fleet in Morocco | Atlas Drive",
+      "description": "Rent a car in Morocco with Atlas Drive. Browse our fleet, choose your dates and request your rental online."
+    },
     "title": "Our cars",
     "loading": "Loading cars...",
     "description": "Browse the Atlas Drive fleet and find the car that fits your trip.",
@@ -195,6 +199,9 @@
     }
   },
   "carDetails": {
+    "meta": {
+      "description": "Rent the {brand} {model} from {price} MAD/day. {transmission}, {fuelType}, {seats} seats."
+    },
     "specsHeading": "Specifications",
     "specs": { "ac": "Air conditioning", "acYes": "Yes", "acNo": "No", "year": "Year" },
     "gallery": {
