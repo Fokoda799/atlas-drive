@@ -237,6 +237,7 @@ export function RentalSearch({
               type="text"
               value={locationQuery}
               placeholder={t("locationPlaceholder")}
+              aria-label={t("pickupLocationLabel")}
               onFocus={openLocationSelector}
               onChange={(event) => {
                 setLocationQuery(event.target.value);
@@ -308,7 +309,7 @@ export function RentalSearch({
               <RentalDateField
                 label={t("pickupDate")}
                 value={state.pickupAt}
-                placeholder={variant === "summary" ? "test" : t("selectPickupDate")}
+                placeholder={t("selectPickupDate")}
                 className={dateClassName}
                 onClick={() =>
                   openDatePicker("pickup")

@@ -32,15 +32,6 @@ export async function generateMetadata({
 
   const seo = messages.SEO.home;
 
-  // const alternateLanguages: Record<string, string> = {};
-
-  // for (const language of routing.locales) {
-  //   alternateLanguages[language] =
-  //     language === routing.defaultLocale
-  //       ? SITE_URL
-  //       : `${SITE_URL}/${language}`;
-  // }
-
   return {
     title: seo.title,
     description: seo.description,
@@ -65,10 +56,10 @@ export async function generateMetadata({
       locale: currentLocale,
       images: [
         {
-          url: `${SITE_URL}/images/og-atlas-drive.jpg`,
+          url: `${SITE_URL}/og-image.jpg`,
           width: 1200,
           height: 630,
-          alt: "Atlas Drive - Car Rental in Morocco",
+          alt: "Atlas Drive — Car rental in Morocco",
         },
       ],
     },

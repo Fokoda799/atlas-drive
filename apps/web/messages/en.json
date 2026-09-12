@@ -12,15 +12,17 @@
     "findCar": "Find a car",
     "language": "Language",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "languageSelectorLabel": "Select language"
   },
   "hero": {
-    "title": "Find the right car for your trip",
-    "description": "Choose your location and dates, and we'll show you the cars available for your journey.",
-    "locationPlaceholder": "Pick-up location",
+    "title": "Car Rental in Morocco with Atlas Drive",
+    "description": "Browse Atlas Drive car rental options in Morocco. Choose your pickup location and dates to see vehicles available for your trip.",
+    "browseCars": "Browse Our Cars",
+    "locationPlaceholder": "Enter a city or airport",
+    "pickupLocationLabel": "Pickup location",
     "pickupDate": "Pick-up date",
     "returnDate": "Return date",
-    "stepTwo": "Step 2",
     "selectDates": "Choose your pick-up and return dates",
     "selectPickupDate": "Choose your pick-up date",
     "selectReturnDate": "Choose your return date",
@@ -28,13 +30,16 @@
     "matchingLocations": "Matching locations",
     "popularLocations": "Popular locations",
     "noMatchingLocations": "No matching locations",
-    "dateError": "Return time must be after pickup time.",
-    "pickupLocationLabel": "Pick-up location",
-    "selectDate": "Select a date", "selectTime": "Select a time", "timeInterval": "Available every 30 minutes", "close": "Close", "previousMonth": "Previous month", "nextMonth": "Next month",
     "pickup": "Pick-up",
     "return": "Return",
     "chooseDateAndTime": "Choose date and time",
-    "closeDatePicker": "Close date picker"
+    "closeDatePicker": "Close date picker",
+    "closeModal": "Close modal",
+    "availableLocations": "Available locations",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "pickupTime": "Pick-up time",
+    "timeInterval": "Select a 30-minute interval"
   },
   "trustStrip": {
     "flexible": "Flexible pickup locations",
@@ -44,21 +49,11 @@
   },
   "fleet": {
     "label": "Our fleet",
-    "title": "Choose your ride",
-    "description": "Explore our selection of comfortable and reliable vehicles for every kind of journey.",
-    "viewCar": "View car",
     "viewAll": "View all cars",
-    "available": "Available",
-    "unavailable": "Unavailable",
-    "perDay": "/ day",
-    "petrol": "Petrol",
-    "diesel": "Diesel",
-    "hybrid": "Hybrid",
-    "electric": "Electric",
-    "automatic": "Automatic",
-    "manual": "Manual",
-    "seats": "{count} seats",
-    "noImage": "No image"
+    "title": "Explore Our Car Rental Fleet",
+    "description": "Real vehicles available for rental across Morocco, with transparent daily pricing and clear specifications.",
+    "emptyState": "Our fleet listing is temporarily unavailable.",
+    "emptyStateHint": "You can still browse the full fleet page directly."
   },
   "whyAtlasDrive": {
     "title": "Why choose Atlas Drive?",
@@ -102,6 +97,28 @@
     "title": "Ready to start your trip?",
     "description": "Find a car that fits your plans.",
     "button": "Browse cars"
+  },
+  "moroccoLocations": {
+    "label": "Car rental in Morocco",
+    "heading": "Car Rental Locations in Morocco",
+    "intro": "Explore Atlas Drive's existing car-rental pages for these Moroccan locations and vehicle categories.",
+    "items": {
+      "casablanca": { "name": "Casablanca", "description": "Morocco's largest city and economic capital.", "link": "Car Rental in Casablanca" },
+      "casablancaAirport": { "name": "Casablanca Mohammed V Airport", "description": "Explore car-rental information for Casablanca's international airport.", "link": "Car Rental at Casablanca Mohammed V Airport" },
+      "marrakech": { "name": "Marrakech", "description": "Explore the medina, the Atlas Mountains, and beyond.", "link": "Car Rental in Marrakech" },
+      "marrakechAirport": { "name": "Marrakech Menara Airport", "description": "Explore car-rental information for Marrakech's airport.", "link": "Car Rental at Marrakech Menara Airport" },
+      "economy": { "name": "Economy Cars", "description": "Explore economy-car rental options for trips in Morocco.", "link": "Economy Car Rental in Morocco" }
+    }
+  },
+  "homeFaq": {
+    "heading": "Frequently asked questions",
+      "items": {
+        "1": { "question": "How do I request a car rental?", "answer": "Browse the Atlas Drive fleet online, choose your pickup and return dates, and submit a reservation request." },
+        "2": { "question": "What happens after I submit a reservation request?", "answer": "Your request is recorded with a reference number. The application shows its reservation status as pending or waiting; contact Atlas Drive for confirmation details." },
+        "3": { "question": "Which pickup locations are available?", "answer": "The booking form lets you select from its listed pickup locations. Explore the Casablanca, Marrakech, and airport car-rental pages above for location information." },
+        "4": { "question": "What information do I provide when submitting a reservation request?", "answer": "The reservation form asks for your name and phone number, with email, pickup address, and notes available as optional information." },
+        "5": { "question": "Can I browse economy car rental options?", "answer": "Yes. Atlas Drive has an economy-car rental page; vehicles shown for a request depend on the current fleet and selected dates." }
+      }
   },
   "errors": {
     "somethingWentWrong": "Something went wrong",
@@ -211,6 +228,7 @@
       "viewImage": "View image {index}",
       "imageAlt": "{alt} — photo {index}"
     },
+    
     "availability": { "available": "Available", "unavailable": "Currently unavailable" },
     "reservationCard": {
       "day": "day",
@@ -342,9 +360,10 @@
     "privacy": "Privacy",
     "copyright": "© {year} Atlas Drive. All rights reserved."
   },
-  "footer": { 
+  "footer": {
     "description": "Car rental anywhere in Morocco.",
     "navigation": "Navigation",
+    "whatsapp": "WhatsApp",
     "cars": "Cars",
     "howItWorks": "How it works",
     "about": "About",

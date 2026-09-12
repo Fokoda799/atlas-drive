@@ -5,8 +5,6 @@ import Image from "next/image";
 
 const NAV_LINKS = [
   { key: "cars", href: "cars", split: "/" },
-  { key: "about", href: "#", split: "#" },
-  { key: "contact", href: "#", split: "#" },
 ];
 
 const WHATSAPP_NUMBERS = [
@@ -66,7 +64,7 @@ export function Footer() {
           {/* WhatsApp */}
           <div>
             <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-secondary-foreground/60">
-              Whatsapp
+              {t("whatsapp")}
             </h3>
 
             <ul className="space-y-2">

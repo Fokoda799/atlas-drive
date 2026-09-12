@@ -29,6 +29,7 @@ export function RentalDateTimeModal({
   onChange,
   onClose,
 }: RentalDateTimeModalProps) {
+  const t = useTranslations("hero");
   const [mounted, setMounted] = useState(false);
 
   const value =
@@ -96,7 +97,7 @@ export function RentalDateTimeModal({
       {/* Backdrop */}
       <button
         type="button"
-        aria-label="Close modal"
+        aria-label={t("closeModal")}
         onClick={onClose}
         className="absolute inset-0 bg-black/50 backdrop-blur-[2px]"
       />

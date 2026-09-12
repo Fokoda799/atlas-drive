@@ -19,7 +19,7 @@ export function LocationSelector({
   const containerRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("hero");
   const locale = useLocale();
-    const isRTL = locale === "ar";
+  const isRTL = locale === "ar";
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -62,7 +62,7 @@ export function LocationSelector({
     <div
       ref={containerRef}
       role="listbox"
-      aria-label="Available locations"
+      aria-label={t("availableLocations")}
       className="absolute left-0 right-0 top-full z-50 mt-2 rounded-xl border border-border bg-surface p-2 shadow-xl"
     >
       <p
@@ -88,7 +88,10 @@ export function LocationSelector({
                 type="button"
                 role="option"
                 onClick={() => onSelect(pickupCity)}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-foreground transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
+                className={cn(
+                  "flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-foreground transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none",
+                  isRTL ? "text-right" : "text-left"
+                )}
               >
                 <span
                   aria-hidden="true"

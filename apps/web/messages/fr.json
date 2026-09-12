@@ -12,15 +12,17 @@
     "findCar": "Trouver une voiture",
     "language": "Langue",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "languageSelectorLabel": "Choisir la langue"
   },
   "hero": {
-    "title": "Trouvez la voiture idéale pour votre voyage",
-    "description": "Choisissez votre lieu et vos dates pour découvrir les voitures disponibles pour votre trajet.",
-    "locationPlaceholder": "Lieu de prise en charge",
+    "title": "Location de voiture au Maroc avec Atlas Drive",
+    "description": "Découvrez les options de location de voiture Atlas Drive au Maroc. Choisissez votre lieu de prise en charge et vos dates pour voir les véhicules disponibles pour votre trajet.",
+    "browseCars": "Parcourir nos voitures",
+    "locationPlaceholder": "Entrez une ville ou un aéroport",
+    "pickupLocationLabel": "Lieu de prise en charge",
     "pickupDate": "Date de prise en charge",
     "returnDate": "Date de retour",
-    "stepTwo": "Étape 2",
     "selectDates": "Choisissez vos dates de départ et de retour",
     "selectPickupDate": "Choisissez votre date de prise en charge",
     "selectReturnDate": "Choisissez votre date de retour",
@@ -28,12 +30,16 @@
     "matchingLocations": "Lieux correspondants",
     "popularLocations": "Lieux populaires",
     "noMatchingLocations": "Aucun lieu correspondant",
-    "dateError": "L'heure de retour doit être postérieure à l'heure de départ.",
-    "pickupLocationLabel": "Lieu de prise en charge",
     "pickup": "Départ",
     "return": "Retour",
     "chooseDateAndTime": "Choisir la date et l'heure",
-    "closeDatePicker": "Fermer le sélecteur de date"
+    "closeDatePicker": "Fermer le sélecteur de date",
+    "closeModal": "Fermer la fenêtre",
+    "availableLocations": "Lieux disponibles",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "pickupTime": "Heure de prise en charge",
+    "timeInterval": "Choisissez un créneau de 30 minutes"
   },
   "trustStrip": {
     "flexible": "Points de retrait flexibles",
@@ -41,23 +47,13 @@
     "easy": "Réservation facile",
     "local": "Support local"
   },
-  "fleet": {
+    "fleet": {
+    "title": "Découvrez notre flotte de location au Maroc",
+    "description": "Des véhicules réels disponibles à la location partout au Maroc, avec des prix journaliers transparents et des caractéristiques claires.",
+    "emptyState": "La liste de notre flotte est temporairement indisponible.",
+    "emptyStateHint": "Vous pouvez tout de même parcourir directement la page complète de la flotte.",
     "label": "Notre flotte",
-    "title": "Choisissez votre voiture",
-    "description": "Découvrez notre sélection de véhicules confortables et fiables pour tous vos trajets.",
-    "viewCar": "Voir la voiture",
-    "viewAll": "Voir toutes les voitures",
-    "available": "Disponible",
-    "unavailable": "Indisponible",
-    "perDay": "/ jour",
-    "petrol": "Essence",
-    "diesel": "Diesel",
-    "hybrid": "Hybride",
-    "electric": "Électrique",
-    "automatic": "Automatique",
-    "manual": "Manuelle",
-    "seats": "{count} places",
-    "noImage": "Aucune image"
+    "viewAll": "Voir toutes les voitures"
   },
   "whyAtlasDrive": {
     "title": "Pourquoi choisir Atlas Drive ?",
@@ -101,6 +97,28 @@
     "title": "Prêt à commencer votre voyage ?",
     "description": "Trouvez une voiture qui correspond à votre plan.",
     "button": "Parcourir les voitures"
+  },
+  "moroccoLocations": {
+    "label": "Location de voiture au Maroc",
+    "heading": "Lieux de location de voiture au Maroc",
+    "intro": "Découvrez les pages existantes d'Atlas Drive consacrées à la location de voiture dans ces lieux et catégories de véhicules au Maroc.",
+    "items": {
+      "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc et sa capitale économique.", "link": "Location de voiture à Casablanca" },
+      "casablancaAirport": { "name": "Aéroport Mohammed V de Casablanca", "description": "Découvrez les informations de location de voiture pour l'aéroport international de Casablanca.", "link": "Location de voiture à l'aéroport Mohammed V de Casablanca" },
+      "marrakech": { "name": "Marrakech", "description": "Explorez la médina, l'Atlas et au-delà.", "link": "Location de voiture à Marrakech" },
+      "marrakechAirport": { "name": "Aéroport de Marrakech Ménara", "description": "Découvrez les informations de location de voiture pour l'aéroport de Marrakech.", "link": "Location de voiture à l'aéroport de Marrakech Ménara" },
+      "economy": { "name": "Voitures économiques", "description": "Découvrez les options de location de voitures économiques pour vos trajets au Maroc.", "link": "Location de voiture économique au Maroc" }
+    }
+  },
+  "homeFaq": {
+    "heading": "Questions fréquentes",
+    "items": {
+      "1": { "question": "Comment demander une location de voiture ?", "answer": "Parcourez la flotte Atlas Drive en ligne, choisissez vos dates de prise en charge et de retour, et envoyez une demande de réservation." },
+      "2": { "question": "Que se passe-t-il après l'envoi d'une demande de réservation ?", "answer": "Votre demande est enregistrée avec un numéro de référence. L'application affiche son statut comme en attente ou en liste d'attente ; contactez Atlas Drive pour les détails de confirmation." },
+      "3": { "question": "Quels lieux de prise en charge sont disponibles ?", "answer": "Le formulaire de réservation permet de sélectionner parmi les lieux de prise en charge affichés. Consultez les pages consacrées à Casablanca, Marrakech et aux aéroports ci-dessus." },
+      "4": { "question": "Quelles informations dois-je fournir pour envoyer une demande de réservation ?", "answer": "Le formulaire demande votre nom et votre numéro de téléphone. L'e-mail, l'adresse de prise en charge et les notes sont facultatifs." },
+      "5": { "question": "Puis-je consulter les options de location de voitures économiques ?", "answer": "Oui. Atlas Drive propose une page de location de voitures économiques ; les véhicules affichés pour une demande dépendent de la flotte actuelle et des dates sélectionnées." }
+    }
   },
   "errors": {
     "somethingWentWrong": "Une erreur s'est produite",
@@ -350,9 +368,16 @@
       "tryAgain": "Réessayer"
     }
   },
+  "checkout": {
+    "secureCheckout": "Paiement sécurisé",
+    "terms": "Conditions générales",
+    "privacy": "Politique de confidentialité",
+    "copyright": "© {year} Atlas Drive. All rights reserved."
+  },
   "footer": {
     "description": "Location de voitures partout au Maroc.",
     "navigation": "Navigation",
+    "whatsapp": "WhatsApp",
     "cars": "Voitures",
     "howItWorks": "Comment ça marche",
     "about": "À propos",

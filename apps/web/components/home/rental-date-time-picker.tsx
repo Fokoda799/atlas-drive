@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { useTranslations } from "next-intl";
 import {
   ChevronLeft,
   ChevronRight,
@@ -65,6 +66,7 @@ export function RentalDateTimePicker({
   onChange,
   onClose,
 }: RentalDateTimePickerProps) {
+  const t = useTranslations("hero");
 
   const timeSectionRef = useRef<HTMLElement>(null);
   
@@ -136,7 +138,7 @@ export function RentalDateTimePicker({
               onMonthChange(addMonths(month, -1))
             }
             className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            aria-label="Previous month"
+            aria-label={t("previousMonth")}
           >
             <ChevronLeft size={18} />
           </button>
@@ -154,7 +156,7 @@ export function RentalDateTimePicker({
               onMonthChange(addMonths(month, 1))
             }
             className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            aria-label="Next month"
+            aria-label={t("nextMonth")}
           >
             <ChevronRight size={18} />
           </button>
@@ -222,11 +224,11 @@ export function RentalDateTimePicker({
 
           <div>
             <h3 className="text-sm font-semibold">
-              Pick-up time
+              {t("pickupTime")}
             </h3>
 
             <p className="text-xs text-muted-foreground">
-              Select a 30-minute interval
+              {t("timeInterval")}
             </p>
           </div>
         </div>

@@ -1,7 +1,8 @@
+import Link from "next/link";
+import Image from "next/image";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
 import { RentalSearch } from "./rental-search";
-import { useTranslations } from "next-intl";
-import Image from "next/image";
 
 interface HeroProps {
   initialSearch?: {
@@ -11,19 +12,17 @@ interface HeroProps {
   };
 }
 
-export function Hero({ initialSearch }: HeroProps) {
-  const t = useTranslations("hero");
+export async function Hero({ initialSearch }: HeroProps) {
+  const [t, locale] = await Promise.all([
+    getTranslations("hero"),
+    getLocale(),
+  ]);
 
   return (
     <section className="relative isolate overflow-hidden" id="find-rental">
       <div className="pointer-events-none absolute inset-0 -z-10">
         <Image src="/images/hero-bg.jpg" alt="" fill priority aria-hidden="true" className="object-cover" />
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-secondary/90 via-secondary/50 to-secondary/20" />
-        {/* Dedicated scrim behind the fixed navbar — guarantees contrast
-            for the header's white text regardless of what part of the
-            image object-cover happens to show at the top on a given
-            screen size/aspect ratio. Independent of the mood gradient
-            above, which is deliberately lightest at the top. */}
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-secondary/80 to-transparent sm:h-36" />
       </div>
 
@@ -35,6 +34,16 @@ export function Hero({ initialSearch }: HeroProps) {
           <p className="mx-auto mt-2 max-w-md text-lg text-white/80">
             {t("description")}
           </p>
+          {/* Secondary CTA — doesn't compete with the search widget below,
+              but gives users/crawlers an immediate route to the fleet
+              without needing to complete the location/date flow first. */}
+          <Link
+            href={`/${locale}/cars`}
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+          >
+            {t("browseCars")}
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         <RentalSearch value={initialSearch} className="w-full max-w-2xl" />

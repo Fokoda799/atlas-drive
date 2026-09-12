@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "../../i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -16,6 +16,7 @@ const LOCALES = [
 
 export function LanguageSwitcher() {
   const locale = useLocale();
+  const t = useTranslations("nav");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -63,7 +64,7 @@ export function LanguageSwitcher() {
         disabled={isPending}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label="Select language"
+        aria-label={t("languageSelectorLabel")}
         className={cn(
           "flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",

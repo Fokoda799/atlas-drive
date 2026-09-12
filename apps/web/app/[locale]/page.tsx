@@ -8,6 +8,8 @@ import { HowItWorks } from "@/components/home/how-it-works";
 import { FinalCta } from "@/components/home/final-cta";
 import { getTranslations } from "next-intl/server";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
+import { LocationFaq } from "@/components/location/location-faq";
+import { MoroccoLocations } from "@/components/home/morocco-locations";
 
 interface HomePageProps {
   params: Promise<{
@@ -26,6 +28,7 @@ export default async function HomePage({
    const { locale } = await params;
   const search = searchParams ? await searchParams : {};
   const t = await getTranslations({ locale, namespace: "SEO.home" });
+  const tFaq = await getTranslations({ locale, namespace: "homeFaq" });
 
 
   const pageUrl = `${SITE_URL}/${locale}`;
@@ -43,6 +46,11 @@ export default async function HomePage({
     priceRange: "MAD",
   };
 
+  const faqItems = [1, 2, 3, 4, 5].map((i) => ({
+    question: tFaq(`items.${i}.question`),
+    answer: tFaq(`items.${i}.answer`),
+  }));
+
   return (
     <>
       <script
@@ -54,9 +62,11 @@ export default async function HomePage({
       <main>
         <Hero initialSearch={search} />
         <TrustStrip />
+        <MoroccoLocations />
         <FeaturedCars />
         <WhyAtlasDrive />
         <HowItWorks />
+        <LocationFaq heading={tFaq("heading")} items={faqItems} />
         <FinalCta />
       </main>
 
