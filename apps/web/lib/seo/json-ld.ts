@@ -12,6 +12,11 @@ interface CarOfferInput {
   url: string;
 }
 
+interface OrganizationInput {
+  pageUrl: string;
+  foundingYear: number;
+}
+
 export function buildBreadcrumbJsonLd(items: BreadcrumbEntry[]) {
   return {
     "@context": "https://schema.org",
@@ -61,5 +66,19 @@ export function buildCarOffersJsonLd(cars: CarOfferInput[]) {
         },
       },
     })),
+  };
+}
+
+export function buildOrganizationJsonLd({ pageUrl, foundingYear }: OrganizationInput) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: pageUrl,
+    foundingDate: `${foundingYear}`,
+    areaServed: {
+      "@type": "Country",
+      name: "Morocco",
+    },
   };
 }

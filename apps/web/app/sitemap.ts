@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/location-voiture/marrakech",
     "/location-voiture/aeroport-marrakech-menara",
     "/location-voiture/economique",
+    "/about",
   ];
 
   return routing.locales.flatMap((locale) =>

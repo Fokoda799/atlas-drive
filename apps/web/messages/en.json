@@ -795,5 +795,57 @@
       "description": "Browse available economy vehicles and start your reservation request.",
       "button": "Browse economy cars"
     }
+  },
+  "about": {
+    "meta": {
+      "title": "About Atlas Drive Morocco | Car Rental in Morocco",
+      "description": "Atlas Drive Morocco offers car rental across Morocco through a simple online reservation process. Learn how it works and browse our fleet."
+    },
+    "hero": {
+      "title": "About Atlas Drive Morocco",
+      "description": "Atlas Drive Morocco provides car rental across Morocco through its website — choose a location and dates, browse available vehicles, and submit a reservation request online.",
+      "cta": "Browse Our Cars"
+    },
+    "whoWeAre": {
+      "heading": "Who we are",
+      "paragraph1": "Atlas Drive Morocco launched in 2026 as an online car-rental service serving customers across Morocco.",
+      "paragraph2": "Our goal is to make renting a car simple and easy to understand — customers can browse available vehicles and submit a rental request directly through the website."
+    },
+    "whatWeOffer": {
+      "heading": "What we offer",
+      "paragraph1": "Atlas Drive Morocco offers car rental across several vehicle categories, with transparent daily pricing and clear vehicle information for every listing.",
+      "categories": { "economy": "Economy", "compact": "Compact", "suv": "SUV", "luxury": "Luxury" },
+      "fleetLink": "Browse the full fleet"
+    },
+    "howItWorks": {
+      "heading": "How it works",
+      "step1": "Choose your pickup location.",
+      "step2": "Select your rental dates.",
+      "step3": "Browse available vehicles.",
+      "step4": "Submit a reservation request.",
+      "step5": "Your request enters pending status while it's reviewed.",
+      "step6": "Atlas Drive processes your request and contacts you through WhatsApp."
+    },
+    "whyAtlasDrive": {
+      "heading": "Why Atlas Drive Morocco",
+      "items": {
+        "reservation": "A simple, straightforward reservation request process",
+        "transparent": "Transparent vehicle information and daily pricing",
+        "multilingual": "A multilingual experience in English, French, and Arabic",
+        "locations": "Vehicles available across multiple Moroccan locations",
+        "clearWebsite": "A clear, easy-to-understand website experience",
+        "pricing": "Competitive, accessible pricing"
+      }
+    },
+    "pickupExperience": {
+      "heading": "The pickup experience",
+      "paragraph1": "Once your reservation request is processed, Atlas Drive meets you at your selected pickup location — the necessary paperwork is checked, payment is handled, and the vehicle keys are handed over directly."
+    },
+    "contact": {
+      "heading": "Ready to find your rental car?",
+      "description": "Browse our fleet, or reach out directly if you have questions.",
+      "cta": "Browse Our Cars",
+      "whatsappLabel": "WhatsApp"
+    }
   }
 }

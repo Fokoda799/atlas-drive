@@ -809,5 +809,57 @@
       "description": "Parcourez les voitures économiques disponibles et démarrez votre demande de réservation.",
       "button": "Voir les voitures économiques"
     }
+  },
+  "about": {
+    "meta": {
+      "title": "À propos d'Atlas Drive Maroc | Location de voiture au Maroc",
+      "description": "Atlas Drive Maroc propose la location de voitures partout au Maroc via un processus de réservation en ligne simple. Découvrez comment cela fonctionne et parcourez notre flotte."
+    },
+    "hero": {
+      "title": "À propos d'Atlas Drive Maroc",
+      "description": "Atlas Drive Maroc propose la location de voitures partout au Maroc via son site web — choisissez un lieu et des dates, parcourez les véhicules disponibles, et envoyez votre demande de réservation en ligne.",
+      "cta": "Parcourir nos voitures"
+    },
+    "whoWeAre": {
+      "heading": "Qui sommes-nous",
+      "paragraph1": "Atlas Drive Maroc a été lancé en 2026 en tant que service de location de voitures en ligne desservant les clients partout au Maroc.",
+      "paragraph2": "Notre objectif est de rendre la location de voiture simple et facile à comprendre — les clients peuvent parcourir les véhicules disponibles et envoyer une demande de location directement via le site."
+    },
+    "whatWeOffer": {
+      "heading": "Ce que nous proposons",
+      "paragraph1": "Atlas Drive Maroc propose la location de voitures dans plusieurs catégories de véhicules, avec des prix journaliers transparents et des informations claires pour chaque annonce.",
+      "categories": { "economy": "Économique", "compact": "Compacte", "suv": "SUV", "luxury": "Luxe" },
+      "fleetLink": "Voir toute la flotte"
+    },
+    "howItWorks": {
+      "heading": "Comment ça marche",
+      "step1": "Choisissez votre lieu de prise en charge.",
+      "step2": "Sélectionnez vos dates de location.",
+      "step3": "Parcourez les véhicules disponibles.",
+      "step4": "Envoyez une demande de réservation.",
+      "step5": "Votre demande passe en statut d'attente pendant son examen.",
+      "step6": "Atlas Drive traite votre demande et vous contacte via WhatsApp."
+    },
+    "whyAtlasDrive": {
+      "heading": "Pourquoi Atlas Drive Maroc",
+      "items": {
+        "reservation": "Un processus de demande de réservation simple et direct",
+        "transparent": "Des informations et des prix journaliers transparents pour chaque véhicule",
+        "multilingual": "Une expérience multilingue en anglais, français et arabe",
+        "locations": "Des véhicules disponibles dans plusieurs lieux au Maroc",
+        "clearWebsite": "Une expérience de site web claire et facile à comprendre",
+        "pricing": "Des prix compétitifs et accessibles"
+      }
+    },
+    "pickupExperience": {
+      "heading": "L'expérience de prise en charge",
+      "paragraph1": "Une fois votre demande de réservation traitée, Atlas Drive vous rencontre au lieu de prise en charge choisi — les documents nécessaires sont vérifiés, le paiement est réglé, et les clés du véhicule vous sont remises directement."
+    },
+    "contact": {
+      "heading": "Prêt à trouver votre voiture de location ?",
+      "description": "Parcourez notre flotte, ou contactez-nous directement pour toute question.",
+      "cta": "Parcourir nos voitures",
+      "whatsappLabel": "WhatsApp"
+    }
   }
 }

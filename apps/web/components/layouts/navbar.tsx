@@ -25,7 +25,7 @@ export function Navbar() {
   const NAV_LINKS = [
     { label: t("cars"), href: `/${locale}/cars` },
     { label: t("howItWorks"), href: "#how-it-works" },
-    // { label: t("about"), href: "#" },
+    { label: t("about"), href: `/${locale}/about` },
   ];
 
   useEffect(() => {
