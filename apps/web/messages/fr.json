@@ -861,5 +861,67 @@
       "cta": "Parcourir nos voitures",
       "whatsappLabel": "WhatsApp"
     }
+  },
+  "locationHub": {
+    "meta": {
+      "title": "Location de voiture au Maroc | Atlas Drive Morocco",
+      "description": "Atlas Drive Morocco propose la location de voitures partout au Maroc. Parcourez les lieux et catégories de véhicules, choisissez vos dates et envoyez votre demande de réservation en ligne."
+    },
+    "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture au Maroc" },
+    "hero": {
+      "title": "Location de voiture au Maroc",
+      "description": "Atlas Drive Morocco propose un moyen simple de parcourir les véhicules, choisir un lieu de prise en charge et des dates, et envoyer une demande de réservation en ligne.",
+      "cta": "Voir les voitures disponibles"
+    },
+    "overview": {
+      "heading": "Location de voiture au Maroc",
+      "paragraph1": "Atlas Drive Morocco dessert des clients dans tout le Maroc. Vous pouvez parcourir les véhicules disponibles, choisir un lieu de prise en charge et vos dates de location, et envoyer une demande de réservation directement en ligne.",
+      "paragraph2": "Une fois envoyée, votre demande passe en statut d'attente pendant qu'Atlas Drive la traite."
+    },
+    "locationsSection": {
+      "heading": "Parcourir les lieux de location",
+      "intro": "Découvrez les options de location de voiture dans ces lieux au Maroc.",
+      "items": {
+        "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc et sa capitale économique.", "link": "Location de voiture à Casablanca" },
+        "casablancaAirport": { "name": "Aéroport Mohammed V de Casablanca", "description": "Récupérez une voiture dès votre arrivée à l'aéroport international de Casablanca.", "link": "Location de voiture à l'aéroport Mohammed V de Casablanca" },
+        "marrakech": { "name": "Marrakech", "description": "Explorez la médina, l'Atlas et au-delà.", "link": "Location de voiture à Marrakech" },
+        "marrakechAirport": { "name": "Aéroport de Marrakech Ménara", "description": "Récupérez une voiture dès votre arrivée à l'aéroport de Marrakech.", "link": "Location de voiture à l'aéroport de Marrakech Ménara" }
+      }
+    },
+    "categories": {
+      "heading": "Parcourir les catégories de véhicules",
+      "paragraph1": "La flotte Atlas Drive Morocco comprend plusieurs catégories de véhicules, adaptées à différents types de trajets.",
+      "items": { "economy": "Économique", "compact": "Compacte", "suv": "SUV", "luxury": "Luxe" },
+      "economyLink": "Location de voiture économique au Maroc"
+    },
+    "howItWorks": {
+      "heading": "Comment fonctionne la location",
+      "step1": "Choisissez votre lieu de prise en charge.",
+      "step2": "Sélectionnez vos dates de location.",
+      "step3": "Parcourez les véhicules disponibles.",
+      "step4": "Envoyez une demande de réservation.",
+      "step5": "Votre demande passe en statut d'attente pendant son examen.",
+      "step6": "Atlas Drive traite votre demande et vous contacte via WhatsApp."
+    },
+    "whyAtlasDrive": {
+      "heading": "Pourquoi Atlas Drive Morocco",
+      "items": {
+        "reservation": "Des demandes de réservation simples en ligne",
+        "transparent": "Des informations transparentes sur chaque véhicule",
+        "multilingual": "Une expérience multilingue en anglais, français et arabe",
+        "locations": "Des véhicules disponibles dans plusieurs lieux au Maroc",
+        "clearWebsite": "Une expérience de site web claire et facile à comprendre",
+        "pricing": "Des prix compétitifs et accessibles"
+      }
+    },
+    "availability": {
+      "heading": "Disponibilité",
+      "paragraph1": "Les lieux et véhicules affichés reflètent la flotte actuelle d'Atlas Drive Morocco et dépendent des dates choisies — la disponibilité peut évoluer au fur et à mesure des réservations."
+    },
+    "cta": {
+      "heading": "Prêt à trouver votre voiture de location ?",
+      "description": "Parcourez les véhicules disponibles et démarrez votre demande de réservation.",
+      "button": "Voir les voitures disponibles"
+    }
   }
 }

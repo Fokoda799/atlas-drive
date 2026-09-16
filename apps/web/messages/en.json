@@ -847,5 +847,67 @@
       "cta": "Browse Our Cars",
       "whatsappLabel": "WhatsApp"
     }
+  },
+  "locationHub": {
+    "meta": {
+      "title": "Car Rental in Morocco | Atlas Drive Morocco",
+      "description": "Atlas Drive Morocco offers car rental across Morocco. Browse locations and vehicle categories, choose your dates, and submit a reservation request online."
+    },
+    "breadcrumb": { "home": "Home", "carRental": "Car Rental in Morocco" },
+    "hero": {
+      "title": "Car Rental in Morocco",
+      "description": "Atlas Drive Morocco offers an online way to browse vehicles, choose a pickup location and dates, and submit a reservation request.",
+      "cta": "Browse Available Cars"
+    },
+    "overview": {
+      "heading": "Car rental in Morocco",
+      "paragraph1": "Atlas Drive Morocco serves customers across Morocco. You can browse available vehicles, choose a pickup location and your rental dates, and submit a reservation request directly online.",
+      "paragraph2": "Once submitted, your request enters a pending status while Atlas Drive processes it."
+    },
+    "locationsSection": {
+      "heading": "Browse car rental locations",
+      "intro": "Explore car rental options in these Moroccan locations.",
+      "items": {
+        "casablanca": { "name": "Casablanca", "description": "Morocco's largest city and economic capital.", "link": "Car Rental in Casablanca" },
+        "casablancaAirport": { "name": "Casablanca Mohammed V Airport", "description": "Pick up a car around your arrival at Casablanca's international airport.", "link": "Car Rental at Casablanca Mohammed V Airport" },
+        "marrakech": { "name": "Marrakech", "description": "Explore the medina, the Atlas Mountains, and beyond.", "link": "Car Rental in Marrakech" },
+        "marrakechAirport": { "name": "Marrakech Menara Airport", "description": "Pick up a car around your arrival at Marrakech's airport.", "link": "Car Rental at Marrakech Menara Airport" }
+      }
+    },
+    "categories": {
+      "heading": "Browse vehicle categories",
+      "paragraph1": "The Atlas Drive Morocco fleet spans several vehicle categories, suited to different kinds of trips.",
+      "items": { "economy": "Economy", "compact": "Compact", "suv": "SUV", "luxury": "Luxury" },
+      "economyLink": "Economy Car Rental in Morocco"
+    },
+    "howItWorks": {
+      "heading": "How renting works",
+      "step1": "Choose your pickup location.",
+      "step2": "Select your rental dates.",
+      "step3": "Browse available vehicles.",
+      "step4": "Submit a reservation request.",
+      "step5": "Your request enters pending status while it's reviewed.",
+      "step6": "Atlas Drive processes your request and contacts you through WhatsApp."
+    },
+    "whyAtlasDrive": {
+      "heading": "Why Atlas Drive Morocco",
+      "items": {
+        "reservation": "Simple online reservation requests",
+        "transparent": "Transparent vehicle information",
+        "multilingual": "A multilingual experience in English, French, and Arabic",
+        "locations": "Vehicles available across multiple Moroccan locations",
+        "clearWebsite": "A clear, easy-to-understand website experience",
+        "pricing": "Competitive, accessible pricing"
+      }
+    },
+    "availability": {
+      "heading": "Availability",
+      "paragraph1": "The locations and vehicles shown reflect the current Atlas Drive Morocco fleet and depend on the dates you choose — availability can change as reservations are made."
+    },
+    "cta": {
+      "heading": "Ready to find your rental car?",
+      "description": "Browse available vehicles and start your reservation request.",
+      "button": "Browse Available Cars"
+    }
   }
 }

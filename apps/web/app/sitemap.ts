@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
     "/cars",
+    "/location-voiture",
     "/location-voiture/casablanca",
     "/location-voiture/aeroport-casablanca-mohammed-v",
     "/location-voiture/marrakech",
