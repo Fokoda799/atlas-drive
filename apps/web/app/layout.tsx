@@ -6,6 +6,8 @@ import { LoadingOverlayProvider } from "@/components/loading/loading-overlay";
 import { CurrencyProvider } from "@/components/providers/currency-provider";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
 
+
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 import { routing } from "@/i18n/routing";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
@@ -78,6 +79,7 @@ export default async function LocaleLayout({
 
   const currentLocale = locale as Locale;
   const messages = await getMessages();
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
   
 
   return (
@@ -90,6 +92,8 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
+        
+        {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>
     </html>
   );
