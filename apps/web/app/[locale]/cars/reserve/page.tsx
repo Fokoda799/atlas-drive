@@ -1,6 +1,8 @@
 import { SimpleFooter } from "@/components/layouts/simple-footer";
 import { SimpleNavbar } from "@/components/layouts/simple-navbar";
 import { ReservationPage } from "@/components/reservations/reservation-page";
+import { getCarById } from "@/lib/api/cars";
+import { getCarForReservation } from "@/lib/api/reservations";
 import type { Metadata } from "next";
 
 interface ReserveRouteProps {
@@ -24,13 +26,17 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page({ searchParams }: ReserveRouteProps) {
   const params = await searchParams;
 
+  if (!params.carId) return null;
+
+  const car = await getCarForReservation(params.carId).catch(() => null);
+
   return (
     <>
       <SimpleNavbar />
       <main className="flex min-h-screen flex-col items-center justify-center">
         <ReservationPage
+          car={car}
           searchParams={{
-            carId: params.carId ?? null,
             pickupCity: params.pickupCity ?? null,
             pickupAt: params.pickupAt ?? null,
             returnAt: params.returnAt ?? null,

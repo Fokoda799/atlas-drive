@@ -15,24 +15,22 @@ import { cn } from "@/lib/utils";
 import { useLoadingOverlay } from "../loading/loading-overlay";
 
 interface ReservationPageSearchParams {
-  carId: string | null;
   pickupCity: string | null;
   pickupAt: string | null;
   returnAt: string | null;
 }
 
 interface ReservationPageProps {
+  car: ReservationCar | null;
   searchParams: ReservationPageSearchParams;
 }
 
 type LoadStatus = "loading" | "ready" | "error";
 
-export function ReservationPage({ searchParams }: ReservationPageProps) {
+export function ReservationPage({ searchParams, car }: ReservationPageProps) {
   const t = useTranslations("reservation");
-  const { show, hide } = useLoadingOverlay();
 
-  const [status, setStatus] = useState<LoadStatus>("loading");
-  const [car, setCar] = useState<ReservationCar | null>(null);
+  const [status, setStatus] = useState<LoadStatus>("ready");
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [pickupLocation, setPickupLocation] = useState(searchParams.pickupCity ?? "");
@@ -51,41 +49,41 @@ export function ReservationPage({ searchParams }: ReservationPageProps) {
   const [submitError, setSubmitError] = useState(false);
   const [result, setResult] = useState<CreateReservationResult | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
+  // useEffect(() => {
+  //   let cancelled = false;
 
-    async function load() {
-      setStatus("loading");
-      show(t("loading"));
+  //   async function load() {
+  //     setStatus("loading");
+  //     show(t("loading"));
 
-      try {
-        if (!searchParams.carId) {
-          setStatus("error");
-          return;
-        }
+  //     try {
+  //       if (!car || !car.id) {
+  //         setStatus("error");
+  //         return;
+  //       }
 
-        const foundCar = await getCarForReservation(searchParams.carId);
-        if (cancelled) return;
+  //       const foundCar = await getCarForReservation(searchParams.carId);
+  //       if (cancelled) return;
 
-        if (!foundCar) {
-          setStatus("error");
-          return;
-        }
+  //       if (!foundCar) {
+  //         setStatus("error");
+  //         return;
+  //       }
 
-        setCar(foundCar);
-        setStatus("ready");
-      } catch {
-        if (!cancelled) setStatus("error");
-      } finally {
-        if (!cancelled) hide();
-      }
-    }
+  //       setCar(foundCar);
+  //       setStatus("ready");
+  //     } catch {
+  //       if (!cancelled) setStatus("error");
+  //     } finally {
+  //       if (!cancelled) hide();
+  //     }
+  //   }
 
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, [searchParams.carId, show, hide, t]);
+  //   load();
+  //   return () => {
+  //     cancelled = true;
+  //   };
+  // }, [searchParams.carId, show, hide, t]);
 
   async function handleContinueFromStep1() {
     if (!car || checkingAvailability) return;

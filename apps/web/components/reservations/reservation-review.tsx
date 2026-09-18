@@ -46,7 +46,7 @@ export function ReservationReview({
               {car.year ? ` · ${car.year}` : ""}
             </p>
             <p className="mt-1 text-muted-foreground">
-              {tCard(`transmission.${String(car.transmission).toLowerCase()}`)} · {tCard(`fuelType.${String(car.fuelType).toLowerCase()}`)} ·{" "}
+              {tCard(`transmission.${String(car.transmission)}`)} · {tCard(`fuelType.${String(car.fuelType)}`)} ·{" "}
               {tCard("seats", { count: car.seats })}
             </p>
           </CardContent>
