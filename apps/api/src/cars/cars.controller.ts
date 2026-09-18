@@ -56,7 +56,6 @@ export class CarsController {
   @Get(':id')
   @UseGuards(OptionalAccessTokenGuard)
   findOne(@Param('id') id: string, @Request() req: any) {
-    console.log("findOne query params:", id);
     return this.carsService.findOne(id, req.user?.role || 'user');
   }
 

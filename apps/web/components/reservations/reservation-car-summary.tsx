@@ -42,7 +42,7 @@ export function ReservationCarSummary({ car }: ReservationCarSummaryProps) {
           </div>
 
           <p className="text-sm text-muted-foreground">
-            {t(`transmission.${String(car.transmission).toLowerCase()}`)} · {t(`fuelType.${String(car.fuelType).toLowerCase()}`)} ·{" "}
+            {t(`transmission.${String(car.transmission)}`)} · {t(`fuelType.${String(car.fuelType)}`)} ·{" "}
             {t("seats", { count: car.seats })}
           </p>
 
