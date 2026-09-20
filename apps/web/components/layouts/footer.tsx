@@ -2,7 +2,6 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Container } from "@/components/ui/container";
 import Image from "next/image";
-import { analytics } from "@/lib/analytics";
 
 const NAV_LINKS = [
   { key: "cars", href: "cars", split: "/" },
@@ -72,9 +71,6 @@ export function Footer() {
               {WHATSAPP_NUMBERS.map((item) => (
                 <li key={item.number}>
                   <a
-                    onClick={() => {
-                      analytics.whatsapp("footer");
-                    }}
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
