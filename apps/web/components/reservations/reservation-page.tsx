@@ -13,6 +13,7 @@ import { ReservationCar, CreateReservationResult } from "@/lib/types";
 import { getCarForReservation, checkReservationAvailability, createReservation } from "@/lib/api/reservations";
 import { cn } from "@/lib/utils";
 import { useLoadingOverlay } from "../loading/loading-overlay";
+import { analytics } from "@/lib/analytics";
 
 interface ReservationPageSearchParams {
   pickupCity: string | null;
@@ -96,6 +97,15 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
         setAvailabilityError({ availableFrom: availability.availableFrom });
         return;
       }
+      analytics.viewAvailability({
+        car_id: car.id,
+        available: availability.available,
+
+        pickup_at: pickupAt,
+        return_at: returnAt,
+
+        source: "reservation",
+      });
       setStep(2);
     } catch {
       // Treat a failed availability check as "couldn't confirm" rather than
@@ -123,7 +133,17 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
         pickupCity: pickupLocation,
         customerNotes: customer.notes || undefined,
       });
-      setResult(response);
+      analytics.submitReservation({
+        car_id: car.id,
+
+        pickup_city: pickupLocation,
+
+        pickup_at: pickupAt,
+        return_at: returnAt,
+
+        source: "reservation",
+      });
+            setResult(response);
     } catch {
       setSubmitError(true);
     } finally {

@@ -8,10 +8,13 @@ import { Button } from "@/components/ui/button";
 import { RentalSearch, type RentalSearchState } from "@/components/home/rental-search";
 import { calculateRentalDays } from "@/lib/rental-days";
 import { Money } from "@/components/currency/money";
+import { analytics } from "@/lib/analytics";
+import { publicCarToAnalyticsItem } from "@/lib/analytics/mappers";
+import { PublicCarDto } from "@/lib/types";
 
 
 interface CarReservationCardProps {
-  carId: string;
+  car: PublicCarDto;
   pricePerDay: string;
   initialLocation?: string;
   initialPickupAt?: string;
@@ -19,7 +22,7 @@ interface CarReservationCardProps {
 }
 
 export function CarReservationCard({
-  carId,
+  car,
   pricePerDay,
   initialLocation,
   initialPickupAt,
@@ -47,11 +50,17 @@ export function CarReservationCard({
   function handleReserve() {
     if (!canReserve || !search.pickupCity) return;
     const params = new URLSearchParams({
-      carId,
+      car: car.id,
       location: search.pickupCity,
       pickupAt: search.pickupAt,
       returnAt: search.returnAt,
     });
+    analytics.beginReservation({
+      vehicle: publicCarToAnalyticsItem(car),
+      value: total,
+      source: "vehicle_detail",
+      landing_page: `/${locale}/cars/${car.id}`,
+    })
     router.push(`/${locale}/cars/reserve?${params.toString()}`);
   }
 

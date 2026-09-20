@@ -27,6 +27,8 @@ import { Card } from "@/components/ui/card";
 import { PublicCarDto, CarFeature, CarCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Money } from "@/components/currency/money";
+import { analytics } from "@/lib/analytics";
+import { publicCarToAnalyticsItem } from "@/lib/analytics/mappers";
 
 interface CarCardProps {
   car: PublicCarDto;
@@ -175,6 +177,10 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity }: CarCardProps) {
           tabIndex={isAvailable ? 0 : -1}
           onClick={(e) => {
             if (!isAvailable) e.preventDefault();
+            analytics.beginReservation({
+              vehicle: publicCarToAnalyticsItem(car),
+              source: "vehicle_list",
+            })
           }}
           className={reserveButtonClasses}
         >

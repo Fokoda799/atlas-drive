@@ -6,6 +6,7 @@ import { CarSelect } from "@/components/admin/car-select";
 import { Button } from "@/components/ui/button";
 import { getCarAvailability } from "@/lib/api/cars";
 import { PublicCarDto, AvailabilityResult } from "@/lib/types";
+import { analytics } from "@/lib/analytics";
 
 function toLocalInputValue(iso: string): string {
   if (!iso) return "";

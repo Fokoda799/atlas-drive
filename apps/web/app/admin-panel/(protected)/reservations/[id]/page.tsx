@@ -8,6 +8,7 @@ import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { ErrorState } from "@/components/admin/error-state";
 import { getReservationById, confirmReservation, rejectReservation, cancelReservation } from "@/lib/api/reservations";
 import { AdminReservationDto } from "@/lib/types";
+import { analytics } from "@/lib/analytics";
 
 function formatDateTime(value?: string | null): string {
   if (!value) {
@@ -51,9 +52,22 @@ export default function ReservationDetailsPage({ params }: { params: Promise<{ i
   }, [id]);
 
   async function handleConfirm() {
+    if (!reservation) return;
     setActionError(null);
     try {
       const updated = await confirmReservation(id);
+      analytics.reservationConfirmed({
+        car_id: id,
+
+        reservation_id: reservation.id,
+
+        pickup_city: reservation.pickupCity,
+
+        pickup_at: reservation.pickupAt,
+        return_at: reservation.returnAt,
+
+        source: "other",
+      });
       setReservation(updated);
     } catch {
       setActionError("Couldn't confirm this reservation. It may have already changed status — try refreshing.");

@@ -15,6 +15,7 @@ import { SimpleNavbar } from "@/components/layouts/simple-navbar";
 import { SimpleFooter } from "@/components/layouts/simple-footer";
 import { buildLocaleAlternates } from "@/lib/seo/alternates";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
+import { TrackVehicleView } from "@/components/analytics/track-car-view";
 
 interface CarDetailsPageProps {
   params: Promise<{ locale: string; id: string }>;
@@ -107,59 +108,64 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
   return (
     <>
       <SimpleNavbar />
-     <Container className="py-8 mt-12">
-  <Breadcrumb
-    className="mb-6"
-    items={[
-      { label: t("breadcrumb.home"), href: `/${locale}` },
-      { label: t("breadcrumb.cars"), href: `/${locale}/cars` },
-      { label: `${car.brand} ${car.model}` },
-    ]}
-  />
-  <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
-    <div>
-      <CarGallery images={images} alt={`${car.brand} ${car.model}`} />
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            {car.brand} {car.model}
-            {car.year ? <span className="text-muted-foreground"> · {car.year}</span> : null}
-          </h1>
+      <Container className="py-8 mt-12">
+        <TrackVehicleView
+          car={car}
+          source="seo_landing"
+          landingPage={`/${locale}/cars/${id}`}
+        />
+        <Breadcrumb
+          className="mb-6"
+          items={[
+            { label: t("breadcrumb.home"), href: `/${locale}` },
+            { label: t("breadcrumb.cars"), href: `/${locale}/cars` },
+            { label: `${car.brand} ${car.model}` },
+          ]}
+        />
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
+          <div>
+            <CarGallery images={images} alt={`${car.brand} ${car.model}`} />
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  {car.brand} {car.model}
+                  {car.year ? <span className="text-muted-foreground"> · {car.year}</span> : null}
+                </h1>
+              </div>
+              <CarAvailabilityBadge availability={car.availability} />
+            </div>
+            <div className="mt-6 lg:hidden">
+              <CarReservationCard
+                car={car}
+                pricePerDay={car.pricePerDay}
+                initialLocation={search.location}
+                initialPickupAt={search.pickupAt}
+                initialReturnAt={search.returnAt}
+              />
+            </div>
+          </div>
+          <aside className="hidden lg:block">
+            <div className="sticky top-24">
+              <CarReservationCard
+                car={car}
+                pricePerDay={car.pricePerDay}
+                initialLocation={search.location}
+                initialPickupAt={search.pickupAt}
+                initialReturnAt={search.returnAt}
+              />
+            </div>
+          </aside>
         </div>
-        <CarAvailabilityBadge availability={car.availability} />
-      </div>
-      <div className="mt-6 lg:hidden">
-        <CarReservationCard
-          carId={car.id}
-          pricePerDay={car.pricePerDay}
-          initialLocation={search.location}
-          initialPickupAt={search.pickupAt}
-          initialReturnAt={search.returnAt}
-        />
-      </div>
-    </div>
-    <aside className="hidden lg:block">
-      <div className="sticky top-24">
-        <CarReservationCard
-          carId={car.id}
-          pricePerDay={car.pricePerDay}
-          initialLocation={search.location}
-          initialPickupAt={search.pickupAt}
-          initialReturnAt={search.returnAt}
-        />
-      </div>
-    </aside>
-  </div>
 
-  <section className="mt-8 w-full">
-    <h2 className="mb-4 text-lg font-semibold text-foreground">{t("specsHeading")}</h2>
-    <CarSpecs items={specs} />
-  </section>
+        <section className="mt-8 w-full">
+          <h2 className="mb-4 text-lg font-semibold text-foreground">{t("specsHeading")}</h2>
+          <CarSpecs items={specs} />
+        </section>
 
-  <div className="mt-12">
-    <RelatedCars currentCar={car} />
-  </div>
-</Container>
+        <div className="mt-12">
+          <RelatedCars currentCar={car} />
+        </div>
+      </Container>
       <SimpleFooter />
     </>
   );
