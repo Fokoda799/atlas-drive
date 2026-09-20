@@ -20,7 +20,7 @@ export function CarsGrid({ cars, pickupAt, returnAt, pickupCity, page }: CarsGri
         cars.map((car: PublicCarDto) => publicCarToAnalyticsItem(car)),
         {
           list_id: "fleet",
-          list_name: t("  title"),
+          list_name: t("title"),
           source: "vehicle_list",
           landing_page: page || undefined,
         }

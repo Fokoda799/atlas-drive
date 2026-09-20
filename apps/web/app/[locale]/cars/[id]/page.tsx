@@ -100,7 +100,7 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
 
   const specs: SpecItem[] = [
     { key: "transmission", icon: "transmission", label: tCard("transmission_label"), value: tCard(`transmission.${car.transmission}`) },
-    { key: "fuel", icon: "fuel", label: tCard("fuelType_label"), value: tCard(`fuelType.${fuelLabel[car.fuelType]}`) },
+    { key: "fuel", icon: "fuel", label: tCard("fuelType_label"), value: tCard(`fuelType.${fuelLabel[car.fuelType].toUpperCase()}`) },
     { key: "seats", icon: "seats", label: tCard("seats_label"), value: String(car.seats) },
     ...(car.year ? [{ key: "year", icon: "year" as const, label: t("specs.year"), value: String(car.year) }] : []),
   ];
