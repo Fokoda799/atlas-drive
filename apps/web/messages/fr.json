@@ -410,7 +410,7 @@
     },
     "pickupOptions": {
       "heading": "Options de prise en charge à Casablanca",
-      "paragraph1": "Choisissez votre lieu de prise en charge préféré lors de la réservation. Les détails précis sont confirmés avec vous dans le cadre du processus de réservation."
+      "paragraph1": "Atlas Drive peut organiser la livraison de votre voiture à votre hôtel ou à votre domicile à Casablanca, vous offrant ainsi la possibilité de recevoir le véhicule à l'endroit le plus pratique pour votre voyage."
     },
     "airport": {
       "heading": "Aéroport Mohammed V de Casablanca",
@@ -447,6 +447,10 @@
         "automatic": { "name": "Automatique", "description": "Un choix pratique pour la circulation urbaine dense." },
         "family": { "name": "Familiale", "description": "Plus d'espace pour les passagers et les bagages en famille." },
         "suv": { "name": "SUV", "description": "Espace et confort supplémentaires pour les longs trajets." }
+      },
+      "oneWay": {
+        "heading": "Location de voiture aller simple au départ de Casablanca",
+        "paragraph1": "Atlas Drive propose des options de location en aller simple, vous permettant de prendre en charge votre voiture à un endroit et de la restituer à un autre, sous réserve de disponibilité et des modalités de location convenues."
       },
       "browseFleetLink": "Voir toute la flotte"
     },

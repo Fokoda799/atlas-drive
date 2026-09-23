@@ -396,7 +396,7 @@
     },
     "pickupOptions": {
       "heading": "Casablanca pickup options",
-      "paragraph1": "Choose your preferred pickup location when booking. Exact pickup details are confirmed with you as part of the reservation process."
+      "paragraph1": "Atlas Drive can arrange car delivery to your hotel or home in Casablanca, giving you the option to receive the vehicle where it is most convenient for your trip."
     },
     "airport": {
       "heading": "Casablanca Mohammed V Airport",
@@ -435,6 +435,10 @@
         "suv": { "name": "SUV", "description": "Extra space and comfort for longer road trips." }
       },
       "browseFleetLink": "Browse the full fleet"
+    },
+    "oneWay": {
+      "heading": "One-way car rental from Casablanca",
+      "paragraph1": "Atlas Drive offers one-way rental options, allowing you to pick up your car in one location and return it in another location, subject to availability and the agreed rental arrangements."
     },
     "requirements": {
       "heading": "Rental requirements",

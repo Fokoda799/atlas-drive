@@ -153,6 +153,10 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
         </p>
       </LocationSection>
 
+      <LocationSection heading={t("oneWay.heading")}>
+        <p>{t("oneWay.paragraph1")}</p>
+      </LocationSection>
+
       <LocationSection heading={t("requirements.heading")}>
         <p>{t("requirements.paragraph1")}</p>
         <p>{t("requirements.paragraph2")}</p>
