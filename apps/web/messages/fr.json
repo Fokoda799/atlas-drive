@@ -461,7 +461,8 @@
           "description": "Plus d'espace et de confort pour les longs trajets."
         }
       },
-      "browseFleetLink": "Parcourir toute la flotte"
+      "browseFleetLink": "Parcourir toute la flotte",
+      "economyLink": "Découvrir la location de voitures économiques au Maroc"
     },
     "oneWay": {
       "heading": "Location de voiture en aller simple depuis Casablanca",

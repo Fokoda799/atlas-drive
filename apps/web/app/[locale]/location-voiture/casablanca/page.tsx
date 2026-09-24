@@ -62,6 +62,8 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
   const vehicleTypes = ["economy", "automatic", "family", "suv"].map((key) => ({
     name: t(`vehicleTypes.items.${key}.name`),
     description: t(`vehicleTypes.items.${key}.description`),
+    link: key === "economy" ? `/${locale}/cars?category=economy` : null,
+    linkLabel: key === "economy" ? t("vehicleTypes.economyLink") : null,
   }));
 
   return (
@@ -142,7 +144,13 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
           {vehicleTypes.map((v) => (
             <li key={v.name} className="rounded-lg border border-border bg-surface p-3">
               <p className="font-medium text-foreground">{v.name}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{v.description}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {v.description}</p>
+              {v.link && (
+                <Link href={v.link} className="mt-2 inline-block text-sm font-medium text-primary hover:underline">
+                  {v.linkLabel}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
