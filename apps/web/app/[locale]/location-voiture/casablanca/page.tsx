@@ -58,7 +58,7 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
   }));
 
   const vehicleTypes = [
-    {key: "economy", link: `/${locale}/cars?category=economy`, linkLabel: t("vehicleTypes.economyLink")}, 
+    {key: "economy", link: `/${locale}/location-voiture/economique`, linkLabel: t("vehicleTypes.economyLink")}, 
     {key: "automatic", link: null, linkLabel: null}, 
     {key: "family", link: null, linkLabel: null}, 
     {key: "suv", link: null, linkLabel: null}
