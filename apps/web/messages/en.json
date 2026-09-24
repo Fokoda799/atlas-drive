@@ -516,6 +516,10 @@
       "paragraph1": "You can choose your preferred pickup location as part of the reservation process — the specific arrangement is confirmed with you directly rather than fixed in advance.",
       "paragraph2": "The same applies to your return: plan it around your departure time, and confirm the details as part of your booking."
     },
+    "oneWay": {
+      "heading": "One-way car rental from Casablanca Airport",
+      "paragraph1": "Atlas Drive offers one-way rental options, allowing you to pick up your car at Casablanca Mohammed V Airport and return it at another location, subject to availability and the agreed rental arrangements."
+    },
     "flightPlanning": {
       "heading": "Planning around your flight",
       "paragraph1": "Give yourself a reasonable buffer after landing before your pickup time — clearing arrivals, collecting luggage, and getting oriented all take a little time.",
@@ -540,12 +544,24 @@
     },
     "vehicleTypes": {
       "heading": "Choosing the right rental car",
-      "intro": "The right car depends on where you're headed after landing.",
+      "intro": "Atlas Drive offers both manual and automatic cars, alongside different vehicle types for city driving and longer trips.",
       "items": {
-        "economy": { "name": "Economy", "description": "Practical for city driving and easier parking." },
-        "automatic": { "name": "Automatic", "description": "A convenient choice if you'd rather not deal with a manual gearbox after a long flight." },
-        "family": { "name": "Family", "description": "Extra room for passengers and luggage." },
-        "suv": { "name": "SUV", "description": "Useful for longer trips and additional space." }
+        "economy": {
+          "name": "Economy",
+          "description": "Practical for city driving and easier parking."
+        },
+        "automatic": {
+          "name": "Automatic",
+          "description": "A convenient choice if you'd rather not drive a manual gearbox after a long flight."
+        },
+        "family": {
+          "name": "Family",
+          "description": "Extra room for passengers and luggage."
+        },
+        "suv": {
+          "name": "SUV",
+          "description": "Useful for longer trips and additional space."
+        }
       },
       "browseFleetLink": "Browse the full fleet"
     },

@@ -531,6 +531,10 @@
       "paragraph1": "Vous pouvez choisir votre lieu de prise en charge préféré lors de la réservation — les modalités précises sont confirmées directement avec vous plutôt que fixées à l'avance.",
       "paragraph2": "Il en va de même pour le retour : planifiez-le selon l'heure de votre vol de départ, et confirmez les détails lors de votre réservation."
     },
+    "oneWay": {
+      "heading": "Location de voiture en aller simple depuis l'aéroport de Casablanca",
+      "paragraph1": "Atlas Drive propose des options de location en aller simple, vous permettant de récupérer votre voiture à l'aéroport Mohammed V de Casablanca et de la restituer dans un autre lieu, sous réserve de disponibilité et des modalités convenues pour la location."
+    },
     "flightPlanning": {
       "heading": "Organiser votre location autour de votre vol",
       "paragraph1": "Prévoyez une marge raisonnable après l'atterrissage avant votre heure de prise en charge — passer les arrivées, récupérer les bagages et s'orienter prend un peu de temps.",
@@ -554,13 +558,25 @@
       "learnMore": "En savoir plus" 
     },
     "vehicleTypes": {
-      "heading": "Choisir la bonne voiture de location",
-      "intro": "Le bon choix dépend de votre destination après l'atterrissage.",
+      "heading": "Choisir la voiture de location adaptée",
+      "intro": "Atlas Drive propose des voitures à boîte manuelle et automatique, ainsi que différents types de véhicules pour la conduite en ville et les longs trajets.",
       "items": {
-        "economy": { "name": "Économique", "description": "Pratique pour la conduite en ville et un stationnement plus facile." },
-        "automatic": { "name": "Automatique", "description": "Un choix pratique si vous préférez éviter une boîte manuelle après un long vol." },
-        "family": { "name": "Familiale", "description": "Plus d'espace pour les passagers et les bagages." },
-        "suv": { "name": "SUV", "description": "Utile pour les trajets plus longs et un espace supplémentaire." }
+        "economy": {
+          "name": "Économique",
+          "description": "Pratique pour la conduite en ville et plus facile à garer."
+        },
+        "automatic": {
+          "name": "Automatique",
+          "description": "Un choix pratique si vous préférez éviter de conduire une voiture à boîte manuelle après un long vol."
+        },
+        "family": {
+          "name": "Familiale",
+          "description": "Davantage d'espace pour les passagers et les bagages."
+        },
+        "suv": {
+          "name": "SUV",
+          "description": "Utile pour les longs trajets et pour disposer de plus d'espace."
+        }
       },
       "browseFleetLink": "Voir toute la flotte"
     },
