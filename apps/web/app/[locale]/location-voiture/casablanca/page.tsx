@@ -43,7 +43,7 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
   const t = await getTranslations({ locale, namespace: "locationCasablanca" });
   const alternates = buildLocaleAlternates(PATH, locale);
 
-  const faqItems = [1, 2, 3, 4, 5, 6].map((i) => ({
+  const faqItems = [1, 2, 3, 4, 5, 6, 7].map((i) => ({
     question: t(`faq.items.${i}.question`),
     answer: t(`faq.items.${i}.answer`),
   }));

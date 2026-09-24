@@ -440,19 +440,32 @@
       "learnMore": "En savoir plus" 
     },
     "vehicleTypes": {
-      "heading": "Choisir la bonne voiture de location",
-      "intro": "Chaque type de trajet appelle une voiture différente.",
+      "heading": "Choisir la voiture de location idéale",
+      "intro": "Atlas Drive propose des voitures manuelles et automatiques, ainsi que différents types de véhicules adaptés à la conduite en ville et aux longs trajets.",
+
       "items": {
-        "economy": { "name": "Économique", "description": "Facile à garer et à conduire en ville, avec un coût d'usage réduit." },
-        "automatic": { "name": "Automatique", "description": "Un choix pratique pour la circulation urbaine dense." },
-        "family": { "name": "Familiale", "description": "Plus d'espace pour les passagers et les bagages en famille." },
-        "suv": { "name": "SUV", "description": "Espace et confort supplémentaires pour les longs trajets." }
+        "economy": {
+          "name": "Économique",
+          "description": "Facile à garer et à conduire en ville, avec des coûts d'utilisation réduits."
+        },
+        "automatic": {
+          "name": "Automatique",
+          "description": "Un choix pratique pour la circulation urbaine dense si vous préférez une boîte de vitesses automatique."
+        },
+        "family": {
+          "name": "Famille",
+          "description": "Plus d'espace pour les passagers et les bagages lors des voyages en famille."
+        },
+        "suv": {
+          "name": "SUV",
+          "description": "Plus d'espace et de confort pour les longs trajets."
+        }
       },
-      "oneWay": {
-        "heading": "Location de voiture aller simple au départ de Casablanca",
-        "paragraph1": "Atlas Drive propose des options de location en aller simple, vous permettant de prendre en charge votre voiture à un endroit et de la restituer à un autre, sous réserve de disponibilité et des modalités de location convenues."
-      },
-      "browseFleetLink": "Voir toute la flotte"
+      "browseFleetLink": "Parcourir toute la flotte"
+    },
+    "oneWay": {
+      "heading": "Location de voiture en aller simple depuis Casablanca",
+      "paragraph1": "Atlas Drive propose des options de location en aller simple, vous permettant de récupérer votre voiture dans un lieu et de la restituer dans un autre, sous réserve de disponibilité et des modalités convenues pour la location."
     },
     "requirements": {
       "heading": "Conditions de location",
@@ -467,7 +480,11 @@
         "3": { "question": "Est-il difficile de conduire à Casablanca ?", "answer": "Le centre peut être animé aux heures de pointe, mais la conduite reste gérable, surtout avec une voiture automatique si vous n'avez pas l'habitude de la circulation urbaine." },
         "4": { "question": "Quel type de voiture est le mieux adapté à Casablanca ?", "answer": "Une voiture économique ou automatique convient à la plupart des trajets en ville. Pour les trajets plus longs, une voiture familiale ou un SUV peut être plus confortable." },
         "5": { "question": "Puis-je conduire de Casablanca vers d'autres villes du Maroc ?", "answer": "Oui — Casablanca est une base pratique pour des excursions d'une journée ou des trajets plus longs à travers le pays." },
-        "6": { "question": "Quels documents faut-il pour louer une voiture à Casablanca ?", "answer": "Un permis de conduire valide et une pièce d'identité sont nécessaires. Les détails complets sont confirmés lors de la réservation." }
+        "6": { "question": "Quels documents faut-il pour louer une voiture à Casablanca ?", "answer": "Un permis de conduire valide et une pièce d'identité sont nécessaires. Les détails complets sont confirmés lors de la réservation." },
+        "7": {
+          "question": "Puis-je récupérer la voiture dans un lieu et la restituer dans un autre ?",
+          "answer": "Oui. Atlas Drive propose des options de location en aller simple, sous réserve de disponibilité et des modalités convenues pour la location."
+        }
       }
     },
     "cta": {

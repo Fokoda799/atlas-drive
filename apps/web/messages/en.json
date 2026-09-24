@@ -427,12 +427,24 @@
     },
     "vehicleTypes": {
       "heading": "Choosing the right rental car",
-      "intro": "Different trips call for different cars.",
+      "intro": "Atlas Drive offers both manual and automatic cars, alongside different vehicle types for city driving and longer trips.",
       "items": {
-        "economy": { "name": "Economy", "description": "Easy to park and drive around the city, with lower running costs." },
-        "automatic": { "name": "Automatic", "description": "A convenient choice for stop-and-go city traffic." },
-        "family": { "name": "Family", "description": "More room for passengers and luggage on family trips." },
-        "suv": { "name": "SUV", "description": "Extra space and comfort for longer road trips." }
+        "economy": {
+          "name": "Economy",
+          "description": "Easy to park and drive around the city, with lower running costs."
+        },
+        "automatic": {
+          "name": "Automatic",
+          "description": "A convenient choice for stop-and-go city traffic if you prefer an automatic gearbox."
+        },
+        "family": {
+          "name": "Family",
+          "description": "More room for passengers and luggage on family trips."
+        },
+        "suv": {
+          "name": "SUV",
+          "description": "Extra space and comfort for longer road trips."
+        }
       },
       "browseFleetLink": "Browse the full fleet"
     },
@@ -443,7 +455,7 @@
     "requirements": {
       "heading": "Rental requirements",
       "paragraph1": "You'll need a valid driving licence and identification to rent a car. Reservation and rental details are confirmed as part of your booking.",
-      "paragraph2": "Specific conditions apply to each rental — these are shared with you when your reservation is confirmed."
+      "paragraph2": "Specific conditions apply to each rental these are shared with you when your reservation is confirmed."
     },
     "faq": {
       "heading": "Frequently asked questions",
@@ -453,7 +465,11 @@
         "3": { "question": "Is driving in Casablanca difficult?", "answer": "Central areas can be busy at peak times, but driving is manageable, especially with an automatic car if you're not used to city traffic." },
         "4": { "question": "What type of car is best for Casablanca?", "answer": "An economy or automatic car suits most city driving. For trips further afield, a family car or SUV may be more comfortable." },
         "5": { "question": "Can I drive from Casablanca to other cities in Morocco?", "answer": "Yes — Casablanca is a convenient base for day trips and longer road trips across the country." },
-        "6": { "question": "What documents do I need to rent a car in Casablanca?", "answer": "A valid driving licence and identification are required. Full details are confirmed as part of your reservation." }
+        "6": { "question": "What documents do I need to rent a car in Casablanca?", "answer": "A valid driving licence and identification are required. Full details are confirmed as part of your reservation." },
+        "7": {
+          "question": "Can I pick up a rental car in one location and return it in another?",
+          "answer": "Yes. Atlas Drive offers one-way rental options, subject to availability and the agreed rental arrangements."
+        }
       }
     },
     "cta": {
