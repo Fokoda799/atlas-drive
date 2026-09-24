@@ -5,6 +5,8 @@ import Image from "next/image";
 
 const NAV_LINKS = [
   { key: "cars", href: "cars", split: "/" },
+  { key: "locations", href: "location-voiture", split: "/" },
+  { key: "about", href: "about", split: "/" },
 ];
 
 const WHATSAPP_NUMBERS = [
