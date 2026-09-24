@@ -563,7 +563,8 @@
           "description": "Useful for longer trips and additional space."
         }
       },
-      "browseFleetLink": "Browse the full fleet"
+      "browseFleetLink": "Browse the full fleet",
+      "economyLink": "Explore economy car rental in Morocco"
     },
     "requirements": {
       "heading": "Rental requirements",

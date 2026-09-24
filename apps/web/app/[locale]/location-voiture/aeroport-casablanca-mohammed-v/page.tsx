@@ -58,9 +58,17 @@ export default async function CasablancaAirportLocationPage({ params }: PageProp
     href: d.href,
   }));
 
-  const vehicleTypes = ["economy", "automatic", "family", "suv"].map((key) => ({
-    name: t(`vehicleTypes.items.${key}.name`),
-    description: t(`vehicleTypes.items.${key}.description`),
+  const vehicleTypes = [
+    {key: "economy", link: `/${locale}/cars?category=economy`, linkLabel: t("vehicleTypes.economyLink")}, 
+    {key: "automatic", link: null, linkLabel: null}, 
+    {key: "family", link: null, linkLabel: null}, 
+    {key: "suv", link: null, linkLabel: null}
+  
+  ].map((v) => ({
+    name: t(`vehicleTypes.items.${v.key}.name`),
+    description: t(`vehicleTypes.items.${v.key}.description`),
+    link: v.link,
+    linkLabel: v.linkLabel,
   }));
 
   return (
@@ -152,7 +160,17 @@ export default async function CasablancaAirportLocationPage({ params }: PageProp
           {vehicleTypes.map((v) => (
             <li key={v.name} className="rounded-lg border border-border bg-surface p-3">
               <p className="font-medium text-foreground">{v.name}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{v.description}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {v.description} <br/>
+                {v.link && (
+                  <Link
+                    href={v.link}
+                    className="font-medium text-primary hover:underline"
+                  >
+                    {v.linkLabel}
+                  </Link>
+                )}
+              </p>
             </li>
           ))}
         </ul>

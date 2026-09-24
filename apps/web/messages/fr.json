@@ -578,7 +578,8 @@
           "description": "Utile pour les longs trajets et pour disposer de plus d'espace."
         }
       },
-      "browseFleetLink": "Voir toute la flotte"
+      "browseFleetLink": "Voir toute la flotte",
+      "economyLink": "Découvrir la location de voitures économiques au Maroc"
     },
     "requirements": {
       "heading": "Conditions de location",
