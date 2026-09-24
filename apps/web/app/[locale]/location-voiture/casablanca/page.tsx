@@ -31,8 +31,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: t("title"),
       description: t("description"),
       url: alternates.canonical,
-      // Reusing the existing site OG image rather than creating a new one —
-      // update this path if the project's real OG image lives elsewhere.
       images: [{ url: `${SITE_URL}/og-image.jpg` }],
     },
   };
@@ -59,11 +57,17 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
     href: d.href,
   }));
 
-  const vehicleTypes = ["economy", "automatic", "family", "suv"].map((key) => ({
-    name: t(`vehicleTypes.items.${key}.name`),
-    description: t(`vehicleTypes.items.${key}.description`),
-    link: key === "economy" ? `/${locale}/cars?category=economy` : null,
-    linkLabel: key === "economy" ? t("vehicleTypes.economyLink") : null,
+  const vehicleTypes = [
+    {key: "economy", link: `/${locale}/cars?category=economy`, linkLabel: t("vehicleTypes.economyLink")}, 
+    {key: "automatic", link: null, linkLabel: null}, 
+    {key: "family", link: null, linkLabel: null}, 
+    {key: "suv", link: null, linkLabel: null}
+  
+  ].map((v) => ({
+    name: t(`vehicleTypes.items.${v.key}.name`),
+    description: t(`vehicleTypes.items.${v.key}.description`),
+    link: v.link,
+    linkLabel: v.linkLabel,
   }));
 
   return (
