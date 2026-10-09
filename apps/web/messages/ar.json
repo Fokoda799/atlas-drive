@@ -364,6 +364,17 @@
     "navigation": "التنقل",
     "explore": "استكشف",
     "destinations": "وجهات شائعة",
+    "locations": {
+      "casablanca": "الدار البيضاء",
+      "casablancaAirport": "مطار محمد الخامس بالدار البيضاء",
+      "marrakech": "مراكش",
+      "marrakechAirport": "مطار مراكش المنارة"
+    },
+    "pages": {
+      "allCars": "جميع السيارات",
+      "economyCars": "السيارات الاقتصادية",
+      "aboutUs": "من نحن"
+    },
     "contactUs": "اتصل بنا",
     "followUs": "تابعنا",
     "whatsapp": "واتساب",

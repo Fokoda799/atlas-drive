@@ -10,20 +10,20 @@ import { Alkalami } from "next/font/google";
 const alkalami = Alkalami({ subsets: ["arabic"], weight: "400" });
 
 const NAV_LINKS = [
-  { label: "All rental cars", href: "/location-voiture" },
-  { label: "Economy cars", href: "/location-voiture/economique" },
-  { label: "About us", href: "/about" },
+  { label: "allCars", href: "/location-voiture" },
+  { label: "economyCars", href: "/location-voiture/economique" },
+  { label: "aboutUs", href: "/about" },
 ];
 
 const DESTINATION_LINKS = [
-  { label: "Car rental Casablanca", href: "/location-voiture/casablanca" },
+  { label: "casablanca", href: "/location-voiture/casablanca" },
   {
-    label: "Casablanca Airport",
+    label: "casablancaAirport",
     href: "/location-voiture/aeroport-casablanca-mohammed-v",
   },
-  { label: "Car rental Marrakech", href: "/location-voiture/marrakech" },
+  { label: "marrakech", href: "/location-voiture/marrakech" },
   {
-    label: "Marrakech Airport",
+    label: "marrakechAirport",
     href: "/location-voiture/aeroport-marrakech-menara",
   },
 ];
@@ -185,7 +185,7 @@ export function Footer() {
                     href={localizedHref(item.href)}
                     className="text-sm text-secondary-foreground/75 transition-colors hover:text-primary"
                   >
-                    {item.label}
+                    {t(`pages.${item.label}`)}
                   </Link>
                 </li>
               ))}
@@ -208,7 +208,7 @@ export function Footer() {
                     href={localizedHref(item.href)}
                     className="text-sm text-secondary-foreground/75 transition-colors hover:text-primary"
                   >
-                    {item.label}
+                    {t(`locations.${item.label}`)}
                   </Link>
                 </li>
               ))}

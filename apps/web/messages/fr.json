@@ -379,6 +379,17 @@
     "navigation": "Navigation",
     "explore": "Explorer",
     "destinations": "Destinations populaires",
+    "locations": {
+      "casablanca": "Casablanca",
+      "casablancaAirport": "Aéroport Mohammed V de Casablanca",
+      "marrakech": "Marrakech",
+      "marrakechAirport": "Aéroport de Marrakech Ménara"
+    },
+    "pages": {
+      "allCars": "Toutes les voitures",
+      "economyCars": "Voitures économiques",
+      "aboutUs": "À propos"
+    },
     "contactUs": "Contactez-nous",
     "followUs": "Suivez-nous",
     "whatsapp": "WhatsApp",

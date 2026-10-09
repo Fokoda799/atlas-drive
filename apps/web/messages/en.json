@@ -365,6 +365,17 @@
     "navigation": "Navigation",
     "explore": "Explore",
     "destinations": "Popular destinations",
+    "locations": {
+      "casablanca": "Casablanca",
+      "casablancaAirport": "Casablanca Airport",
+      "marrakech": "Marrakech",
+      "marrakechAirport": "Marrakech Airport"
+    },
+    "pages": {
+      "allCars": "All rental cars",
+      "economyCars": "Economy cars",
+      "aboutUs": "About us"
+    },
     "contactUs": "Contact us",
     "followUs": "Follow us",
     "whatsappEmail": "Have a question about your rental? Contact us directly on WhatsApp or email.",
