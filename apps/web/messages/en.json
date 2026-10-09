@@ -363,6 +363,12 @@
   "footer": {
     "description": "Car rental anywhere in Morocco.",
     "navigation": "Navigation",
+    "explore": "Explore",
+    "destinations": "Popular destinations",
+    "contactUs": "Contact us",
+    "followUs": "Follow us",
+    "whatsappEmail": "Have a question about your rental? Contact us directly on WhatsApp or email.",
+    "madeForYourJourney": "Made for your journey",
     "whatsapp": "WhatsApp",
     "cars": "Cars",
     "howItWorks": "How it works",
@@ -370,7 +376,8 @@
     "contact": "Contact",
     "legal": "Legal",
     "terms": "Terms",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "copyright": "Atlas Drive. All rights reserved."
   },
   "locationCasablanca": {
     "meta": {
@@ -641,15 +648,34 @@
       "casablanca": { "name": "Casablanca", "description": "Morocco's largest city, a longer drive north." }
     }
   },
+  "oneWay": {
+    "heading": "One-way car rental in Marrakech",
+    "paragraph1": "Atlas Drive offers one-way rental options, allowing you to pick up your car in Marrakech and return it at another location, subject to availability and the agreed rental arrangements."
+  },
   "vehicleTypes": {
-    "heading": "Choosing the right rental car",
-    "intro": "Different Marrakech trips call for different cars.",
+    "heading": "Choosing the right rental car in Marrakech",
+    "intro": "Atlas Drive offers both manual and automatic cars. The right vehicle depends on your itinerary, passengers and the type of driving you plan to do.",
     "items": {
-      "economy": { "name": "Economy", "description": "Easy to park and drive around the new city, with lower running costs." },
-      "automatic": { "name": "Automatic", "description": "A convenient choice for city traffic." },
-      "family": { "name": "Family", "description": "More room for passengers and luggage on family trips." },
-      "suv": { "name": "SUV", "description": "Extra ground clearance and comfort for mountain and desert routes." }
+      "economy": {
+        "name": "Economy",
+        "description": "Practical for city driving and easier parking."
+      },
+      "automatic": {
+        "name": "Automatic",
+        "description": "A convenient option for comfortable city driving."
+      },
+      "family": {
+        "name": "Family",
+        "description": "Extra room for passengers and luggage."
+      },
+      "suv": {
+        "name": "SUV",
+        "description": "Useful for longer trips and additional space."
+      }
     },
+    "economyLink": "Explore economy car rental in Morocco",
+    "browseFleetLink": "Browse the full fleet"
+  },
     "browseFleetLink": "Browse the full fleet"
   },
   "requirements": {
@@ -672,7 +698,6 @@
     "heading": "Ready to explore Marrakech?",
     "description": "Browse available cars and start your reservation request.",
     "button": "Browse available cars"
-  }
   },
   "locationMarrakechAirport": {
     "meta": {
@@ -732,15 +757,32 @@
         "casablanca": { "name": "Casablanca", "description": "Morocco's largest city, a longer drive north." }
       }
     },
+    "oneWay": {
+      "heading": "One-way car rental from Marrakech Menara Airport",
+      "paragraph1": "Atlas Drive offers one-way rental options, allowing you to pick up your car at Marrakech Menara Airport and return it at another location, subject to availability and the agreed rental arrangements."
+    },
     "vehicleTypes": {
       "heading": "Choosing the right rental car",
-      "intro": "The right car depends on where you're headed after landing.",
+      "intro": "Atlas Drive offers both manual and automatic cars. The right vehicle depends on where you're headed after landing.",
       "items": {
-        "economy": { "name": "Economy", "description": "Practical for city driving and easier parking." },
-        "automatic": { "name": "Automatic", "description": "A convenient choice after a long flight." },
-        "family": { "name": "Family", "description": "Extra room for passengers and luggage." },
-        "suv": { "name": "SUV", "description": "Useful ground clearance and comfort for mountain and desert routes." }
+        "economy": {
+          "name": "Economy",
+          "description": "Practical for city driving and easier parking."
+        },
+        "automatic": {
+          "name": "Automatic",
+          "description": "A convenient choice if you'd rather not deal with a manual gearbox after a long flight."
+        },
+        "family": {
+          "name": "Family",
+          "description": "Extra room for passengers and luggage."
+        },
+        "suv": {
+          "name": "SUV",
+          "description": "Useful for longer trips and additional space."
+        }
       },
+      "economyLink": "Explore economy car rental in Morocco",
       "browseFleetLink": "Browse the full fleet"
     },
     "requirements": {

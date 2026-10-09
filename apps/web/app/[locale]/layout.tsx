@@ -3,9 +3,11 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import Script from "next/script";
 
 import { routing } from "@/i18n/routing";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
+import { Footer } from "@/components/layouts/footer";
 
 type Locale = (typeof routing.locales)[number];
 
@@ -88,9 +90,17 @@ export default async function LocaleLayout({
       dir={currentLocale === "ar" ? "rtl" : "ltr"}
       className="h-full antialiased"
     >
+      <head>
+        <Script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="dyF1HfZj fascQ4Z+GvcznA"
+          strategy="afterInteractive"
+        />
+      </head>
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider messages={messages}>
           {children}
+          <Footer />
         </NextIntlClientProvider>
         
         {gaId && <GoogleAnalytics gaId={gaId} />}

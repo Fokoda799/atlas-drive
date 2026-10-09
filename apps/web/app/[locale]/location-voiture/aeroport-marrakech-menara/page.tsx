@@ -115,6 +115,10 @@ export default async function MarrakechAirportLocationPage({ params }: PageProps
         <p>{t("pickupReturn.paragraph2")}</p>
       </LocationSection>
 
+      <LocationSection heading={t("oneWay.heading")}>
+        <p>{t("oneWay.paragraph1")}</p>
+      </LocationSection>
+
       <LocationSection heading={t("flightPlanning.heading")}>
         <p>{t("flightPlanning.paragraph1")}</p>
         <p>{t("flightPlanning.paragraph2")}</p>

@@ -69,8 +69,6 @@ export default async function HomePage({
         <LocationFaq heading={tFaq("heading")} items={faqItems} />
         <FinalCta />
       </main>
-
-      <Footer />
     </>
   );
 }

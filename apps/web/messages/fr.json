@@ -377,14 +377,21 @@
   "footer": {
     "description": "Location de voitures partout au Maroc.",
     "navigation": "Navigation",
+    "explore": "Explorer",
+    "destinations": "Destinations populaires",
+    "contactUs": "Contactez-nous",
+    "followUs": "Suivez-nous",
     "whatsapp": "WhatsApp",
+    "whatsappEmail": "Have a question about your rental? Contact us directly on WhatsApp or email.",
+    "madeForYourJourney": "Fait pour votre voyage",
     "cars": "Voitures",
     "howItWorks": "Comment ça marche",
     "about": "À propos",
     "contact": "Contact",
     "legal": "Informations légales",
     "terms": "Conditions générales",
-    "privacy": "Politique de confidentialité"
+    "privacy": "Politique de confidentialité",
+    "copyright": "Atlas Drive. Tous droits réservés."
   },
   "locationCasablanca": {
     "meta": {
@@ -656,15 +663,14 @@
         "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc, un trajet plus long vers le nord." }
       }
     },
+    "oneWay": {
+      "heading": "Location de voiture en aller simple à Marrakech",
+      "paragraph1": "Atlas Drive propose des locations en aller simple, vous permettant de récupérer votre voiture à Marrakech et de la restituer dans un autre lieu, sous réserve de disponibilité et des conditions convenues pour la location."
+    },
     "vehicleTypes": {
-      "heading": "Choisir la bonne voiture de location",
-      "intro": "Chaque type d'excursion à Marrakech appelle une voiture différente.",
-      "items": {
-        "economy": { "name": "Économique", "description": "Facile à garer et à conduire dans la ville nouvelle, avec un coût réduit." },
-        "automatic": { "name": "Automatique", "description": "Un choix pratique pour la circulation en ville." },
-        "family": { "name": "Familiale", "description": "Plus d'espace pour les passagers et les bagages." },
-        "suv": { "name": "SUV", "description": "Une garde au sol et un confort supplémentaires pour les routes de montagne et de désert." }
-      },
+      "heading": "Choisir la bonne voiture de location à Marrakech",
+      "intro": "Atlas Drive propose des voitures avec boîte manuelle et automatique. Le véhicule adapté dépend de votre itinéraire, du nombre de passagers et du type de trajet prévu.",
+      "economyLink": "Découvrir la location de voitures économiques au Maroc",
       "browseFleetLink": "Voir toute la flotte"
     },
     "requirements": {
@@ -747,15 +753,14 @@
         "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc, un trajet plus long vers le nord." }
       }
     },
+    "oneWay": {
+      "heading": "Location de voiture en aller simple depuis l'aéroport de Marrakech-Ménara",
+      "paragraph1": "Atlas Drive propose des locations en aller simple, vous permettant de récupérer votre voiture à l'aéroport de Marrakech-Ménara et de la restituer dans un autre lieu, sous réserve de disponibilité et des conditions convenues pour la location."
+    },
     "vehicleTypes": {
       "heading": "Choisir la bonne voiture de location",
-      "intro": "Le bon choix dépend de votre destination après l'atterrissage.",
-      "items": {
-        "economy": { "name": "Économique", "description": "Pratique pour la conduite en ville et un stationnement plus facile." },
-        "automatic": { "name": "Automatique", "description": "Un choix pratique après un long vol." },
-        "family": { "name": "Familiale", "description": "Plus d'espace pour les passagers et les bagages." },
-        "suv": { "name": "SUV", "description": "Garde au sol et confort utiles pour les routes de montagne et de désert." }
-      },
+      "intro": "Atlas Drive propose des voitures avec boîte manuelle et automatique. Le véhicule adapté dépend de votre destination après votre arrivée.",
+      "economyLink": "Découvrir la location de voitures économiques au Maroc",
       "browseFleetLink": "Voir toute la flotte"
     },
     "requirements": {

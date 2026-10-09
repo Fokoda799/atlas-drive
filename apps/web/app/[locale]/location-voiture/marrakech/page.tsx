@@ -97,6 +97,10 @@ export default async function MarrakechLocationPage({ params }: PageProps) {
         <p>{t("pickupOptions.paragraph1")}</p>
       </LocationSection>
 
+      <LocationSection heading={t("oneWay.heading")}>
+        <p>{t("oneWay.paragraph1")}</p>
+      </LocationSection>
+
       <LocationSection heading={t("airport.heading")} tone="muted">
         <p>{t("airport.paragraph1")}</p>
         <p>
@@ -137,20 +141,31 @@ export default async function MarrakechLocationPage({ params }: PageProps) {
       </LocationSection>
 
       <LocationSection heading={t("vehicleTypes.heading")} tone="muted">
-        <p>{t("vehicleTypes.intro")}</p>
-        <ul className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {vehicleTypes.map((v) => (
-            <li key={v.name} className="rounded-lg border border-border bg-surface p-3">
-              <p className="font-medium text-foreground">{v.name}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{v.description}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="pt-2">
-          <Link href={`/${locale}/cars`} className="font-medium text-primary hover:underline">
-            {t("vehicleTypes.browseFleetLink")}
-          </Link>
-        </p>
+          <p>{t("vehicleTypes.intro")}</p>
+            <ul className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {vehicleTypes.map((v) => (
+                <li key={v.name} className="rounded-lg border border-border bg-surface p-3">
+                  <p className="font-medium text-foreground">{v.name}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{v.description}</p>
+                </li>
+              ))}
+            </ul>
+          <p className="pt-2">
+            <Link
+              href={`/${locale}/location-voiture/economique`}
+              className="font-medium text-primary hover:underline"
+            >
+              {t("vehicleTypes.economyLink")}
+            </Link>
+          </p>
+          <p className="pt-2">
+            <Link
+              href={`/${locale}/cars`}
+              className="font-medium text-primary hover:underline"
+            >
+              {t("vehicleTypes.browseFleetLink")}
+            </Link>
+          </p>
       </LocationSection>
 
       <LocationSection heading={t("requirements.heading")}>
