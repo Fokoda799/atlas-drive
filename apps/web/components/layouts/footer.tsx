@@ -32,8 +32,8 @@ const CONTACT_EMAIL = "social@atlasdrive.space";
 
 const WHATSAPP_NUMBERS = [
   {
-    number: "+212 712 181 985",
-    href: "https://wa.me/212712181985",
+    number: "+212 673 524 015",
+    href: "https://wa.me/212673524015",
   },
   {
     number: "+212 645 629 694",
