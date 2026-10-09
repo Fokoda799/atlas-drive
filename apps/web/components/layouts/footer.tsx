@@ -45,17 +45,17 @@ const WHATSAPP_NUMBERS = [
 const SOCIAL_LINKS = [
   {
     name: "WhatsApp",
-    href: "https://wa.me/212712181985",
+    href: "https://wa.me/212673524015",
     icon: "whatsapp",
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/YOUR_USERNAME/",
+    href: "https://www.instagram.com/atlasdrive_cars/",
     icon: "instagram",
   },
   {
     name: "Facebook",
-    href: "https://www.facebook.com/YOUR_PAGE/",
+    href: "https://www.facebook.com/profile.php?id=61594892594684",
     icon: "facebook",
   },
   {
@@ -65,7 +65,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "TikTok",
-    href: "https://www.tiktok.com/@YOUR_USERNAME",
+    href: "https://www.tiktok.com/@atlasdrive_cars?is_from_webapp=1&sender_device=pc",
     icon: "tiktok",
   },
 ] as const;
