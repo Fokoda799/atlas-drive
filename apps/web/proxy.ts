@@ -2,7 +2,10 @@ import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 
-const intlMiddleware = createMiddleware(routing);
+// Locale-prefixed URLs are authoritative; avoid Set-Cookie on public page
+// responses so shared caches can store them. Client navigation still syncs the
+// locale cookie through the original routing config in i18n/navigation.ts.
+const intlMiddleware = createMiddleware({ ...routing, localeCookie: false });
 
 const ARABIC_COUNTRIES = new Set([
   "AE", "BH", "DJ", "DZ", "EG", "IQ", "JO", "KM", "KW", "LB", "LY",

@@ -1,7 +1,6 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "../../i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -19,7 +18,6 @@ export function LanguageSwitcher() {
   const t = useTranslations("nav");
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,7 +44,7 @@ export function LanguageSwitcher() {
     setOpen(false);
     if (nextLocale === locale) return;
 
-    const query = Object.fromEntries(searchParams.entries());
+    const query = Object.fromEntries(new URLSearchParams(window.location.search).entries());
 
     startTransition(() => {
       router.replace(

@@ -8,7 +8,6 @@ import { CarSpecs, type SpecItem } from "@/components/cars/car-specs";
 import { CarAvailabilityBadge } from "@/components/cars/car-availability-badge";
 import { CarReservationCard } from "@/components/cars/car-reservation-card";
 import { RelatedCars } from "@/components/cars/related-cars";
-import { Alert } from "@/components/ui/alert";
 import { getCarById } from "@/lib/api/cars";
 import { PublicCarDto } from "@/lib/types";
 import { SimpleNavbar } from "@/components/layouts/simple-navbar";
@@ -26,12 +25,11 @@ const PATH = "/cars/";
 
 export async function generateMetadata({ params }: CarDetailsPageProps): Promise<Metadata> {
   const { id } = await params;
-  const car = await getCarById(id).catch(() => null);
+  const car = await getCarById(id);
   const { locale } = await params;
+  if (!car) notFound();
   const t = await getTranslations({ locale, namespace: "carDetails.meta" });
   const alternates = buildLocaleAlternates(PATH+id, locale);
-
-  if (!car) return { title: "Atlas Drive" };
 
   const title = `${car.brand} ${car.model}${car.year ? ` ${car.year}` : ""} | Atlas Drive`;
   const description = t("description", {
@@ -65,29 +63,8 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
   const tCard = await getTranslations("carCard");
   const locale = await getLocale();
 
-  let car: PublicCarDto | null;
-  try {
-    car = await getCarById(id);
-  } catch {
-    // A thrown error here means the API/network genuinely failed — distinct
-    // from a clean 404 (getCarById resolves to null for that case, per its
-    // own signature). Render an inline recoverable error instead of a hard
-    // not-found, since the car may well exist.
-    return (
-      <Container className="flex min-h-[50vh] flex-col items-center justify-center py-20 text-center">
-        <Alert variant="error" title={t("loadError.title")} message={t("loadError.description")} />
-        <a
-          href={`/${locale}/cars/${id}`}
-          className="mt-4 inline-flex h-10 items-center justify-center rounded-md border border-border px-4 text-sm font-medium text-foreground hover:bg-muted">
-          {t("loadError.retry")}
-        </a>
-      </Container>
-    );
-  }
-
-  if (!car) {
-    notFound();
-  }
+  const car = await getCarById(id);
+  if (!car) notFound();
 
   const images = car.images ?? [];
 

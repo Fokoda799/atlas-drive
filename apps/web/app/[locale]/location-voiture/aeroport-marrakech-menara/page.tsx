@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -82,7 +84,7 @@ export default async function MarrakechAirportLocationPage({ params }: PageProps
         </div>
       </div>
 
-      <LocationHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} city={t("hero.location")} bg="marrakech-airport" />
+      <LocationHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} city={t("hero.location")} locale={locale} bg="marrakech-airport" />
 
       <LocationSection heading={t("whyRent.heading")}>
         <p>{t("whyRent.paragraph1")}</p>

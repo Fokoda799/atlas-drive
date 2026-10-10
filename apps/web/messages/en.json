@@ -687,8 +687,6 @@
     "economyLink": "Explore economy car rental in Morocco",
     "browseFleetLink": "Browse the full fleet"
   },
-    "browseFleetLink": "Browse the full fleet"
-  },
   "requirements": {
     "heading": "Rental requirements",
     "paragraph1": "You'll need a valid driving licence and identification to rent a car. Reservation details are confirmed as part of your booking.",
@@ -709,6 +707,7 @@
     "heading": "Ready to explore Marrakech?",
     "description": "Browse available cars and start your reservation request.",
     "button": "Browse available cars"
+  }
   },
   "locationMarrakechAirport": {
     "meta": {

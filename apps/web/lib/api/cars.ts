@@ -1,5 +1,5 @@
-import { apiFetch } from "@/lib/api/api-fetch";
-import { GetCarsParams, PublicCarDto, CarsResponse, CreateCarPayload, UpdateCarPayload, AvailabilityResult, AdminCarDto, BulkCreateCarsPayload, Transmission, CarCategory, FuelType, CarsFiltersOptions
+import { apiFetch, ApiError } from "@/lib/api/api-fetch";
+import { GetCarsParams, PublicCarDto, CarsResponse, CreateCarPayload, UpdateCarPayload, AvailabilityResult, AdminCarDto, BulkCreateCarsPayload, CarsFiltersOptions
 } from "@/lib/types";
 
 export async function getCars(searchParams: GetCarsParams = {}): Promise<CarsResponse> {
@@ -25,10 +25,16 @@ export async function getCars(searchParams: GetCarsParams = {}): Promise<CarsRes
 export async function getCarById(
   carId: string
 ): Promise<PublicCarDto | null> {
-  return apiFetch<PublicCarDto>(`/cars/${carId}`, {
-    cache: "no-store",
-    skipAuth: true,
-  }).then((response) => response.data);
+  try {
+    const response = await apiFetch<PublicCarDto>(`/cars/${carId}`, {
+      cache: "no-store",
+      skipAuth: true,
+    });
+    return response.data;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  }
 }
 
 export async function getAdminCarById(

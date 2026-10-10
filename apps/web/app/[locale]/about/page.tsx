@@ -1,6 +1,8 @@
+export const dynamic = "force-static";
+
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getTranslations, getLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { AboutHero } from "@/components/about/about-hero";
 import { AboutContact } from "@/components/about/about-contact";
 import { LocationSection } from "@/components/location/location-section";
@@ -44,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function AboutPage({ params }: PageProps) {
   const { locale } = await params;
-  const t = await getTranslations("about");
+  const t = await getTranslations({ locale, namespace: "about" });
   const alternates = buildLocaleAlternates(PATH, locale);
 
   const fleetCategories = ["economy", "compact", "suv", "luxury"];
@@ -91,7 +93,7 @@ export default async function AboutPage({ params }: PageProps) {
             </ol>
         </LocationSection>
 
-        <MoroccoLocations />
+        <MoroccoLocations locale={locale} />
 
         <LocationSection heading={t("whyAtlasDrive.heading")} tone="muted">
             <ul className="space-y-2">

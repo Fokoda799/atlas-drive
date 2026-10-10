@@ -2,7 +2,6 @@ import { Container } from "@/components/ui/container";
 import { RentalSearch } from "@/components/home/rental-search";
 import { LanguageSwitcher } from "../layouts/language-switcher";
 import Image from "next/image";
-import { useLocale } from "next-intl";
 import { cn } from "@/lib/utils";
 
 interface LocationHeroProps {
@@ -11,6 +10,7 @@ interface LocationHeroProps {
   description: string;
   city?: string;
   bg: string;
+  locale: string;
 }
 
 export function LocationHero({
@@ -19,9 +19,8 @@ export function LocationHero({
   description,
   city,
   bg,
+  locale,
 }: LocationHeroProps) {
-
-  const locale = useLocale();
   const isRtl = locale === "ar";
   
   return (

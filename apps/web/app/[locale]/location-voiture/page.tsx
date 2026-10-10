@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function LocationHubPage({ params }: PageProps) {
   const { locale } = await params;
-  const t = await getTranslations("locationHub");
+  const t = await getTranslations({ locale, namespace: "locationHub" });
   const alternates = buildLocaleAlternates(PATH, locale);
 
   const processSteps = [1, 2, 3, 4, 5, 6];
@@ -76,7 +78,7 @@ export default async function LocationHubPage({ params }: PageProps) {
             <p>{t("overview.paragraph2")}</p>
         </LocationSection>
 
-        <LocationHubLinks />
+        <LocationHubLinks locale={locale} />
 
         <LocationSection heading={t("categories.heading")}>
             <p>{t("categories.paragraph1")}</p>

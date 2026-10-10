@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getTranslations, getLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
 
 const LOCATIONS = [
@@ -10,9 +10,8 @@ const LOCATIONS = [
   { key: "economy", path: "/location-voiture/economique" },
 ] as const;
 
-export async function MoroccoLocations() {
-  const t = await getTranslations("moroccoLocations");
-  const locale = await getLocale();
+export async function MoroccoLocations({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: "moroccoLocations" });
 
   return (
     <section className="border-y border-border bg-muted/40 py-16 sm:py-20">

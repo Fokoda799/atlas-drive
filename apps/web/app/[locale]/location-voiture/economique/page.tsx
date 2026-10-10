@@ -71,7 +71,7 @@ export default async function EconomyCarsLocationPage({ params }: PageProps) {
         </div>
       </div>
 
-      <LocationHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} bg="eco" />
+      <LocationHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} locale={locale} bg="eco" />
 
       <LocationSection heading={t("whyEconomy.heading")}>
         <p>{t("whyEconomy.paragraph1")}</p>

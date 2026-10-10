@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getTranslations, getLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
 
 const LOCATIONS = [
@@ -9,9 +9,8 @@ const LOCATIONS = [
   { key: "marrakechAirport", path: "/location-voiture/aeroport-marrakech-menara" },
 ] as const;
 
-export async function LocationHubLinks() {
-  const t = await getTranslations("locationHub.locationsSection");
-  const locale = await getLocale();
+export async function LocationHubLinks({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: "locationHub.locationsSection" });
 
   return (
     <section className="border-y border-border bg-muted/40 py-16 sm:py-20">

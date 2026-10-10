@@ -681,6 +681,7 @@
     "vehicleTypes": {
       "heading": "Choisir la bonne voiture de location à Marrakech",
       "intro": "Atlas Drive propose des voitures avec boîte manuelle et automatique. Le véhicule adapté dépend de votre itinéraire, du nombre de passagers et du type de trajet prévu.",
+      "items": {"economy": {"name": "Économique","description": "Facile à garer et à conduire en ville, avec des coûts d'utilisation réduits."},"automatic": {"name": "Automatique","description": "Un choix pratique pour la circulation urbaine dense si vous préférez une boîte de vitesses automatique."},"family": {"name": "Famille","description": "Plus d'espace pour les passagers et les bagages lors des voyages en famille."},"suv": {"name": "SUV","description": "Plus d'espace et de confort pour les longs trajets."}},
       "economyLink": "Découvrir la location de voitures économiques au Maroc",
       "browseFleetLink": "Voir toute la flotte"
     },
@@ -771,6 +772,7 @@
     "vehicleTypes": {
       "heading": "Choisir la bonne voiture de location",
       "intro": "Atlas Drive propose des voitures avec boîte manuelle et automatique. Le véhicule adapté dépend de votre destination après votre arrivée.",
+      "items": {"economy": {"name": "Économique","description": "Facile à garer et à conduire en ville, avec des coûts d'utilisation réduits."},"automatic": {"name": "Automatique","description": "Un choix pratique pour la circulation urbaine dense si vous préférez une boîte de vitesses automatique."},"family": {"name": "Famille","description": "Plus d'espace pour les passagers et les bagages lors des voyages en famille."},"suv": {"name": "SUV","description": "Plus d'espace et de confort pour les longs trajets."}},
       "economyLink": "Découvrir la location de voitures économiques au Maroc",
       "browseFleetLink": "Voir toute la flotte"
     },
