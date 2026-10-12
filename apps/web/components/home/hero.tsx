@@ -46,7 +46,7 @@ export async function Hero({ initialSearch }: HeroProps) {
           </Link>
         </div>
 
-        <RentalSearch value={initialSearch} className="w-full max-w-2xl" source="hero" />
+        <RentalSearch value={initialSearch} className="w-full max-w-2xl" uiLocation="hero" />
       </Container>
     </section>
   );

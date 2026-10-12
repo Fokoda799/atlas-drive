@@ -176,10 +176,13 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity }: CarCardProps) {
           aria-disabled={!isAvailable}
           tabIndex={isAvailable ? 0 : -1}
           onClick={(e) => {
-            if (!isAvailable) e.preventDefault();
+            if (!isAvailable) {
+              e.preventDefault();
+              return;
+            }
             analytics.beginReservation({
               vehicle: publicCarToAnalyticsItem(car),
-              source: "vehicle_list",
+              ui_location: "vehicle_list",
             })
           }}
           className={reserveButtonClasses}

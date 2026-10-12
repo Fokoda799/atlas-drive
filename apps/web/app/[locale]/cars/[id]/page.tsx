@@ -88,8 +88,7 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
       <Container className="py-8 mt-12">
         <TrackVehicleView
           car={car}
-          source="seo_landing"
-          landingPage={`/${locale}/cars/${id}`}
+          uiLocation="vehicle_detail"
         />
         <Breadcrumb
           className="mb-6"

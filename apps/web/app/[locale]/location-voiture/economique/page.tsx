@@ -85,7 +85,7 @@ export default async function EconomyCarsLocationPage({ params }: PageProps) {
 
           <div className="mt-6">
             {economyCars.length > 0 ? (
-              <CarsGrid cars={economyCars} page={`${locale}/location-voiture/economique`} />
+              <CarsGrid cars={economyCars} />
             ) : (
               <p className="rounded-lg border border-dashed border-border bg-surface p-6 text-sm text-muted-foreground">
                 {t("availableCars.empty")}

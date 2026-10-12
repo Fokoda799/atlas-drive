@@ -1,5 +1,5 @@
 import type {
-  AnalyticsLocation,
+  AnalyticsUiLocation,
   AnalyticsVehicleItem,
   AvailabilityEventParams,
   ReservationEventParams,
@@ -8,18 +8,15 @@ import type {
 
 declare global {
   interface Window {
-    gtag?: (
-      command: "event" | "config" | "js",
-      target: string | Date,
-      params?: Record<string, unknown>,
-    ) => void;
+    dataLayer?: unknown[][];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
-function track(
-  eventName: string,
-  params?: any,
-) {
+const trackedConfirmations = new Set<string>();
+const configuredGaIds = new Set<string>();
+
+function track(eventName: string, params?: object) {
   if (
     typeof window === "undefined" ||
     typeof window.gtag !== "function"
@@ -31,21 +28,10 @@ function track(
 }
 
 export const analytics = {
-  pageContext(params: {
-    page_type: string;
-    landing_page?: string;
-    landing_city?: string;
-    landing_location?: string;
-    locale?: string;
-  }) {
-    track("page_context", params);
-  },
-
   viewVehicle(
     vehicle: AnalyticsVehicleItem,
     context?: {
-      source?: AnalyticsLocation;
-      landing_page?: string;
+      ui_location?: AnalyticsUiLocation;
     },
   ) {
     track("view_item", {
@@ -61,8 +47,7 @@ export const analytics = {
     params: {
       list_id: string;
       list_name: string;
-      source?: AnalyticsLocation;
-      landing_page?: string;
+      ui_location?: AnalyticsUiLocation;
     },
   ) {
     track("view_item_list", {
@@ -76,8 +61,7 @@ export const analytics = {
         index,
       })),
 
-      source: params.source,
-      landing_page: params.landing_page,
+      ui_location: params.ui_location,
     });
   },
 
@@ -86,7 +70,11 @@ export const analytics = {
   },
 
   viewAvailability(params: AvailabilityEventParams) {
-    track("view_availability", params);
+    track("check_anvalbltiy", params);
+  },
+
+  startForm() {
+    track("start_form");
   },
 
   beginReservation(params: {
@@ -98,10 +86,9 @@ export const analytics = {
     pickup_at?: string;
     return_at?: string;
 
-    source?: AnalyticsLocation;
-    landing_page?: string;
+    ui_location?: AnalyticsUiLocation;
   }) {
-    track("begin_checkout", {
+    track("start_checkout", {
       currency: "MAD",
       value: params.value,
 
@@ -109,8 +96,7 @@ export const analytics = {
       pickup_at: params.pickup_at,
       return_at: params.return_at,
 
-      source: params.source,
-      landing_page: params.landing_page,
+      ui_location: params.ui_location,
 
       items: [params.vehicle],
     });
@@ -120,8 +106,42 @@ export const analytics = {
     track("submit_reservation", params);
   },
 
-  reservationConfirmed(params: ReservationEventParams) {
-    track("reservation_confirmed", params);
+  reservationConfirmed(
+    reservationId: string,
+    params: ReservationEventParams,
+  ) {
+    if (typeof window === "undefined" || trackedConfirmations.has(reservationId)) return;
+
+    const gaId = process.env.NEXT_PUBLIC_GA_ID;
+    if (!gaId) return;
+
+    if (typeof window.gtag !== "function") {
+      window.dataLayer = window.dataLayer ?? [];
+      window.gtag = (...args: unknown[]) => {
+        window.dataLayer?.push(args);
+      };
+      window.gtag("js", new Date());
+    }
+
+    if (!configuredGaIds.has(gaId)) {
+      window.gtag("config", gaId, { send_page_view: false });
+      configuredGaIds.add(gaId);
+    }
+
+    if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+      document.head.appendChild(script);
+    }
+
+    trackedConfirmations.add(reservationId);
+    track("reservation_confirmed", {
+      ...params,
+      ui_location: "admin_confirmation",
+      page_location: `${window.location.origin}/admin-panel/reservations`,
+      page_title: "Reservation confirmation",
+    });
   },
 
   purchase(params: {
@@ -141,52 +161,45 @@ export const analytics = {
   },
 
   generateLead(params?: {
-    source?: AnalyticsLocation;
+    ui_location?: AnalyticsUiLocation;
     lead_source?: string;
-    landing_page?: string;
   }) {
     track("generate_lead", params);
   },
 
   qualifyLead(params?: {
-    source?: string;
+    ui_location?: string;
   }) {
     track("qualify_lead", params);
   },
 
   closeConvertLead(params?: {
-    source?: string;
+    ui_location?: string;
   }) {
     track("close_convert_lead", params);
   },
 
   whatsapp(
-    location: AnalyticsLocation,
-    landingPage?: string,
+    uiLocation: AnalyticsUiLocation,
   ) {
     track("click_whatsapp", {
-      location,
-      landing_page: landingPage,
+      ui_location: uiLocation,
     });
   },
 
   phone(
-    location: AnalyticsLocation,
-    landingPage?: string,
+    uiLocation: AnalyticsUiLocation,
   ) {
     track("click_phone", {
-      location,
-      landing_page: landingPage,
+      ui_location: uiLocation,
     });
   },
 
   map(
-    location: AnalyticsLocation,
-    landingPage?: string,
+    uiLocation: AnalyticsUiLocation,
   ) {
     track("click_map", {
-      location,
-      landing_page: landingPage,
+      ui_location: uiLocation,
     });
   },
 };

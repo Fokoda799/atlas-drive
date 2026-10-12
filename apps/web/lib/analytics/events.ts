@@ -1,17 +1,12 @@
-import type {
-  CarCategory,
-  PublicCarDto,
-  ReservationCar,
-} from "@/lib/types";
-
-export type AnalyticsLocation =
+export type AnalyticsUiLocation =
   | "navbar"
   | "hero"
-  | "seo_landing"
   | "vehicle_list"
   | "vehicle_detail"
   | "reservation"
   | "footer"
+  | "about_contact"
+  | "admin_confirmation"
   | "contact"
   | "other";
 
@@ -32,21 +27,6 @@ export interface AnalyticsVehicleItem {
   year?: number;
 }
 
-export interface AnalyticsPageContext {
-  page_type:
-    | "home"
-    | "seo_landing"
-    | "cars"
-    | "car_detail"
-    | "reservation"
-    | "other";
-
-  landing_page?: string;
-  landing_city?: string;
-  landing_location?: string;
-  locale?: string;
-}
-
 export interface SearchEventParams {
   search_term?: string;
 
@@ -55,8 +35,7 @@ export interface SearchEventParams {
   pickup_at?: string;
   return_at?: string;
 
-  source?: AnalyticsLocation;
-  landing_page?: string;
+  ui_location?: AnalyticsUiLocation;
 }
 
 export interface AvailabilityEventParams {
@@ -69,14 +48,11 @@ export interface AvailabilityEventParams {
   pickup_at?: string;
   return_at?: string;
 
-  source?: AnalyticsLocation;
-  landing_page?: string;
+  ui_location?: AnalyticsUiLocation;
 }
 
 export interface ReservationEventParams {
   car_id: string;
-
-  reservation_id?: string;
 
   value?: number;
   currency?: AnalyticsCurrency;
@@ -86,6 +62,5 @@ export interface ReservationEventParams {
   pickup_at?: string;
   return_at?: string;
 
-  source?: AnalyticsLocation;
-  landing_page?: string;
+  ui_location?: AnalyticsUiLocation;
 }

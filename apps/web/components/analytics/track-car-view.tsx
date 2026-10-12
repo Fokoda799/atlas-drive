@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { analytics } from "@/lib/analytics";
 import { publicCarToAnalyticsItem } from "@/lib/analytics/mappers";
@@ -8,33 +8,33 @@ import { PublicCarDto } from "@/lib/types";
 
 interface TrackVehicleViewProps {
   car: PublicCarDto;
-  source?: "vehicle_list" | "seo_landing" | "other";
-  landingPage?: string;
+  uiLocation?: "vehicle_list" | "vehicle_detail" | "other";
 }
 
 export function TrackVehicleView({
   car,
-  source = "vehicle_list",
-  landingPage,
+  uiLocation = "vehicle_detail",
 }: TrackVehicleViewProps) {
-  useEffect(() => {
-    analytics.viewVehicle(
-      publicCarToAnalyticsItem(car),
-      {
-        source,
-        landing_page: landingPage,
-      },
-    );
-  }, [
+  const lastTrackedView = useRef<string | null>(null);
+  const viewKey = JSON.stringify([
     car.id,
     car.brand,
     car.model,
     car.pricePerDay,
     car.category,
     car.transmission,
-    source,
-    landingPage,
+    car.fuelType,
+    car.seats,
+    car.doors,
+    car.year,
+    uiLocation,
   ]);
+
+  useEffect(() => {
+    if (lastTrackedView.current === viewKey) return;
+    lastTrackedView.current = viewKey;
+    analytics.viewVehicle(publicCarToAnalyticsItem(car), { ui_location: uiLocation });
+  }, [car, uiLocation, viewKey]);
 
   return null;
 }

@@ -50,6 +50,10 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
   const [submitError, setSubmitError] = useState(false);
   const [result, setResult] = useState<CreateReservationResult | null>(null);
 
+  useEffect(() => {
+    if (step === 2) analytics.startForm();
+  }, [step]);
+
   // useEffect(() => {
   //   let cancelled = false;
 
@@ -104,7 +108,7 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
         pickup_at: pickupAt,
         return_at: returnAt,
 
-        source: "reservation",
+        ui_location: "reservation",
       });
       setStep(2);
     } catch {
@@ -141,7 +145,7 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
         pickup_at: pickupAt,
         return_at: returnAt,
 
-        source: "reservation",
+        ui_location: "reservation",
       });
             setResult(response);
     } catch {

@@ -12,7 +12,7 @@ import { RentalDateField } from "@/components/home/rental-date-field";
 import { RentalDateTimeModal } from "@/components/home/rental-date-time-modal";
 import { cn } from "@/lib/utils";
 import { analytics } from "@/lib/analytics";
-import { AnalyticsLocation } from "@/lib/analytics/events";
+import { AnalyticsUiLocation } from "@/lib/analytics/events";
 
 export interface RentalSearchState {
   pickupCity: string | null;
@@ -31,7 +31,7 @@ export interface RentalSearchProps {
   showSearchButton?: boolean;
   hideDatePrompt?: boolean;
   flipLocationSelector?: boolean;
-  source?: AnalyticsLocation;
+  uiLocation?: AnalyticsUiLocation;
 }
 
 type DateField = "pickup" | "return";
@@ -65,7 +65,7 @@ export function RentalSearch({
   showSearchButton = true,
   hideDatePrompt = false,
   flipLocationSelector = false,
-  source = "other",
+  uiLocation = "other",
 }: RentalSearchProps) {
   const router = useRouter();
   const locale = useLocale();
@@ -210,7 +210,7 @@ export function RentalSearch({
       pickup_city: state.pickupCity,
       pickup_at: state.pickupAt,
       return_at: state.returnAt,
-      source: source,
+      ui_location: uiLocation,
     });
 
     router.push(`/${locale}/cars?${params.toString()}`);

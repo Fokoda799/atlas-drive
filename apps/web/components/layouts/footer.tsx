@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Alkalami } from "next/font/google";
+import { TrackedContactLink } from "@/components/analytics/tracked-contact-link";
 
 const alkalami = Alkalami({ subsets: ["arabic"], weight: "400" });
 
@@ -153,17 +154,33 @@ export function Footer() {
 
               <div className="flex flex-wrap gap-3">
                 {SOCIAL_LINKS.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Atlas Drive on ${social.name}`}
-                    title={social.name}
-                    className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-secondary-foreground/80 transition-all duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground"
-                  >
-                    <SocialIcon name={social.icon} />
-                  </a>
+                  social.icon === "whatsapp" ? (
+                    <TrackedContactLink
+                      key={social.name}
+                      href={social.href}
+                      kind="whatsapp"
+                      uiLocation="footer"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Atlas Drive on ${social.name}`}
+                      title={social.name}
+                      className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-secondary-foreground/80 transition-all duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                    >
+                      <SocialIcon name={social.icon} />
+                    </TrackedContactLink>
+                  ) : (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Atlas Drive on ${social.name}`}
+                      title={social.name}
+                      className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-secondary-foreground/80 transition-all duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                    >
+                      <SocialIcon name={social.icon} />
+                    </a>
+                  )
                 ))}
               </div>
             </div>
@@ -237,8 +254,10 @@ export function Footer() {
             <ul className="space-y-4">
               {WHATSAPP_NUMBERS.map((item) => (
                 <li key={item.number}>
-                  <a
+                  <TrackedContactLink
                     href={item.href}
+                    kind="whatsapp"
+                    uiLocation="footer"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center gap-3 text-sm transition-colors hover:text-primary"
@@ -248,7 +267,7 @@ export function Footer() {
                     </span>
 
                     <span dir="ltr">{item.number}</span>
-                  </a>
+                  </TrackedContactLink>
                 </li>
               ))}
 

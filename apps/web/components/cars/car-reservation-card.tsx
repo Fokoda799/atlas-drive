@@ -58,8 +58,7 @@ export function CarReservationCard({
     analytics.beginReservation({
       vehicle: publicCarToAnalyticsItem(car),
       value: total,
-      source: "vehicle_detail",
-      landing_page: `/${locale}/cars/${car.id}`,
+      ui_location: "vehicle_detail",
     })
     router.push(`/${locale}/cars/reserve?${params.toString()}`);
   }

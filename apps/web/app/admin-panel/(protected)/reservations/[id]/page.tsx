@@ -56,18 +56,17 @@ export default function ReservationDetailsPage({ params }: { params: Promise<{ i
     setActionError(null);
     try {
       const updated = await confirmReservation(id);
-      analytics.reservationConfirmed({
-        car_id: id,
-
-        reservation_id: reservation.id,
-
-        pickup_city: reservation.pickupCity,
-
-        pickup_at: reservation.pickupAt,
-        return_at: reservation.returnAt,
-
-        source: "other",
-      });
+      try {
+        analytics.reservationConfirmed(reservation.id, {
+          car_id: reservation.carId,
+          pickup_city: reservation.pickupCity,
+          pickup_at: reservation.pickupAt,
+          return_at: reservation.returnAt,
+        });
+      } catch {
+        setReservation(updated);
+        return;
+      }
       setReservation(updated);
     } catch {
       setActionError("Couldn't confirm this reservation. It may have already changed status — try refreshing.");

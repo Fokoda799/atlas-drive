@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
+import { TrackedContactLink } from "@/components/analytics/tracked-contact-link";
 
 interface WhatsAppContact {
   number: string;
@@ -32,16 +33,18 @@ export function AboutContact({ heading, description, ctaLabel, ctaHref, whatsapp
           <p className="text-sm font-medium uppercase tracking-wide text-secondary-foreground/60">{whatsappLabel}</p>
           <div className="mt-2 flex flex-wrap justify-center gap-4">
             {whatsappNumbers.map((item) => (
-            <Link
+            <TrackedContactLink
                 key={item.number}
                 href={item.href}
+                kind="whatsapp"
+                uiLocation="about_contact"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-sm text-secondary-foreground hover:text-primary"
               >
                 <WhatsAppIcon />
                 <span dir="ltr">{item.number}</span>
-              </Link>
+            </TrackedContactLink>
             ))}
           </div>
         </div>
