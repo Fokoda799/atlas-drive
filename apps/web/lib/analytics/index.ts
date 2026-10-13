@@ -112,7 +112,7 @@ export const analytics = {
   ) {
     if (typeof window === "undefined" || trackedConfirmations.has(reservationId)) return;
 
-    const gaId = process.env.NEXT_PUBLIC_GA_ID;
+    const gaId = document.body.dataset.gaId || process.env.NEXT_PUBLIC_GA_ID;
     if (!gaId) return;
 
     if (typeof window.gtag !== "function") {

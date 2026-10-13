@@ -5,12 +5,14 @@ export const metadata = {
 };
 
 export default function AdminPanelLayout({ children }: { children: React.ReactNode }) {
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
   return (
     <html
       lang="en"
       className="h-full antialiased"
     >
-      <body>
+      <body data-ga-id={gaId}>
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
