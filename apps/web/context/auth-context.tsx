@@ -6,7 +6,7 @@ import { CurrentUser, LoginPayload } from "@/lib/types";
 import { login as loginRequest, logout as logoutRequest, refreshSession } from "@/lib/api/auth";
 import { getRefreshToken } from "@/lib/api/token-storage";
 
-const CACHED_USER_KEY = "atlas_drive_cached_user";
+const CACHED_USER_KEY = "kelvo_cars_cached_user";
 
 interface AuthContextValue {
   user: CurrentUser | null;

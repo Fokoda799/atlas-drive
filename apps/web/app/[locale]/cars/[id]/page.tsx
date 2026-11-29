@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: CarDetailsPageProps): Promise
   const t = await getTranslations({ locale, namespace: "carDetails.meta" });
   const alternates = buildLocaleAlternates(PATH+id, locale);
 
-  const title = `${car.brand} ${car.model}${car.year ? ` ${car.year}` : ""} | Atlas Drive`;
+  const title = `${car.brand} ${car.model}${car.year ? ` ${car.year}` : ""} | ${SITE_NAME}`;
   const description = t("description", {
     brand: car.brand,
     model: car.model,

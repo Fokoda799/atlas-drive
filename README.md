@@ -1,4 +1,4 @@
-# Atlas Drive 🚗
+# Kelvo Cars 🚗
 
 A modern car-rental platform designed to help customers browse vehicles, submit rental requests, and allow the rental team to manage cars and reservations through an administration dashboard.
 
@@ -29,7 +29,7 @@ A modern car-rental platform designed to help customers browse vehicles, submit 
 
 ## 🎯 Overview
 
-Atlas Drive is a car-rental website focused on a simple customer experience and efficient reservation management.
+Kelvo Cars is a car-rental website focused on a simple customer experience and efficient reservation management.
 
 Customers should be able to:
 
@@ -784,7 +784,7 @@ The exact repository structure will be finalized during implementation.
 A likely monorepo structure:
 
 ```text
-atlas-drive/
+kelvo-cars/
 │
 ├── apps/
 │   ├── web/              # Next.js

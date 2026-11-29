@@ -75,9 +75,9 @@ export function Navbar() {
         >
           <Image 
             src="/images/logo.png"
-            alt="atlas drive"
-            width={200}
-            height={100}
+            alt="Kelvo Cars"
+            width={130}
+            height={65}
           />
         </Link>
 

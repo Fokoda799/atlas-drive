@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     default: SITE_NAME,
   template: "%s",
   },
-  description: "Car rental in Morocco with Atlas Drive.",
+  description: "Car rental in Morocco with Kelvo Cars.",
 };
 
 export default function RootLayout({

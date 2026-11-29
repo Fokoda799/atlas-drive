@@ -12,7 +12,7 @@ export function LocationSection({ heading, children, tone = "default" }: Locatio
     <section className={tone === "muted" ? "bg-muted/40 py-10 sm:py-12" : "py-10 sm:py-12"}>
       <Container className="max-w-3xl">
         <h2 className="text-xl font-bold text-foreground sm:text-2xl">{heading}</h2>
-        <div className="prose-atlas mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+        <div className="prose-content mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
           {children}
         </div>
       </Container>

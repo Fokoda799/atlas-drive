@@ -29,7 +29,7 @@ const DESTINATION_LINKS = [
   },
 ];
 
-const CONTACT_EMAIL = "social@atlasdrive.space";
+const CONTACT_EMAIL = "social@kelvocars.com";
 
 const WHATSAPP_NUMBERS = [
   {
@@ -51,7 +51,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/atlasdrive_cars/",
+    href: "https://www.instagram.com/kelvocars/",
     icon: "instagram",
   },
   {
@@ -66,7 +66,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "TikTok",
-    href: "https://www.tiktok.com/@atlasdrive_cars?is_from_webapp=1&sender_device=pc",
+    href: "https://www.tiktok.com/@kelvocars?is_from_webapp=1&sender_device=pc",
     icon: "tiktok",
   },
 ] as const;
@@ -118,12 +118,12 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Link
               href={`/${locale}`}
-              aria-label="Atlas Drive home"
+              aria-label="Kelvo Cars home"
               className="inline-flex"
             >
               <Image
                 src="/images/footer-logo.png"
-                alt="Atlas Drive"
+                alt="Kelvo Cars"
                 width={200}
                 height={100}
                 className="h-auto w-44 object-contain"
@@ -162,7 +162,7 @@ export function Footer() {
                       uiLocation="footer"
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Atlas Drive on ${social.name}`}
+                      aria-label={`Kelvo Cars on ${social.name}`}
                       title={social.name}
                       className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-secondary-foreground/80 transition-all duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground"
                     >
@@ -174,7 +174,7 @@ export function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Atlas Drive on ${social.name}`}
+                      aria-label={`Kelvo Cars on ${social.name}`}
                       title={social.name}
                       className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-secondary-foreground/80 transition-all duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground"
                     >

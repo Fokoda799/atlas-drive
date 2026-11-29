@@ -1,8 +1,8 @@
 {
   "SEO": {
     "home": {
-      "title": "Car Rental in Morocco | Atlas Drive",
-      "description": "Rent a car in Morocco with Atlas Drive. Discover our vehicles, choose your dates and request your rental online."
+      "title": "Car Rental in Morocco | Kelvo Cars",
+      "description": "Rent a car in Morocco with Kelvo Cars. Discover our vehicles, choose your dates and request your rental online."
     }
   },
   "nav": {
@@ -16,8 +16,8 @@
     "languageSelectorLabel": "Select language"
   },
   "hero": {
-    "title": "Car Rental in Morocco with Atlas Drive",
-    "description": "Browse Atlas Drive car rental options in Morocco. Choose your pickup location and dates to see vehicles available for your trip.",
+    "title": "Car Rental in Morocco with Kelvo Cars",
+    "description": "Browse Kelvo Cars car rental options in Morocco. Choose your pickup location and dates to see vehicles available for your trip.",
     "browseCars": "Browse Our Cars",
     "locationPlaceholder": "Enter a city or airport",
     "pickupLocationLabel": "Pickup location",
@@ -55,8 +55,8 @@
     "emptyState": "Our fleet listing is temporarily unavailable.",
     "emptyStateHint": "You can still browse the full fleet page directly."
   },
-  "whyAtlasDrive": {
-    "title": "Why choose Atlas Drive?",
+  "whyKelvoCars": {
+    "title": "Why choose Kelvo Cars?",
     "features": {
       "flexible": {
         "title": "Flexible locations",
@@ -101,11 +101,11 @@
   "moroccoLocations": {
     "label": "Car rental in Morocco",
     "heading": "Car Rental Locations in Morocco",
-    "intro": "Explore Atlas Drive's existing car-rental pages for these Moroccan locations and vehicle categories.",
+    "intro": "Explore the existing car-rental pages for these Moroccan locations and vehicle categories.",
     "items": {
       "casablanca": { "name": "Casablanca", "description": "Morocco's largest city and economic capital.", "link": "Car Rental in Casablanca" },
       "casablancaAirport": { "name": "Casablanca Mohammed V Airport", "description": "Explore car-rental information for Casablanca's international airport.", "link": "Car Rental at Casablanca Mohammed V Airport" },
-      "marrakech": { "name": "Marrakech", "description": "Explore the medina, the Atlas Mountains, and beyond.", "link": "Car Rental in Marrakech" },
+      "marrakech": { "name": "Marrakech", "description": "Explore the medina, the mountains, and beyond.", "link": "Car Rental in Marrakech" },
       "marrakechAirport": { "name": "Marrakech Menara Airport", "description": "Explore car-rental information for Marrakech's airport.", "link": "Car Rental at Marrakech Menara Airport" },
       "economy": { "name": "Economy Cars", "description": "Explore economy-car rental options for trips in Morocco.", "link": "Economy Car Rental in Morocco" }
     }
@@ -113,11 +113,11 @@
   "homeFaq": {
     "heading": "Frequently asked questions",
       "items": {
-        "1": { "question": "How do I request a car rental?", "answer": "Browse the Atlas Drive fleet online, choose your pickup and return dates, and submit a reservation request." },
-        "2": { "question": "What happens after I submit a reservation request?", "answer": "Your request is recorded with a reference number. The application shows its reservation status as pending or waiting; contact Atlas Drive for confirmation details." },
+        "1": { "question": "How do I request a car rental?", "answer": "Browse the Kelvo Cars fleet online, choose your pickup and return dates, and submit a reservation request." },
+        "2": { "question": "What happens after I submit a reservation request?", "answer": "Your request is recorded with a reference number. The application shows its reservation status as pending or waiting; contact Kelvo Cars for confirmation details." },
         "3": { "question": "Which pickup locations are available?", "answer": "The booking form lets you select from its listed pickup locations. Explore the Casablanca, Marrakech, and airport car-rental pages above for location information." },
         "4": { "question": "What information do I provide when submitting a reservation request?", "answer": "The reservation form asks for your name and phone number, with email, pickup address, and notes available as optional information." },
-        "5": { "question": "Can I browse economy car rental options?", "answer": "Yes. Atlas Drive has an economy-car rental page; vehicles shown for a request depend on the current fleet and selected dates." }
+        "5": { "question": "Can I browse economy car rental options?", "answer": "Yes. Kelvo Cars has an economy-car rental page; vehicles shown for a request depend on the current fleet and selected dates." }
       }
   },
   "errors": {
@@ -130,12 +130,12 @@
   },
   "cars": {
     "meta": {
-      "title": "Car Rental Fleet in Morocco | Atlas Drive",
-      "description": "Rent a car in Morocco with Atlas Drive. Browse our fleet, choose your dates and request your rental online."
+      "title": "Car Rental Fleet in Morocco | Kelvo Cars",
+      "description": "Rent a car in Morocco with Kelvo Cars. Browse our fleet, choose your dates and request your rental online."
     },
     "title": "Our cars",
     "loading": "Loading cars...",
-    "description": "Browse the Atlas Drive fleet and find the car that fits your trip.",
+    "description": "Browse the Kelvo Cars fleet and find the car that fits your trip.",
     "searchSummary": {
       "pickupCity": "Pick-up location",
       "pickup": "Pickup",
@@ -318,7 +318,7 @@
       "email": "Email",
       "pricePerDay": "Price per day",
       "total": "Estimated total",
-      "disclaimer": "This is a reservation request. Your booking is not confirmed until Atlas Drive confirms it.",
+      "disclaimer": "This is a reservation request. Your booking is not confirmed until Kelvo Cars confirms it.",
       "back": "Back",
       "submit": "Request reservation",
       "submitting": "Submitting reservation..."
@@ -358,7 +358,7 @@
     "secureCheckout": "Secure checkout",
     "terms": "Terms",
     "privacy": "Privacy",
-    "copyright": "© {year} Atlas Drive. All rights reserved."
+    "copyright": "© {year} Kelvo Cars. All rights reserved."
   },
   "footer": {
     "description": "Car rental anywhere in Morocco.",
@@ -388,12 +388,12 @@
     "legal": "Legal",
     "terms": "Terms",
     "privacy": "Privacy",
-    "copyright": "Atlas Drive. All rights reserved."
+    "copyright": "Kelvo Cars. All rights reserved."
   },
   "locationCasablanca": {
     "meta": {
-      "title": "Car Rental in Casablanca, Morocco | Atlas Drive",
-      "description": "Rent a car in Casablanca with Atlas Drive and explore Morocco from the country's largest city. Browse available vehicles and plan your trip with practical local information."
+      "title": "Car Rental in Casablanca, Morocco | Kelvo Cars",
+      "description": "Rent a car in Casablanca with Kelvo Cars and explore Morocco from the country's largest city. Browse available vehicles and plan your trip with practical local information."
     },
     "breadcrumb": { "home": "Home", "carRental": "Car Rental", "casablanca": "Casablanca" },
     "hero": {
@@ -410,11 +410,11 @@
     "howItWorks": {
       "heading": "How car rental works in Casablanca",
       "paragraph1": "Browse the available fleet, choose your pickup and return dates, and submit a reservation request online.",
-      "paragraph2": "Atlas Drive will confirm your reservation before your rental period begins."
+      "paragraph2": "Kelvo Cars will confirm your reservation before your rental period begins."
     },
     "pickupOptions": {
       "heading": "Casablanca pickup options",
-      "paragraph1": "Atlas Drive can arrange car delivery to your hotel or home in Casablanca, giving you the option to receive the vehicle where it is most convenient for your trip."
+      "paragraph1": "Kelvo Cars can arrange car delivery to your hotel or home in Casablanca, giving you the option to receive the vehicle where it is most convenient for your trip."
     },
     "airport": {
       "heading": "Casablanca Mohammed V Airport",
@@ -445,7 +445,7 @@
     },
     "vehicleTypes": {
       "heading": "Choosing the right rental car",
-      "intro": "Atlas Drive offers both manual and automatic cars, alongside different vehicle types for city driving and longer trips.",
+      "intro": "Kelvo Cars offers both manual and automatic cars, alongside different vehicle types for city driving and longer trips.",
       "items": {
         "economy": {
           "name": "Economy",
@@ -469,7 +469,7 @@
     },
     "oneWay": {
       "heading": "One-way car rental from Casablanca",
-      "paragraph1": "Atlas Drive offers one-way rental options, allowing you to pick up your car in one location and return it in another location, subject to availability and the agreed rental arrangements."
+      "paragraph1": "Kelvo Cars offers one-way rental options, allowing you to pick up your car in one location and return it in another location, subject to availability and the agreed rental arrangements."
     },
     "requirements": {
       "heading": "Rental requirements",
@@ -479,7 +479,7 @@
     "faq": {
       "heading": "Frequently asked questions",
       "items": {
-        "1": { "question": "Where can I rent a car in Casablanca?", "answer": "Browse the Atlas Drive fleet online, choose your dates and pickup preferences, and submit a reservation request." },
+        "1": { "question": "Where can I rent a car in Casablanca?", "answer": "Browse the Kelvo Cars fleet online, choose your dates and pickup preferences, and submit a reservation request." },
         "2": { "question": "Can I rent a car near Casablanca Mohammed V Airport?", "answer": "You can arrange pickup around your arrival as part of your reservation — pickup details are confirmed with you directly." },
         "3": { "question": "Is driving in Casablanca difficult?", "answer": "Central areas can be busy at peak times, but driving is manageable, especially with an automatic car if you're not used to city traffic." },
         "4": { "question": "What type of car is best for Casablanca?", "answer": "An economy or automatic car suits most city driving. For trips further afield, a family car or SUV may be more comfortable." },
@@ -487,7 +487,7 @@
         "6": { "question": "What documents do I need to rent a car in Casablanca?", "answer": "A valid driving licence and identification are required. Full details are confirmed as part of your reservation." },
         "7": {
           "question": "Can I pick up a rental car in one location and return it in another?",
-          "answer": "Yes. Atlas Drive offers one-way rental options, subject to availability and the agreed rental arrangements."
+          "answer": "Yes. Kelvo Cars offers one-way rental options, subject to availability and the agreed rental arrangements."
         }
       }
     },
@@ -499,8 +499,8 @@
   },
   "locationCasablancaAirport": {
     "meta": {
-      "title": "Car Rental at Casablanca Mohammed V Airport | Atlas Drive",
-      "description": "Rent a car at Casablanca Mohammed V Airport with Atlas Drive. Browse available vehicles, plan your pickup and explore Casablanca and Morocco by car."
+      "title": "Car Rental at Casablanca Mohammed V Airport | Kelvo Cars",
+      "description": "Rent a car at Casablanca Mohammed V Airport with Kelvo Cars. Browse available vehicles, plan your pickup and explore Casablanca and Morocco by car."
     },
     "breadcrumb": { "home": "Home", "carRental": "Car Rental", "airport": "Casablanca Mohammed V Airport" },
     "hero": {
@@ -522,11 +522,11 @@
       "exploreLinkLabel": "Casablanca car rental guide"
     },
     "howItWorks": {
-      "heading": "How airport car rental works with Atlas Drive",
+      "heading": "How airport car rental works with Kelvo Cars",
       "step1": "Choose your pickup and return dates around your flight schedule.",
       "step2": "Browse the available vehicles for those dates.",
       "step3": "Submit your reservation request online.",
-      "step4": "Atlas Drive confirms your reservation.",
+      "step4": "Kelvo Cars confirms your reservation.",
       "step5": "Pickup and return details are confirmed with you as part of the booking."
     },
     "pickupReturn": {
@@ -536,7 +536,7 @@
     },
     "oneWay": {
       "heading": "One-way car rental from Casablanca Airport",
-      "paragraph1": "Atlas Drive offers one-way rental options, allowing you to pick up your car at Casablanca Mohammed V Airport and return it at another location, subject to availability and the agreed rental arrangements."
+      "paragraph1": "Kelvo Cars offers one-way rental options, allowing you to pick up your car at Casablanca Mohammed V Airport and return it at another location, subject to availability and the agreed rental arrangements."
     },
     "flightPlanning": {
       "heading": "Planning around your flight",
@@ -562,7 +562,7 @@
     },
     "vehicleTypes": {
       "heading": "Choosing the right rental car",
-      "intro": "Atlas Drive offers both manual and automatic cars, alongside different vehicle types for city driving and longer trips.",
+      "intro": "Kelvo Cars offers both manual and automatic cars, alongside different vehicle types for city driving and longer trips.",
       "items": {
         "economy": {
           "name": "Economy",
@@ -594,7 +594,7 @@
       "items": {
         "1": { "question": "Where is Casablanca Mohammed V Airport?", "answer": "It's Casablanca's main international airport, located southeast of the city center." },
         "2": { "question": "Can I rent a car at Casablanca Mohammed V Airport?", "answer": "You can reserve a car online ahead of your arrival — pickup details are confirmed with you as part of the reservation process." },
-        "3": { "question": "How does airport car rental with Atlas Drive work?", "answer": "Choose your dates, browse available vehicles, and submit a reservation request. Atlas Drive confirms your booking, and pickup details are arranged with you directly." },
+        "3": { "question": "How does airport car rental with Kelvo Cars work?", "answer": "Choose your dates, browse available vehicles, and submit a reservation request. Kelvo Cars confirms your booking, and pickup details are arranged with you directly." },
         "4": { "question": "Can I drive from Mohammed V Airport to Casablanca?", "answer": "Yes — the airport connects fairly directly into the city." },
         "5": { "question": "What car should I choose for an airport arrival?", "answer": "An automatic or economy car suits most arrivals. For longer trips beyond Casablanca, a family car or SUV may be more comfortable." },
         "6": { "question": "What documents do I need to rent a car?", "answer": "A valid driving licence and identification are required. Full details are confirmed as part of your reservation." },
@@ -609,8 +609,8 @@
   },
   "locationMarrakech": {
   "meta": {
-    "title": "Car Rental in Marrakech, Morocco | Atlas Drive",
-    "description": "Rent a car in Marrakech with Atlas Drive and explore the medina, the Atlas Mountains, and beyond. Browse available vehicles and plan your trip."
+    "title": "Car Rental in Marrakech, Morocco | Kelvo Cars",
+    "description": "Rent a car in Marrakech with Kelvo Cars and explore the medina, the mountains, and beyond. Browse available vehicles and plan your trip."
   },
   "breadcrumb": { "home": "Home", "carRental": "Car Rental", "marrakech": "Marrakech" },
   "hero": {
@@ -621,13 +621,13 @@
   },
   "whyRent": {
     "heading": "Why rent a car in Marrakech?",
-    "paragraph1": "Marrakech's medina is best explored on foot, but the city and everything around it — the Atlas Mountains, the desert routes, the coast — opens up considerably with a car.",
+    "paragraph1": "Marrakech's medina is best explored on foot, but the city and everything around it — the mountains, the desert routes, the coast — opens up considerably with a car.",
     "paragraph2": "A rental gives you the freedom to build day trips around your own schedule rather than fixed group tours."
   },
   "howItWorks": {
     "heading": "How car rental works in Marrakech",
     "paragraph1": "Browse the available fleet, choose your pickup and return dates, and submit a reservation request online.",
-    "paragraph2": "Atlas Drive will confirm your reservation before your rental period begins."
+    "paragraph2": "Kelvo Cars will confirm your reservation before your rental period begins."
   },
   "pickupOptions": {
     "heading": "Marrakech pickup options",
@@ -644,8 +644,8 @@
     "paragraph2": "Parking just outside the medina and continuing on foot is the usual approach — plan your pickup and return locations with this in mind."
   },
   "desertTrips": {
-    "heading": "Road trips into the Atlas Mountains and beyond",
-    "paragraph1": "Marrakech is a natural starting point for trips into the Atlas Mountains, toward Ouarzazate, or out to the Agafay desert — routes that can involve long stretches with fewer services.",
+    "heading": "Road trips into the mountains and beyond",
+    "paragraph1": "Marrakech is a natural starting point for trips into the mountains, toward Ouarzazate, or out to the Agafay desert — routes that can involve long stretches with fewer services.",
     "paragraph2": "For these trips, plan fuel stops in advance and allow extra time for mountain roads, which are often slower and more winding than they look on a map."
   },
   "destinations": {
@@ -654,18 +654,18 @@
     "learnMore": "Learn more",
     "items": {
       "essaouira": { "name": "Essaouira", "description": "A relaxed coastal city, a popular day trip from Marrakech." },
-      "atlasMountains": { "name": "Atlas Mountains", "description": "The Ourika Valley and surrounding villages, an easy escape from the city." },
+      "mountains": { "name": "Mountains", "description": "The Ourika Valley and surrounding villages, an easy escape from the city." },
       "ouarzazate": { "name": "Ouarzazate", "description": "The gateway to the desert, over the mountain pass." },
       "casablanca": { "name": "Casablanca", "description": "Morocco's largest city, a longer drive north." }
     }
   },
   "oneWay": {
     "heading": "One-way car rental in Marrakech",
-    "paragraph1": "Atlas Drive offers one-way rental options, allowing you to pick up your car in Marrakech and return it at another location, subject to availability and the agreed rental arrangements."
+    "paragraph1": "Kelvo Cars offers one-way rental options, allowing you to pick up your car in Marrakech and return it at another location, subject to availability and the agreed rental arrangements."
   },
   "vehicleTypes": {
     "heading": "Choosing the right rental car in Marrakech",
-    "intro": "Atlas Drive offers both manual and automatic cars. The right vehicle depends on your itinerary, passengers and the type of driving you plan to do.",
+    "intro": "Kelvo Cars offers both manual and automatic cars. The right vehicle depends on your itinerary, passengers and the type of driving you plan to do.",
     "items": {
       "economy": {
         "name": "Economy",
@@ -695,11 +695,11 @@
   "faq": {
     "heading": "Frequently asked questions",
     "items": {
-      "1": { "question": "Where can I rent a car in Marrakech?", "answer": "Browse the Atlas Drive fleet online, choose your dates and pickup preferences, and submit a reservation request." },
+      "1": { "question": "Where can I rent a car in Marrakech?", "answer": "Browse the Kelvo Cars fleet online, choose your dates and pickup preferences, and submit a reservation request." },
       "2": { "question": "Can I drive inside the Marrakech medina?", "answer": "The medina's old town is largely car-free — park just outside and continue on foot for the best experience." },
       "3": { "question": "Can I rent a car near Marrakech Menara Airport?", "answer": "Yes — see our dedicated Marrakech Menara Airport guide for arrival-specific details." },
       "4": { "question": "What type of car is best for Marrakech?", "answer": "An economy or automatic car suits city driving. For mountain or desert routes, an SUV may be more comfortable." },
-      "5": { "question": "Can I drive from Marrakech to the desert or the coast?", "answer": "Yes — Marrakech is a common starting point for trips toward the Atlas Mountains, Ouarzazate, and Essaouira." },
+      "5": { "question": "Can I drive from Marrakech to the desert or the coast?", "answer": "Yes — Marrakech is a common starting point for trips toward the mountains, Ouarzazate, and Essaouira." },
       "6": { "question": "What documents do I need to rent a car in Marrakech?", "answer": "A valid driving licence and identification are required. Full details are confirmed as part of your reservation." }
     }
   },
@@ -711,8 +711,8 @@
   },
   "locationMarrakechAirport": {
     "meta": {
-      "title": "Car Rental at Marrakech Menara Airport | Atlas Drive",
-      "description": "Rent a car at Marrakech Menara Airport with Atlas Drive. Browse available vehicles, plan your pickup and explore Marrakech and beyond."
+      "title": "Car Rental at Marrakech Menara Airport | Kelvo Cars",
+      "description": "Rent a car at Marrakech Menara Airport with Kelvo Cars. Browse available vehicles, plan your pickup and explore Marrakech and beyond."
     },
     "breadcrumb": { "home": "Home", "carRental": "Car Rental", "airport": "Marrakech Menara Airport" },
     "hero": {
@@ -734,11 +734,11 @@
       "exploreLinkLabel": "Marrakech car rental guide"
     },
     "howItWorks": {
-      "heading": "How airport car rental works with Atlas Drive",
+      "heading": "How airport car rental works with Kelvo Cars",
       "step1": "Choose your pickup and return dates around your flight schedule.",
       "step2": "Browse the available vehicles for those dates.",
       "step3": "Submit your reservation request online.",
-      "step4": "Atlas Drive confirms your reservation.",
+      "step4": "Kelvo Cars confirms your reservation.",
       "step5": "Pickup and return details are confirmed with you as part of the booking."
     },
     "pickupReturn": {
@@ -763,17 +763,17 @@
       "items": {
         "marrakech": { "name": "Marrakech", "description": "The medina and the new city, a short drive from the airport." },
         "essaouira": { "name": "Essaouira", "description": "A relaxed coastal city, a popular day trip." },
-        "atlasMountains": { "name": "Atlas Mountains", "description": "The Ourika Valley and surrounding villages." },
+        "mountains": { "name": "Mountains", "description": "The Ourika Valley and surrounding villages." },
         "casablanca": { "name": "Casablanca", "description": "Morocco's largest city, a longer drive north." }
       }
     },
     "oneWay": {
       "heading": "One-way car rental from Marrakech Menara Airport",
-      "paragraph1": "Atlas Drive offers one-way rental options, allowing you to pick up your car at Marrakech Menara Airport and return it at another location, subject to availability and the agreed rental arrangements."
+      "paragraph1": "Kelvo Cars offers one-way rental options, allowing you to pick up your car at Marrakech Menara Airport and return it at another location, subject to availability and the agreed rental arrangements."
     },
     "vehicleTypes": {
       "heading": "Choosing the right rental car",
-      "intro": "Atlas Drive offers both manual and automatic cars. The right vehicle depends on where you're headed after landing.",
+      "intro": "Kelvo Cars offers both manual and automatic cars. The right vehicle depends on where you're headed after landing.",
       "items": {
         "economy": {
           "name": "Economy",
@@ -805,8 +805,8 @@
       "items": {
         "1": { "question": "Where is Marrakech Menara Airport?", "answer": "It's Marrakech's main airport, located close to the city." },
         "2": { "question": "Can I rent a car at Marrakech Menara Airport?", "answer": "You can reserve a car online ahead of your arrival — pickup details are confirmed as part of the reservation process." },
-        "3": { "question": "How does airport car rental with Atlas Drive work?", "answer": "Choose your dates, browse available vehicles, and submit a reservation request. Atlas Drive confirms your booking and arranges pickup details directly with you." },
-        "4": { "question": "Can I drive from the airport straight to the Atlas Mountains or the desert?", "answer": "Yes — many travelers continue straight on from the airport, though it's worth planning your route and stops in advance." },
+        "3": { "question": "How does airport car rental with Kelvo Cars work?", "answer": "Choose your dates, browse available vehicles, and submit a reservation request. Kelvo Cars confirms your booking and arranges pickup details directly with you." },
+        "4": { "question": "Can I drive from the airport straight to the mountains or the desert?", "answer": "Yes — many travelers continue straight on from the airport, though it's worth planning your route and stops in advance." },
         "5": { "question": "What car should I choose for an airport arrival in Marrakech?", "answer": "An automatic or economy car suits most arrivals. For mountain or desert routes, an SUV may be more comfortable." },
         "6": { "question": "What documents do I need to rent a car?", "answer": "A valid driving licence and identification are required. Full details are confirmed as part of your reservation." },
         "7": { "question": "Can I return my rental around my departure date?", "answer": "Yes — plan your return date and time around your departure, and confirm the details as part of your booking." }
@@ -820,8 +820,8 @@
   },
   "locationEconomy": {
     "meta": {
-      "title": "Economy Car Rental in Morocco | Atlas Drive",
-      "description": "Rent an economy car in Morocco with Atlas Drive. Browse available economy vehicles and choose a practical car for city trips and exploring Morocco."
+      "title": "Economy Car Rental in Morocco | Kelvo Cars",
+      "description": "Rent an economy car in Morocco with Kelvo Cars. Browse available economy vehicles and choose a practical car for city trips and exploring Morocco."
     },
     "breadcrumb": { "home": "Home", "carRental": "Car Rental", "economy": "Economy Cars" },
     "hero": {
@@ -836,7 +836,7 @@
     },
     "availableCars": {
       "heading": "Available economy cars",
-      "intro": "These are real vehicles from the current Atlas Drive fleet — pricing and specifications shown here match what you'll see when you continue to booking.",
+      "intro": "These are real vehicles from the current Kelvo Cars fleet — pricing and specifications shown here match what you'll see when you continue to booking.",
       "empty": "No economy cars are currently listed. Check back soon, or browse the full fleet for other available options.",
       "browseAllLink": "Browse all economy cars"
     },
@@ -888,22 +888,22 @@
   },
   "about": {
     "meta": {
-      "title": "About Atlas Drive Morocco | Car Rental in Morocco",
-      "description": "Atlas Drive Morocco offers car rental across Morocco through a simple online reservation process. Learn how it works and browse our fleet."
+      "title": "About Kelvo Cars | Car Rental in Morocco",
+      "description": "Kelvo Cars offers car rental across Morocco through a simple online reservation process. Learn how it works and browse our fleet."
     },
     "hero": {
-      "title": "About Atlas Drive Morocco",
-      "description": "Atlas Drive Morocco provides car rental across Morocco through its website — choose a location and dates, browse available vehicles, and submit a reservation request online.",
+      "title": "About Kelvo Cars",
+      "description": "Kelvo Cars provides car rental across Morocco through its website — choose a location and dates, browse available vehicles, and submit a reservation request online.",
       "cta": "Browse Our Cars"
     },
     "whoWeAre": {
       "heading": "Who we are",
-      "paragraph1": "Atlas Drive Morocco launched in 2026 as an online car-rental service serving customers across Morocco.",
+      "paragraph1": "Kelvo Cars launched in 2026 as an online car-rental service serving customers across Morocco.",
       "paragraph2": "Our goal is to make renting a car simple and easy to understand — customers can browse available vehicles and submit a rental request directly through the website."
     },
     "whatWeOffer": {
       "heading": "What we offer",
-      "paragraph1": "Atlas Drive Morocco offers car rental across several vehicle categories, with transparent daily pricing and clear vehicle information for every listing.",
+      "paragraph1": "Kelvo Cars offers car rental across several vehicle categories, with transparent daily pricing and clear vehicle information for every listing.",
       "categories": { "economy": "Economy", "compact": "Compact", "suv": "SUV", "luxury": "Luxury" },
       "fleetLink": "Browse the full fleet"
     },
@@ -914,10 +914,10 @@
       "step3": "Browse available vehicles.",
       "step4": "Submit a reservation request.",
       "step5": "Your request enters pending status while it's reviewed.",
-      "step6": "Atlas Drive processes your request and contacts you through WhatsApp."
+      "step6": "Kelvo Cars processes your request and contacts you through WhatsApp."
     },
-    "whyAtlasDrive": {
-      "heading": "Why Atlas Drive Morocco",
+    "whyKelvoCars": {
+      "heading": "Why Kelvo Cars",
       "items": {
         "reservation": "A simple, straightforward reservation request process",
         "transparent": "Transparent vehicle information and daily pricing",
@@ -929,7 +929,7 @@
     },
     "pickupExperience": {
       "heading": "The pickup experience",
-      "paragraph1": "Once your reservation request is processed, Atlas Drive meets you at your selected pickup location — the necessary paperwork is checked, payment is handled, and the vehicle keys are handed over directly."
+      "paragraph1": "Once your reservation request is processed, Kelvo Cars meets you at your selected pickup location — the necessary paperwork is checked, payment is handled, and the vehicle keys are handed over directly."
     },
     "contact": {
       "heading": "Ready to find your rental car?",
@@ -940,19 +940,19 @@
   },
   "locationHub": {
     "meta": {
-      "title": "Car Rental in Morocco | Atlas Drive Morocco",
-      "description": "Atlas Drive Morocco offers car rental across Morocco. Browse locations and vehicle categories, choose your dates, and submit a reservation request online."
+      "title": "Car Rental in Morocco | Kelvo Cars",
+      "description": "Kelvo Cars offers car rental across Morocco. Browse locations and vehicle categories, choose your dates, and submit a reservation request online."
     },
     "breadcrumb": { "home": "Home", "carRental": "Car Rental in Morocco" },
     "hero": {
       "title": "Car Rental in Morocco",
-      "description": "Atlas Drive Morocco offers an online way to browse vehicles, choose a pickup location and dates, and submit a reservation request.",
+      "description": "Kelvo Cars offers an online way to browse vehicles, choose a pickup location and dates, and submit a reservation request.",
       "cta": "Browse Available Cars"
     },
     "overview": {
       "heading": "Car rental in Morocco",
-      "paragraph1": "Atlas Drive Morocco serves customers across Morocco. You can browse available vehicles, choose a pickup location and your rental dates, and submit a reservation request directly online.",
-      "paragraph2": "Once submitted, your request enters a pending status while Atlas Drive processes it."
+      "paragraph1": "Kelvo Cars serves customers across Morocco. You can browse available vehicles, choose a pickup location and your rental dates, and submit a reservation request directly online.",
+      "paragraph2": "Once submitted, your request enters a pending status while Kelvo Cars processes it."
     },
     "locationsSection": {
       "heading": "Browse car rental locations",
@@ -960,13 +960,13 @@
       "items": {
         "casablanca": { "name": "Casablanca", "description": "Morocco's largest city and economic capital.", "link": "Car Rental in Casablanca" },
         "casablancaAirport": { "name": "Casablanca Mohammed V Airport", "description": "Pick up a car around your arrival at Casablanca's international airport.", "link": "Car Rental at Casablanca Mohammed V Airport" },
-        "marrakech": { "name": "Marrakech", "description": "Explore the medina, the Atlas Mountains, and beyond.", "link": "Car Rental in Marrakech" },
+        "marrakech": { "name": "Marrakech", "description": "Explore the medina, the mountains, and beyond.", "link": "Car Rental in Marrakech" },
         "marrakechAirport": { "name": "Marrakech Menara Airport", "description": "Pick up a car around your arrival at Marrakech's airport.", "link": "Car Rental at Marrakech Menara Airport" }
       }
     },
     "categories": {
       "heading": "Browse vehicle categories",
-      "paragraph1": "The Atlas Drive Morocco fleet spans several vehicle categories, suited to different kinds of trips.",
+      "paragraph1": "The Kelvo Cars fleet spans several vehicle categories, suited to different kinds of trips.",
       "items": { "economy": "Economy", "compact": "Compact", "suv": "SUV", "luxury": "Luxury" },
       "economyLink": "Economy Car Rental in Morocco"
     },
@@ -977,10 +977,10 @@
       "step3": "Browse available vehicles.",
       "step4": "Submit a reservation request.",
       "step5": "Your request enters pending status while it's reviewed.",
-      "step6": "Atlas Drive processes your request and contacts you through WhatsApp."
+      "step6": "Kelvo Cars processes your request and contacts you through WhatsApp."
     },
-    "whyAtlasDrive": {
-      "heading": "Why Atlas Drive Morocco",
+    "whyKelvoCars": {
+      "heading": "Why Kelvo Cars",
       "items": {
         "reservation": "Simple online reservation requests",
         "transparent": "Transparent vehicle information",
@@ -992,7 +992,7 @@
     },
     "availability": {
       "heading": "Availability",
-      "paragraph1": "The locations and vehicles shown reflect the current Atlas Drive Morocco fleet and depend on the dates you choose — availability can change as reservations are made."
+      "paragraph1": "The locations and vehicles shown reflect the current Kelvo Cars fleet and depend on the dates you choose — availability can change as reservations are made."
     },
     "cta": {
       "heading": "Ready to find your rental car?",

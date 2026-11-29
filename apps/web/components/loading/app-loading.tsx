@@ -118,7 +118,7 @@ function Road({ className }: { className?: string }) {
 }
 
 interface AppLoadingProps {
-  /** Brand title. Defaults to "Atlas Drive" — pass a translated value if you localize the name itself. */
+  /** Brand title. Defaults to "Kelvo Cars" — pass a translated value if you localize the name itself. */
   title?: string;
   /** Status line under the title. Pass a translated string from the call site (see app/loading.tsx). */
   message?: string;
@@ -126,7 +126,7 @@ interface AppLoadingProps {
 }
 
 export function AppLoading({
-  title = "Atlas Drive",
+  title = "Kelvo Cars",
   message = "Getting your ride ready…",
   className,
 }: AppLoadingProps) {
@@ -146,7 +146,7 @@ export function AppLoading({
       <p className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
         {restOfTitle && <Image 
                     src="/images/logo.png"
-                    alt="atlas drive"
+                    alt="Kelvo Cars"
                     width={200}
                     height={100}
                   />}

@@ -2,7 +2,7 @@ import { Navbar } from "@/components/layouts/navbar";
 import { Hero } from "@/components/home/hero";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { FeaturedCars } from "@/components/home/featured-cars";
-import { WhyAtlasDrive } from "@/components/home/why-atlas-drive";
+import { WhyKelvoCars } from "@/components/home/why-kelvo-cars";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { FinalCta } from "@/components/home/final-cta";
 import { getTranslations } from "next-intl/server";
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
         url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Atlas Drive — Car rental in Morocco",
+        alt: "Kelvo Cars — Car rental in Morocco",
       }],
     },
   };
@@ -98,7 +98,7 @@ export default async function HomePage({
         <TrustStrip />
         <MoroccoLocations locale={locale} />
         <FeaturedCars />
-        <WhyAtlasDrive />
+        <WhyKelvoCars />
         <HowItWorks />
         <LocationFaq heading={tFaq("heading")} items={faqItems} />
         <FinalCta />

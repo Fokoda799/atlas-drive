@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { BASE_CURRENCY, type CurrencyContextData } from "@/lib/currency";
 
-const CACHE_KEY = "atlas-drive-currency";
+const CACHE_KEY = "kelvo-cars-currency";
 const CACHE_TTL = 12 * 60 * 60 * 1000;
 const fallback: CurrencyContextData = { country: "MA", currency: BASE_CURRENCY, rate: 1 };
 const CurrencyContext = createContext<CurrencyContextData>(fallback);

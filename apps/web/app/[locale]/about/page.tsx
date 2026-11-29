@@ -95,12 +95,12 @@ export default async function AboutPage({ params }: PageProps) {
 
         <MoroccoLocations locale={locale} />
 
-        <LocationSection heading={t("whyAtlasDrive.heading")} tone="muted">
+        <LocationSection heading={t("whyKelvoCars.heading")} tone="muted">
             <ul className="space-y-2">
             {strengths.map((key) => (
                 <li key={key} className="flex items-start gap-2">
                 <span aria-hidden="true" className="mt-1 text-primary">•</span>
-                <span>{t(`whyAtlasDrive.items.${key}`)}</span>
+                <span>{t(`whyKelvoCars.items.${key}`)}</span>
                 </li>
             ))}
             </ul>

@@ -1,8 +1,8 @@
 {
   "SEO": {
     "home": {
-      "title": "Location de voiture au Maroc | Atlas Drive",
-      "description": "Louez une voiture au Maroc avec Atlas Drive. Découvrez nos véhicules, choisissez vos dates et envoyez votre demande de réservation en ligne."
+      "title": "Location de voiture au Maroc | Kelvo Cars",
+      "description": "Louez une voiture au Maroc avec Kelvo Cars. Découvrez nos véhicules, choisissez vos dates et envoyez votre demande de réservation en ligne."
     }
   },
   "nav": {
@@ -16,8 +16,8 @@
     "languageSelectorLabel": "Choisir la langue"
   },
   "hero": {
-    "title": "Location de voiture au Maroc avec Atlas Drive",
-    "description": "Découvrez les options de location de voiture Atlas Drive au Maroc. Choisissez votre lieu de prise en charge et vos dates pour voir les véhicules disponibles pour votre trajet.",
+    "title": "Location de voiture au Maroc avec Kelvo Cars",
+    "description": "Découvrez les options de location de voiture Kelvo Cars au Maroc. Choisissez votre lieu de prise en charge et vos dates pour voir les véhicules disponibles pour votre trajet.",
     "browseCars": "Parcourir nos voitures",
     "locationPlaceholder": "Entrez une ville ou un aéroport",
     "pickupLocationLabel": "Lieu de prise en charge",
@@ -55,8 +55,8 @@
     "label": "Notre flotte",
     "viewAll": "Voir toutes les voitures"
   },
-  "whyAtlasDrive": {
-    "title": "Pourquoi choisir Atlas Drive ?",
+  "whyKelvoCars": {
+    "title": "Pourquoi choisir Kelvo Cars ?",
     "features": {
       "flexible": {
         "title": "Emplacements flexibles",
@@ -101,11 +101,11 @@
   "moroccoLocations": {
     "label": "Location de voiture au Maroc",
     "heading": "Lieux de location de voiture au Maroc",
-    "intro": "Découvrez les pages existantes d'Atlas Drive consacrées à la location de voiture dans ces lieux et catégories de véhicules au Maroc.",
+    "intro": "Découvrez les pages existantes de Kelvo Cars consacrées à la location de voiture dans ces lieux et catégories de véhicules au Maroc.",
     "items": {
       "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc et sa capitale économique.", "link": "Location de voiture à Casablanca" },
       "casablancaAirport": { "name": "Aéroport Mohammed V de Casablanca", "description": "Découvrez les informations de location de voiture pour l'aéroport international de Casablanca.", "link": "Location de voiture à l'aéroport Mohammed V de Casablanca" },
-      "marrakech": { "name": "Marrakech", "description": "Explorez la médina, l'Atlas et au-delà.", "link": "Location de voiture à Marrakech" },
+      "marrakech": { "name": "Marrakech", "description": "Explorez la médina, les montagnes et au-delà.", "link": "Location de voiture à Marrakech" },
       "marrakechAirport": { "name": "Aéroport de Marrakech Ménara", "description": "Découvrez les informations de location de voiture pour l'aéroport de Marrakech.", "link": "Location de voiture à l'aéroport de Marrakech Ménara" },
       "economy": { "name": "Voitures économiques", "description": "Découvrez les options de location de voitures économiques pour vos trajets au Maroc.", "link": "Location de voiture économique au Maroc" }
     }
@@ -113,11 +113,11 @@
   "homeFaq": {
     "heading": "Questions fréquentes",
     "items": {
-      "1": { "question": "Comment demander une location de voiture ?", "answer": "Parcourez la flotte Atlas Drive en ligne, choisissez vos dates de prise en charge et de retour, et envoyez une demande de réservation." },
-      "2": { "question": "Que se passe-t-il après l'envoi d'une demande de réservation ?", "answer": "Votre demande est enregistrée avec un numéro de référence. L'application affiche son statut comme en attente ou en liste d'attente ; contactez Atlas Drive pour les détails de confirmation." },
+      "1": { "question": "Comment demander une location de voiture ?", "answer": "Parcourez la flotte Kelvo Cars en ligne, choisissez vos dates de prise en charge et de retour, et envoyez une demande de réservation." },
+      "2": { "question": "Que se passe-t-il après l'envoi d'une demande de réservation ?", "answer": "Votre demande est enregistrée avec un numéro de référence. L'application affiche son statut comme en attente ou en liste d'attente ; contactez Kelvo Cars pour les détails de confirmation." },
       "3": { "question": "Quels lieux de prise en charge sont disponibles ?", "answer": "Le formulaire de réservation permet de sélectionner parmi les lieux de prise en charge affichés. Consultez les pages consacrées à Casablanca, Marrakech et aux aéroports ci-dessus." },
       "4": { "question": "Quelles informations dois-je fournir pour envoyer une demande de réservation ?", "answer": "Le formulaire demande votre nom et votre numéro de téléphone. L'e-mail, l'adresse de prise en charge et les notes sont facultatifs." },
-      "5": { "question": "Puis-je consulter les options de location de voitures économiques ?", "answer": "Oui. Atlas Drive propose une page de location de voitures économiques ; les véhicules affichés pour une demande dépendent de la flotte actuelle et des dates sélectionnées." }
+      "5": { "question": "Puis-je consulter les options de location de voitures économiques ?", "answer": "Oui. Kelvo Cars propose une page de location de voitures économiques ; les véhicules affichés pour une demande dépendent de la flotte actuelle et des dates sélectionnées." }
     }
   },
   "errors": {
@@ -130,12 +130,12 @@
   },
   "cars": {
     "meta": {
-      "title": "Flotte de véhicules de location au Maroc | Atlas Drive",
-      "description": "Louez une voiture au Maroc avec Atlas Drive. Parcourez notre flotte, choisissez vos dates et demandez votre location en ligne."
+      "title": "Flotte de véhicules de location au Maroc | Kelvo Cars",
+      "description": "Louez une voiture au Maroc avec Kelvo Cars. Parcourez notre flotte, choisissez vos dates et demandez votre location en ligne."
     },
     "title": "Nos voitures",
     "loading": "Chargement des voitures...",
-    "description": "Découvrez la flotte Atlas Drive et trouvez la voiture qui convient à votre voyage.",
+    "description": "Découvrez la flotte Kelvo Cars et trouvez la voiture qui convient à votre voyage.",
     "searchSummary": {
       "pickupCity": "Lieu de prise en charge",
       "pickup": "Prise en charge",
@@ -332,7 +332,7 @@
       "email": "E-mail",
       "pricePerDay": "Prix par jour",
       "total": "Total estimé",
-      "disclaimer": "Ceci est une demande de réservation. Votre réservation n'est pas confirmée tant qu'Atlas Drive ne l'a pas validée.",
+      "disclaimer": "Ceci est une demande de réservation. Votre réservation n'est pas confirmée tant qu'Kelvo Cars ne l'a pas validée.",
       "back": "Retour",
       "submit": "Demander la réservation",
       "submitting": "Envoi de la demande..."
@@ -372,7 +372,7 @@
     "secureCheckout": "Paiement sécurisé",
     "terms": "Conditions générales",
     "privacy": "Politique de confidentialité",
-    "copyright": "© {year} Atlas Drive. All rights reserved."
+    "copyright": "© {year} Kelvo Cars. All rights reserved."
   },
   "footer": {
     "description": "Location de voitures partout au Maroc.",
@@ -402,12 +402,12 @@
     "legal": "Informations légales",
     "terms": "Conditions générales",
     "privacy": "Politique de confidentialité",
-    "copyright": "Atlas Drive. Tous droits réservés."
+    "copyright": "Kelvo Cars. Tous droits réservés."
   },
   "locationCasablanca": {
     "meta": {
-      "title": "Location de voiture à Casablanca | Atlas Drive",
-      "description": "Louez une voiture à Casablanca avec Atlas Drive. Découvrez Casablanca et explorez le Maroc avec un véhicule adapté à votre séjour."
+      "title": "Location de voiture à Casablanca | Kelvo Cars",
+      "description": "Louez une voiture à Casablanca avec Kelvo Cars. Découvrez Casablanca et explorez le Maroc avec un véhicule adapté à votre séjour."
     },
     "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "casablanca": "Casablanca" },
     "hero": {
@@ -424,11 +424,11 @@
     "howItWorks": {
       "heading": "Comment fonctionne la location de voiture à Casablanca",
       "paragraph1": "Parcourez la flotte disponible, choisissez vos dates de départ et de retour, et envoyez une demande de réservation en ligne.",
-      "paragraph2": "Atlas Drive confirme votre réservation avant le début de votre location."
+      "paragraph2": "Kelvo Cars confirme votre réservation avant le début de votre location."
     },
     "pickupOptions": {
       "heading": "Options de prise en charge à Casablanca",
-      "paragraph1": "Atlas Drive peut organiser la livraison de votre voiture à votre hôtel ou à votre domicile à Casablanca, vous offrant ainsi la possibilité de recevoir le véhicule à l'endroit le plus pratique pour votre voyage."
+      "paragraph1": "Kelvo Cars peut organiser la livraison de votre voiture à votre hôtel ou à votre domicile à Casablanca, vous offrant ainsi la possibilité de recevoir le véhicule à l'endroit le plus pratique pour votre voyage."
     },
     "airport": {
       "heading": "Aéroport Mohammed V de Casablanca",
@@ -459,7 +459,7 @@
     },
     "vehicleTypes": {
       "heading": "Choisir la voiture de location idéale",
-      "intro": "Atlas Drive propose des voitures manuelles et automatiques, ainsi que différents types de véhicules adaptés à la conduite en ville et aux longs trajets.",
+      "intro": "Kelvo Cars propose des voitures manuelles et automatiques, ainsi que différents types de véhicules adaptés à la conduite en ville et aux longs trajets.",
 
       "items": {
         "economy": {
@@ -484,7 +484,7 @@
     },
     "oneWay": {
       "heading": "Location de voiture en aller simple depuis Casablanca",
-      "paragraph1": "Atlas Drive propose des options de location en aller simple, vous permettant de récupérer votre voiture dans un lieu et de la restituer dans un autre, sous réserve de disponibilité et des modalités convenues pour la location."
+      "paragraph1": "Kelvo Cars propose des options de location en aller simple, vous permettant de récupérer votre voiture dans un lieu et de la restituer dans un autre, sous réserve de disponibilité et des modalités convenues pour la location."
     },
     "requirements": {
       "heading": "Conditions de location",
@@ -494,7 +494,7 @@
     "faq": {
       "heading": "Questions fréquentes",
       "items": {
-        "1": { "question": "Où puis-je louer une voiture à Casablanca ?", "answer": "Parcourez la flotte Atlas Drive en ligne, choisissez vos dates et vos préférences de prise en charge, puis envoyez une demande de réservation." },
+        "1": { "question": "Où puis-je louer une voiture à Casablanca ?", "answer": "Parcourez la flotte Kelvo Cars en ligne, choisissez vos dates et vos préférences de prise en charge, puis envoyez une demande de réservation." },
         "2": { "question": "Puis-je louer une voiture près de l'aéroport Mohammed V de Casablanca ?", "answer": "Vous pouvez organiser une prise en charge autour de votre arrivée dans le cadre de votre réservation — les détails sont confirmés directement avec vous." },
         "3": { "question": "Est-il difficile de conduire à Casablanca ?", "answer": "Le centre peut être animé aux heures de pointe, mais la conduite reste gérable, surtout avec une voiture automatique si vous n'avez pas l'habitude de la circulation urbaine." },
         "4": { "question": "Quel type de voiture est le mieux adapté à Casablanca ?", "answer": "Une voiture économique ou automatique convient à la plupart des trajets en ville. Pour les trajets plus longs, une voiture familiale ou un SUV peut être plus confortable." },
@@ -502,7 +502,7 @@
         "6": { "question": "Quels documents faut-il pour louer une voiture à Casablanca ?", "answer": "Un permis de conduire valide et une pièce d'identité sont nécessaires. Les détails complets sont confirmés lors de la réservation." },
         "7": {
           "question": "Puis-je récupérer la voiture dans un lieu et la restituer dans un autre ?",
-          "answer": "Oui. Atlas Drive propose des options de location en aller simple, sous réserve de disponibilité et des modalités convenues pour la location."
+          "answer": "Oui. Kelvo Cars propose des options de location en aller simple, sous réserve de disponibilité et des modalités convenues pour la location."
         }
       }
     },
@@ -514,8 +514,8 @@
   },
   "locationCasablancaAirport": {
     "meta": {
-      "title": "Location de voiture à l'aéroport Mohammed V de Casablanca | Atlas Drive",
-      "description": "Louez une voiture à l'aéroport Mohammed V de Casablanca avec Atlas Drive. Parcourez les véhicules disponibles, organisez votre prise en charge et explorez Casablanca et le Maroc en voiture."
+      "title": "Location de voiture à l'aéroport Mohammed V de Casablanca | Kelvo Cars",
+      "description": "Louez une voiture à l'aéroport Mohammed V de Casablanca avec Kelvo Cars. Parcourez les véhicules disponibles, organisez votre prise en charge et explorez Casablanca et le Maroc en voiture."
     },
     "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "airport": "Aéroport Mohammed V de Casablanca" },
     "hero": {
@@ -537,11 +537,11 @@
       "exploreLinkLabel": "guide de location de voiture à Casablanca"
     },
     "howItWorks": {
-      "heading": "Comment fonctionne la location à l'aéroport avec Atlas Drive",
+      "heading": "Comment fonctionne la location à l'aéroport avec Kelvo Cars",
       "step1": "Choisissez vos dates de prise en charge et de retour selon votre vol.",
       "step2": "Parcourez les véhicules disponibles pour ces dates.",
       "step3": "Envoyez votre demande de réservation en ligne.",
-      "step4": "Atlas Drive confirme votre réservation.",
+      "step4": "Kelvo Cars confirme votre réservation.",
       "step5": "Les détails de prise en charge et de retour sont confirmés avec vous dans le cadre de la réservation."
     },
     "pickupReturn": {
@@ -551,7 +551,7 @@
     },
     "oneWay": {
       "heading": "Location de voiture en aller simple depuis l'aéroport de Casablanca",
-      "paragraph1": "Atlas Drive propose des options de location en aller simple, vous permettant de récupérer votre voiture à l'aéroport Mohammed V de Casablanca et de la restituer dans un autre lieu, sous réserve de disponibilité et des modalités convenues pour la location."
+      "paragraph1": "Kelvo Cars propose des options de location en aller simple, vous permettant de récupérer votre voiture à l'aéroport Mohammed V de Casablanca et de la restituer dans un autre lieu, sous réserve de disponibilité et des modalités convenues pour la location."
     },
     "flightPlanning": {
       "heading": "Organiser votre location autour de votre vol",
@@ -577,7 +577,7 @@
     },
     "vehicleTypes": {
       "heading": "Choisir la voiture de location adaptée",
-      "intro": "Atlas Drive propose des voitures à boîte manuelle et automatique, ainsi que différents types de véhicules pour la conduite en ville et les longs trajets.",
+      "intro": "Kelvo Cars propose des voitures à boîte manuelle et automatique, ainsi que différents types de véhicules pour la conduite en ville et les longs trajets.",
       "items": {
         "economy": {
           "name": "Économique",
@@ -609,7 +609,7 @@
       "items": {
         "1": { "question": "Où se trouve l'aéroport Mohammed V de Casablanca ?", "answer": "C'est le principal aéroport international de Casablanca, situé au sud-est du centre-ville." },
         "2": { "question": "Puis-je louer une voiture à l'aéroport Mohammed V de Casablanca ?", "answer": "Vous pouvez réserver une voiture en ligne avant votre arrivée — les détails de prise en charge sont confirmés avec vous dans le cadre de la réservation." },
-        "3": { "question": "Comment fonctionne la location à l'aéroport avec Atlas Drive ?", "answer": "Choisissez vos dates, parcourez les véhicules disponibles et envoyez une demande de réservation. Atlas Drive confirme votre réservation, et les détails de prise en charge sont organisés directement avec vous." },
+        "3": { "question": "Comment fonctionne la location à l'aéroport avec Kelvo Cars ?", "answer": "Choisissez vos dates, parcourez les véhicules disponibles et envoyez une demande de réservation. Kelvo Cars confirme votre réservation, et les détails de prise en charge sont organisés directement avec vous." },
         "4": { "question": "Puis-je conduire de l'aéroport Mohammed V à Casablanca ?", "answer": "Oui — l'aéroport rejoint assez directement le centre-ville." },
         "5": { "question": "Quelle voiture choisir pour une arrivée à l'aéroport ?", "answer": "Une voiture automatique ou économique convient à la plupart des arrivées. Pour des trajets plus longs au-delà de Casablanca, une voiture familiale ou un SUV peut être plus confortable." },
         "6": { "question": "Quels documents faut-il pour louer une voiture ?", "answer": "Un permis de conduire valide et une pièce d'identité sont nécessaires. Les détails complets sont confirmés lors de la réservation." },
@@ -624,8 +624,8 @@
   },
   "locationMarrakech": {
     "meta": {
-      "title": "Location de voiture à Marrakech | Atlas Drive",
-      "description": "Louez une voiture à Marrakech avec Atlas Drive et explorez la médina, l'Atlas et au-delà. Parcourez les véhicules disponibles et planifiez votre séjour."
+      "title": "Location de voiture à Marrakech | Kelvo Cars",
+      "description": "Louez une voiture à Marrakech avec Kelvo Cars et explorez la médina, les montagnes et au-delà. Parcourez les véhicules disponibles et planifiez votre séjour."
     },
     "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "marrakech": "Marrakech" },
     "hero": {
@@ -636,13 +636,13 @@
     },
     "whyRent": {
       "heading": "Pourquoi louer une voiture à Marrakech ?",
-      "paragraph1": "La médina de Marrakech se découvre surtout à pied, mais la ville et ses environs — l'Atlas, les routes du désert, la côte — s'ouvrent bien davantage avec une voiture.",
+      "paragraph1": "La médina de Marrakech se découvre surtout à pied, mais la ville et ses environs — les montagnes, les routes du désert, la côte — s'ouvrent bien davantage avec une voiture.",
       "paragraph2": "Une location vous permet d'organiser vos excursions selon votre propre rythme plutôt que selon des circuits de groupe fixes."
     },
     "howItWorks": {
       "heading": "Comment fonctionne la location de voiture à Marrakech",
       "paragraph1": "Parcourez la flotte disponible, choisissez vos dates de départ et de retour, et envoyez une demande de réservation en ligne.",
-      "paragraph2": "Atlas Drive confirme votre réservation avant le début de votre location."
+      "paragraph2": "Kelvo Cars confirme votre réservation avant le début de votre location."
     },
     "pickupOptions": {
       "heading": "Options de prise en charge à Marrakech",
@@ -659,8 +659,8 @@
       "paragraph2": "Se garer juste à l'extérieur de la médina et continuer à pied est l'approche habituelle — pensez-y en planifiant vos lieux de prise en charge et de retour."
     },
     "desertTrips": {
-      "heading": "Excursions vers l'Atlas et au-delà",
-      "paragraph1": "Marrakech est un point de départ naturel pour des excursions vers l'Atlas, vers Ouarzazate, ou vers le désert d'Agafay — des trajets qui peuvent comporter de longues portions avec peu de services.",
+      "heading": "Excursions vers les montagnes et au-delà",
+      "paragraph1": "Marrakech est un point de départ naturel pour des excursions vers les montagnes, vers Ouarzazate, ou vers le désert d'Agafay — des trajets qui peuvent comporter de longues portions avec peu de services.",
       "paragraph2": "Pour ces trajets, prévoyez vos arrêts essence à l'avance et accordez-vous du temps supplémentaire sur les routes de montagne, souvent plus sinueuses et plus lentes qu'elles ne paraissent sur une carte."
     },
     "destinations": {
@@ -669,18 +669,18 @@
       "learnMore": "En savoir plus",
       "items": {
         "essaouira": { "name": "Essaouira", "description": "Une ville côtière paisible, excursion d'une journée populaire depuis Marrakech." },
-        "atlasMountains": { "name": "Atlas", "description": "La vallée de l'Ourika et ses villages environnants, une escapade facile." },
+        "mountains": { "name": "Montagnes", "description": "La vallée de l'Ourika et ses villages environnants, une escapade facile." },
         "ouarzazate": { "name": "Ouarzazate", "description": "La porte du désert, au-delà du col de montagne." },
         "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc, un trajet plus long vers le nord." }
       }
     },
     "oneWay": {
       "heading": "Location de voiture en aller simple à Marrakech",
-      "paragraph1": "Atlas Drive propose des locations en aller simple, vous permettant de récupérer votre voiture à Marrakech et de la restituer dans un autre lieu, sous réserve de disponibilité et des conditions convenues pour la location."
+      "paragraph1": "Kelvo Cars propose des locations en aller simple, vous permettant de récupérer votre voiture à Marrakech et de la restituer dans un autre lieu, sous réserve de disponibilité et des conditions convenues pour la location."
     },
     "vehicleTypes": {
       "heading": "Choisir la bonne voiture de location à Marrakech",
-      "intro": "Atlas Drive propose des voitures avec boîte manuelle et automatique. Le véhicule adapté dépend de votre itinéraire, du nombre de passagers et du type de trajet prévu.",
+      "intro": "Kelvo Cars propose des voitures avec boîte manuelle et automatique. Le véhicule adapté dépend de votre itinéraire, du nombre de passagers et du type de trajet prévu.",
       "items": {"economy": {"name": "Économique","description": "Facile à garer et à conduire en ville, avec des coûts d'utilisation réduits."},"automatic": {"name": "Automatique","description": "Un choix pratique pour la circulation urbaine dense si vous préférez une boîte de vitesses automatique."},"family": {"name": "Famille","description": "Plus d'espace pour les passagers et les bagages lors des voyages en famille."},"suv": {"name": "SUV","description": "Plus d'espace et de confort pour les longs trajets."}},
       "economyLink": "Découvrir la location de voitures économiques au Maroc",
       "browseFleetLink": "Voir toute la flotte"
@@ -693,11 +693,11 @@
     "faq": {
       "heading": "Questions fréquentes",
       "items": {
-        "1": { "question": "Où puis-je louer une voiture à Marrakech ?", "answer": "Parcourez la flotte Atlas Drive en ligne, choisissez vos dates et vos préférences de prise en charge, puis envoyez une demande de réservation." },
+        "1": { "question": "Où puis-je louer une voiture à Marrakech ?", "answer": "Parcourez la flotte Kelvo Cars en ligne, choisissez vos dates et vos préférences de prise en charge, puis envoyez une demande de réservation." },
         "2": { "question": "Puis-je conduire à l'intérieur de la médina de Marrakech ?", "answer": "La vieille ville est en grande partie sans voiture — garez-vous juste à l'extérieur et continuez à pied." },
         "3": { "question": "Puis-je louer une voiture près de l'aéroport de Marrakech Ménara ?", "answer": "Oui — consultez notre guide dédié à l'aéroport de Marrakech Ménara pour les détails liés à votre arrivée." },
         "4": { "question": "Quel type de voiture est le mieux adapté à Marrakech ?", "answer": "Une voiture économique ou automatique convient à la conduite en ville. Pour les routes de montagne ou de désert, un SUV peut être plus confortable." },
-        "5": { "question": "Puis-je conduire de Marrakech vers le désert ou la côte ?", "answer": "Oui — Marrakech est un point de départ courant pour des trajets vers l'Atlas, Ouarzazate et Essaouira." },
+        "5": { "question": "Puis-je conduire de Marrakech vers le désert ou la côte ?", "answer": "Oui — Marrakech est un point de départ courant pour des trajets vers les montagnes, Ouarzazate et Essaouira." },
         "6": { "question": "Quels documents faut-il pour louer une voiture à Marrakech ?", "answer": "Un permis de conduire valide et une pièce d'identité sont nécessaires. Les détails complets sont confirmés lors de la réservation." }
       }
     },
@@ -709,8 +709,8 @@
   },
   "locationMarrakechAirport": {
     "meta": {
-      "title": "Location de voiture à l'aéroport de Marrakech Ménara | Atlas Drive",
-      "description": "Louez une voiture à l'aéroport de Marrakech Ménara avec Atlas Drive. Parcourez les véhicules disponibles et explorez Marrakech et au-delà."
+      "title": "Location de voiture à l'aéroport de Marrakech Ménara | Kelvo Cars",
+      "description": "Louez une voiture à l'aéroport de Marrakech Ménara avec Kelvo Cars. Parcourez les véhicules disponibles et explorez Marrakech et au-delà."
     },
     "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "airport": "Aéroport de Marrakech Ménara" },
     "hero": {
@@ -732,11 +732,11 @@
       "exploreLinkLabel": "guide de location de voiture à Marrakech"
     },
     "howItWorks": {
-      "heading": "Comment fonctionne la location à l'aéroport avec Atlas Drive",
+      "heading": "Comment fonctionne la location à l'aéroport avec Kelvo Cars",
       "step1": "Choisissez vos dates de prise en charge et de retour selon votre vol.",
       "step2": "Parcourez les véhicules disponibles pour ces dates.",
       "step3": "Envoyez votre demande de réservation en ligne.",
-      "step4": "Atlas Drive confirme votre réservation.",
+      "step4": "Kelvo Cars confirme votre réservation.",
       "step5": "Les détails de prise en charge et de retour sont confirmés avec vous dans le cadre de la réservation."
     },
     "pickupReturn": {
@@ -761,17 +761,17 @@
       "items": {
         "marrakech": { "name": "Marrakech", "description": "La médina et la ville nouvelle, à courte distance de l'aéroport." },
         "essaouira": { "name": "Essaouira", "description": "Une ville côtière paisible, excursion d'une journée populaire." },
-        "atlasMountains": { "name": "Atlas", "description": "La vallée de l'Ourika et ses villages environnants." },
+        "mountains": { "name": "Montagnes", "description": "La vallée de l'Ourika et ses villages environnants." },
         "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc, un trajet plus long vers le nord." }
       }
     },
     "oneWay": {
       "heading": "Location de voiture en aller simple depuis l'aéroport de Marrakech-Ménara",
-      "paragraph1": "Atlas Drive propose des locations en aller simple, vous permettant de récupérer votre voiture à l'aéroport de Marrakech-Ménara et de la restituer dans un autre lieu, sous réserve de disponibilité et des conditions convenues pour la location."
+      "paragraph1": "Kelvo Cars propose des locations en aller simple, vous permettant de récupérer votre voiture à l'aéroport de Marrakech-Ménara et de la restituer dans un autre lieu, sous réserve de disponibilité et des conditions convenues pour la location."
     },
     "vehicleTypes": {
       "heading": "Choisir la bonne voiture de location",
-      "intro": "Atlas Drive propose des voitures avec boîte manuelle et automatique. Le véhicule adapté dépend de votre destination après votre arrivée.",
+      "intro": "Kelvo Cars propose des voitures avec boîte manuelle et automatique. Le véhicule adapté dépend de votre destination après votre arrivée.",
       "items": {"economy": {"name": "Économique","description": "Facile à garer et à conduire en ville, avec des coûts d'utilisation réduits."},"automatic": {"name": "Automatique","description": "Un choix pratique pour la circulation urbaine dense si vous préférez une boîte de vitesses automatique."},"family": {"name": "Famille","description": "Plus d'espace pour les passagers et les bagages lors des voyages en famille."},"suv": {"name": "SUV","description": "Plus d'espace et de confort pour les longs trajets."}},
       "economyLink": "Découvrir la location de voitures économiques au Maroc",
       "browseFleetLink": "Voir toute la flotte"
@@ -786,8 +786,8 @@
       "items": {
         "1": { "question": "Où se trouve l'aéroport de Marrakech Ménara ?", "answer": "C'est l'aéroport principal de Marrakech, situé à proximité de la ville." },
         "2": { "question": "Puis-je louer une voiture à l'aéroport de Marrakech Ménara ?", "answer": "Vous pouvez réserver une voiture en ligne avant votre arrivée — les détails de prise en charge sont confirmés dans le cadre de la réservation." },
-        "3": { "question": "Comment fonctionne la location à l'aéroport avec Atlas Drive ?", "answer": "Choisissez vos dates, parcourez les véhicules disponibles et envoyez une demande de réservation. Atlas Drive confirme votre réservation et organise la prise en charge directement avec vous." },
-        "4": { "question": "Puis-je conduire directement de l'aéroport vers l'Atlas ou le désert ?", "answer": "Oui — de nombreux voyageurs poursuivent directement depuis l'aéroport, mais il est conseillé de planifier son itinéraire et ses arrêts à l'avance." },
+        "3": { "question": "Comment fonctionne la location à l'aéroport avec Kelvo Cars ?", "answer": "Choisissez vos dates, parcourez les véhicules disponibles et envoyez une demande de réservation. Kelvo Cars confirme votre réservation et organise la prise en charge directement avec vous." },
+        "4": { "question": "Puis-je conduire directement de l'aéroport vers les montagnes ou le désert ?", "answer": "Oui — de nombreux voyageurs poursuivent directement depuis l'aéroport, mais il est conseillé de planifier son itinéraire et ses arrêts à l'avance." },
         "5": { "question": "Quelle voiture choisir pour une arrivée à Marrakech ?", "answer": "Une voiture automatique ou économique convient à la plupart des arrivées. Pour les routes de montagne ou de désert, un SUV peut être plus confortable." },
         "6": { "question": "Quels documents faut-il pour louer une voiture ?", "answer": "Un permis de conduire valide et une pièce d'identité sont nécessaires. Les détails complets sont confirmés lors de la réservation." },
         "7": { "question": "Puis-je rendre ma voiture autour de ma date de départ ?", "answer": "Oui — planifiez votre date et heure de retour selon votre vol de départ, et confirmez les détails lors de votre réservation." }
@@ -801,8 +801,8 @@
   },
   "locationEconomy": {
     "meta": {
-      "title": "Location de voiture économique au Maroc | Atlas Drive",
-      "description": "Louez une voiture économique au Maroc avec Atlas Drive. Parcourez les véhicules économiques disponibles et choisissez une voiture pratique pour vos trajets en ville et vos découvertes du Maroc."
+      "title": "Location de voiture économique au Maroc | Kelvo Cars",
+      "description": "Louez une voiture économique au Maroc avec Kelvo Cars. Parcourez les véhicules économiques disponibles et choisissez une voiture pratique pour vos trajets en ville et vos découvertes du Maroc."
     },
     "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture", "economy": "Voitures économiques" },
     "hero": {
@@ -817,7 +817,7 @@
     },
     "availableCars": {
       "heading": "Voitures économiques disponibles",
-      "intro": "Il s'agit de véhicules réels de la flotte actuelle d'Atlas Drive — les prix et caractéristiques affichés ici correspondent à ceux que vous verrez lors de la réservation.",
+      "intro": "Il s'agit de véhicules réels de la flotte actuelle de Kelvo Cars — les prix et caractéristiques affichés ici correspondent à ceux que vous verrez lors de la réservation.",
       "empty": "Aucune voiture économique n'est actuellement listée. Revenez bientôt, ou parcourez toute la flotte pour d'autres options disponibles.",
       "browseAllLink": "Voir toutes les voitures économiques"
     },
@@ -869,22 +869,22 @@
   },
   "about": {
     "meta": {
-      "title": "À propos d'Atlas Drive Maroc | Location de voiture au Maroc",
-      "description": "Atlas Drive Maroc propose la location de voitures partout au Maroc via un processus de réservation en ligne simple. Découvrez comment cela fonctionne et parcourez notre flotte."
+      "title": "À propos de Kelvo Cars Maroc | Location de voiture au Maroc",
+      "description": "Kelvo Cars Maroc propose la location de voitures partout au Maroc via un processus de réservation en ligne simple. Découvrez comment cela fonctionne et parcourez notre flotte."
     },
     "hero": {
-      "title": "À propos d'Atlas Drive Maroc",
-      "description": "Atlas Drive Maroc propose la location de voitures partout au Maroc via son site web — choisissez un lieu et des dates, parcourez les véhicules disponibles, et envoyez votre demande de réservation en ligne.",
+      "title": "À propos de Kelvo Cars Maroc",
+      "description": "Kelvo Cars Maroc propose la location de voitures partout au Maroc via son site web — choisissez un lieu et des dates, parcourez les véhicules disponibles, et envoyez votre demande de réservation en ligne.",
       "cta": "Parcourir nos voitures"
     },
     "whoWeAre": {
       "heading": "Qui sommes-nous",
-      "paragraph1": "Atlas Drive Maroc a été lancé en 2026 en tant que service de location de voitures en ligne desservant les clients partout au Maroc.",
+      "paragraph1": "Kelvo Cars Maroc a été lancé en 2026 en tant que service de location de voitures en ligne desservant les clients partout au Maroc.",
       "paragraph2": "Notre objectif est de rendre la location de voiture simple et facile à comprendre — les clients peuvent parcourir les véhicules disponibles et envoyer une demande de location directement via le site."
     },
     "whatWeOffer": {
       "heading": "Ce que nous proposons",
-      "paragraph1": "Atlas Drive Maroc propose la location de voitures dans plusieurs catégories de véhicules, avec des prix journaliers transparents et des informations claires pour chaque annonce.",
+      "paragraph1": "Kelvo Cars Maroc propose la location de voitures dans plusieurs catégories de véhicules, avec des prix journaliers transparents et des informations claires pour chaque annonce.",
       "categories": { "economy": "Économique", "compact": "Compacte", "suv": "SUV", "luxury": "Luxe" },
       "fleetLink": "Voir toute la flotte"
     },
@@ -895,10 +895,10 @@
       "step3": "Parcourez les véhicules disponibles.",
       "step4": "Envoyez une demande de réservation.",
       "step5": "Votre demande passe en statut d'attente pendant son examen.",
-      "step6": "Atlas Drive traite votre demande et vous contacte via WhatsApp."
+      "step6": "Kelvo Cars traite votre demande et vous contacte via WhatsApp."
     },
-    "whyAtlasDrive": {
-      "heading": "Pourquoi Atlas Drive Maroc",
+    "whyKelvoCars": {
+      "heading": "Pourquoi Kelvo Cars Maroc",
       "items": {
         "reservation": "Un processus de demande de réservation simple et direct",
         "transparent": "Des informations et des prix journaliers transparents pour chaque véhicule",
@@ -910,7 +910,7 @@
     },
     "pickupExperience": {
       "heading": "L'expérience de prise en charge",
-      "paragraph1": "Une fois votre demande de réservation traitée, Atlas Drive vous rencontre au lieu de prise en charge choisi — les documents nécessaires sont vérifiés, le paiement est réglé, et les clés du véhicule vous sont remises directement."
+      "paragraph1": "Une fois votre demande de réservation traitée, Kelvo Cars vous rencontre au lieu de prise en charge choisi — les documents nécessaires sont vérifiés, le paiement est réglé, et les clés du véhicule vous sont remises directement."
     },
     "contact": {
       "heading": "Prêt à trouver votre voiture de location ?",
@@ -921,19 +921,19 @@
   },
   "locationHub": {
     "meta": {
-      "title": "Location de voiture au Maroc | Atlas Drive Morocco",
-      "description": "Atlas Drive Morocco propose la location de voitures partout au Maroc. Parcourez les lieux et catégories de véhicules, choisissez vos dates et envoyez votre demande de réservation en ligne."
+      "title": "Location de voiture au Maroc | Kelvo Cars",
+      "description": "Kelvo Cars propose la location de voitures partout au Maroc. Parcourez les lieux et catégories de véhicules, choisissez vos dates et envoyez votre demande de réservation en ligne."
     },
     "breadcrumb": { "home": "Accueil", "carRental": "Location de voiture au Maroc" },
     "hero": {
       "title": "Location de voiture au Maroc",
-      "description": "Atlas Drive Morocco propose un moyen simple de parcourir les véhicules, choisir un lieu de prise en charge et des dates, et envoyer une demande de réservation en ligne.",
+      "description": "Kelvo Cars propose un moyen simple de parcourir les véhicules, choisir un lieu de prise en charge et des dates, et envoyer une demande de réservation en ligne.",
       "cta": "Voir les voitures disponibles"
     },
     "overview": {
       "heading": "Location de voiture au Maroc",
-      "paragraph1": "Atlas Drive Morocco dessert des clients dans tout le Maroc. Vous pouvez parcourir les véhicules disponibles, choisir un lieu de prise en charge et vos dates de location, et envoyer une demande de réservation directement en ligne.",
-      "paragraph2": "Une fois envoyée, votre demande passe en statut d'attente pendant qu'Atlas Drive la traite."
+      "paragraph1": "Kelvo Cars dessert des clients dans tout le Maroc. Vous pouvez parcourir les véhicules disponibles, choisir un lieu de prise en charge et vos dates de location, et envoyer une demande de réservation directement en ligne.",
+      "paragraph2": "Une fois envoyée, votre demande passe en statut d'attente pendant qu'Kelvo Cars la traite."
     },
     "locationsSection": {
       "heading": "Parcourir les lieux de location",
@@ -941,13 +941,13 @@
       "items": {
         "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc et sa capitale économique.", "link": "Location de voiture à Casablanca" },
         "casablancaAirport": { "name": "Aéroport Mohammed V de Casablanca", "description": "Récupérez une voiture dès votre arrivée à l'aéroport international de Casablanca.", "link": "Location de voiture à l'aéroport Mohammed V de Casablanca" },
-        "marrakech": { "name": "Marrakech", "description": "Explorez la médina, l'Atlas et au-delà.", "link": "Location de voiture à Marrakech" },
+        "marrakech": { "name": "Marrakech", "description": "Explorez la médina, les montagnes et au-delà.", "link": "Location de voiture à Marrakech" },
         "marrakechAirport": { "name": "Aéroport de Marrakech Ménara", "description": "Récupérez une voiture dès votre arrivée à l'aéroport de Marrakech.", "link": "Location de voiture à l'aéroport de Marrakech Ménara" }
       }
     },
     "categories": {
       "heading": "Parcourir les catégories de véhicules",
-      "paragraph1": "La flotte Atlas Drive Morocco comprend plusieurs catégories de véhicules, adaptées à différents types de trajets.",
+      "paragraph1": "La flotte Kelvo Cars comprend plusieurs catégories de véhicules, adaptées à différents types de trajets.",
       "items": { "economy": "Économique", "compact": "Compacte", "suv": "SUV", "luxury": "Luxe" },
       "economyLink": "Location de voiture économique au Maroc"
     },
@@ -958,10 +958,10 @@
       "step3": "Parcourez les véhicules disponibles.",
       "step4": "Envoyez une demande de réservation.",
       "step5": "Votre demande passe en statut d'attente pendant son examen.",
-      "step6": "Atlas Drive traite votre demande et vous contacte via WhatsApp."
+      "step6": "Kelvo Cars traite votre demande et vous contacte via WhatsApp."
     },
-    "whyAtlasDrive": {
-      "heading": "Pourquoi Atlas Drive Morocco",
+    "whyKelvoCars": {
+      "heading": "Pourquoi Kelvo Cars",
       "items": {
         "reservation": "Des demandes de réservation simples en ligne",
         "transparent": "Des informations transparentes sur chaque véhicule",
@@ -973,7 +973,7 @@
     },
     "availability": {
       "heading": "Disponibilité",
-      "paragraph1": "Les lieux et véhicules affichés reflètent la flotte actuelle d'Atlas Drive Morocco et dépendent des dates choisies — la disponibilité peut évoluer au fur et à mesure des réservations."
+      "paragraph1": "Les lieux et véhicules affichés reflètent la flotte actuelle de Kelvo Cars et dépendent des dates choisies — la disponibilité peut évoluer au fur et à mesure des réservations."
     },
     "cta": {
       "heading": "Prêt à trouver votre voiture de location ?",

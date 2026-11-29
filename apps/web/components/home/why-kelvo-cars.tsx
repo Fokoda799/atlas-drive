@@ -2,8 +2,8 @@ import { Container } from "@/components/ui/container";
 import { Card, CardContent } from "@/components/ui/card";
 import { getTranslations } from "next-intl/server";
 
-export async function WhyAtlasDrive() {
-  const t = await getTranslations("whyAtlasDrive");
+export async function WhyKelvoCars() {
+  const t = await getTranslations("whyKelvoCars");
 
   const features = [
     {

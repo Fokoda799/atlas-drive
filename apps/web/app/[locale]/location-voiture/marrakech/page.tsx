@@ -50,7 +50,7 @@ export default async function MarrakechLocationPage({ params }: PageProps) {
 
   const destinations = [
     { key: "essaouira", href: null },
-    { key: "atlasMountains", href: null },
+    { key: "mountains", href: null },
     { key: "ouarzazate", href: null },
     { key: "casablanca", href: `/${locale}/location-voiture/casablanca` },
   ].map((d) => ({

@@ -1,7 +1,7 @@
 import { AuthTokens } from "@/lib/types";
 
-const ACCESS_TOKEN_KEY = "atlas_drive_access_token";
-const REFRESH_TOKEN_KEY = "atlas_drive_refresh_token";
+const ACCESS_TOKEN_KEY = "kelvo_cars_access_token";
+const REFRESH_TOKEN_KEY = "kelvo_cars_refresh_token";
 
 // Access token is kept in memory only — never written to localStorage.
 // It's short-lived by design, and keeping it out of persistent storage

@@ -14,7 +14,7 @@ export async function SimpleNavbar() {
         <Link href="/" className="text-lg font-bold tracking-tight text-foreground">
           <Image 
             src="/images/logo.png"
-            alt="atlas drive"
+            alt="Kelvo Cars"
             width={200}
             height={100}
           />

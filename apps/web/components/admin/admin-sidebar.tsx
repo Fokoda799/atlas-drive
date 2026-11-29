@@ -20,7 +20,7 @@ export function AdminSidebar() {
 
   return (
     <aside className="flex h-full w-64 shrink-0 flex-col border-e border-border bg-secondary text-secondary-foreground">
-      <div className="flex h-16 items-center px-5 text-lg font-bold">Atlas Drive</div>
+      <div className="flex h-16 items-center px-5 text-lg font-bold">Kelvo Cars</div>
 
       <nav className="flex-1 space-y-1 px-3">
         {NAV_ITEMS.filter((item) => !item.adminOnly || user?.role === "ADMIN").map((item) => {

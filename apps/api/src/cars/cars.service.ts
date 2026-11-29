@@ -547,7 +547,7 @@ export class CarsService {
       });
     }
 
-    return this.cloudinary.generateUploadSignature(`atlas-drive/cars/${carId}`);
+    return this.cloudinary.generateUploadSignature(`kelvo-cars/cars/${carId}`);
   }
 
   async createImage(carId: string, dto: CreateCarImageDto) {
@@ -696,7 +696,7 @@ export class CarsService {
   }
 
   async listImages(nextCursor?: string) {
-    return this.cloudinary.listImages('atlas-drive/cars/', nextCursor);
+    return this.cloudinary.listImages('kelvo-cars/cars/', nextCursor);
   }
 
   async getFilters() {

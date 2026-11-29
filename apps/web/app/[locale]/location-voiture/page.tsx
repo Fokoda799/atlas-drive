@@ -104,12 +104,12 @@ export default async function LocationHubPage({ params }: PageProps) {
             </ol>
         </LocationSection>
 
-        <LocationSection heading={t("whyAtlasDrive.heading")}>
+        <LocationSection heading={t("whyKelvoCars.heading")}>
             <ul className="space-y-2">
             {strengths.map((key) => (
                 <li key={key} className="flex items-start gap-2">
                 <span aria-hidden="true" className="mt-1 text-primary">•</span>
-                <span>{t(`whyAtlasDrive.items.${key}`)}</span>
+                <span>{t(`whyKelvoCars.items.${key}`)}</span>
                 </li>
             ))}
             </ul>
