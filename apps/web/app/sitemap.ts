@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/seo/site";
+import { getLocalePathname } from "@/lib/seo/alternates";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -17,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routing.locales.flatMap((locale) =>
     paths.map((path) => ({
-      url: `${SITE_URL}/${locale}${path}`,
+      url: `${SITE_URL}${getLocalePathname(locale, path)}`,
       changeFrequency: "monthly" as const,
       priority: path === "" ? 1 : 0.8,
     }))

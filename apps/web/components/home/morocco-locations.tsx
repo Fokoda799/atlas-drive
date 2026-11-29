@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
+import { getLocalePathname } from "@/lib/seo/alternates";
 
 const LOCATIONS = [
   { key: "casablanca", path: "/location-voiture/casablanca" },
@@ -26,7 +27,7 @@ export async function MoroccoLocations({ locale }: { locale: string }) {
           {LOCATIONS.map((location) => (
             <Link
               key={location.key}
-              href={`/${locale}${location.path}`}
+              href={getLocalePathname(locale, location.path)}
               className="group rounded-xl border border-border bg-surface p-5 transition-colors hover:border-primary"
             >
               <h3 className="font-semibold text-foreground group-hover:text-primary">

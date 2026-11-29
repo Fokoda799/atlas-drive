@@ -12,7 +12,7 @@ import { getCarById } from "@/lib/api/cars";
 import { PublicCarDto } from "@/lib/types";
 import { SimpleNavbar } from "@/components/layouts/simple-navbar";
 import { SimpleFooter } from "@/components/layouts/simple-footer";
-import { buildLocaleAlternates } from "@/lib/seo/alternates";
+import { buildLocaleAlternates, getLocalePathname } from "@/lib/seo/alternates";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 import { TrackVehicleView } from "@/components/analytics/track-car-view";
 
@@ -93,8 +93,8 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
         <Breadcrumb
           className="mb-6"
           items={[
-            { label: t("breadcrumb.home"), href: `/${locale}` },
-            { label: t("breadcrumb.cars"), href: `/${locale}/cars` },
+            { label: t("breadcrumb.home"), href: getLocalePathname(locale, "/") },
+            { label: t("breadcrumb.cars"), href: getLocalePathname(locale, "/cars") },
             { label: `${car.brand} ${car.model}` },
           ]}
         />

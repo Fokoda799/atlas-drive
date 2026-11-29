@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
+import { getLocalePathname } from "@/lib/seo/alternates";
 
 interface AboutHeroProps {
   title: string;
@@ -15,7 +16,7 @@ export function AboutHero({ title, description, ctaLabel, locale }: AboutHeroPro
         <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{title}</h1>
         <p className="mt-4 text-muted-foreground">{description}</p>
         <Link
-          href={`/${locale}/cars`}
+          href={getLocalePathname(locale, "/cars")}
           className="mt-6 inline-flex h-11 items-center justify-center rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
         >
           {ctaLabel}

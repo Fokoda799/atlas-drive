@@ -11,6 +11,7 @@ import { Money } from "@/components/currency/money";
 import { analytics } from "@/lib/analytics";
 import { publicCarToAnalyticsItem } from "@/lib/analytics/mappers";
 import { PublicCarDto } from "@/lib/types";
+import { getLocalePathname } from "@/lib/seo/alternates";
 
 
 interface CarReservationCardProps {
@@ -60,7 +61,7 @@ export function CarReservationCard({
       value: total,
       ui_location: "vehicle_detail",
     })
-    router.push(`/${locale}/cars/reserve?${params.toString()}`);
+    router.push(getLocalePathname(locale, `/cars/reserve?${params.toString()}`));
   }
 
   return (

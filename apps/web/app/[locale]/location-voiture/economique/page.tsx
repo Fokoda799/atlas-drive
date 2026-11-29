@@ -7,7 +7,7 @@ import { LocationSection } from "@/components/location/location-section";
 import { LocationFaq } from "@/components/location/location-faq";
 import { LocationCta } from "@/components/location/location-cta";
 import { CarsGrid } from "@/components/cars/cars-grid";
-import { buildLocaleAlternates } from "@/lib/seo/alternates";
+import { buildLocaleAlternates, getLocalePathname } from "@/lib/seo/alternates";
 import { buildLocalBusinessJsonLd, buildCarOffersJsonLd } from "@/lib/seo/json-ld";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
 import { getCars } from "@/lib/api/cars";
@@ -58,13 +58,13 @@ export default async function EconomyCarsLocationPage({ params }: PageProps) {
         <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 lg:px-8">
           <LocationBreadcrumbs
             items={[
-              { label: t("breadcrumb.home"), href: `/${locale}` },
-              { label: t("breadcrumb.carRental"), href: `/${locale}/cars` },
+              { label: t("breadcrumb.home"), href: getLocalePathname(locale, "/") },
+              { label: t("breadcrumb.carRental"), href: getLocalePathname(locale, "/cars") },
               { label: t("breadcrumb.economy") },
             ]}
             jsonLdItems={[
-              { name: t("breadcrumb.home"), url: `${SITE_URL}/${locale}` },
-              { name: t("breadcrumb.carRental"), url: `${SITE_URL}/${locale}/cars` },
+              { name: t("breadcrumb.home"), url: `${SITE_URL}${getLocalePathname(locale, "/")}` },
+              { name: t("breadcrumb.carRental"), url: `${SITE_URL}${getLocalePathname(locale, "/cars")}` },
               { name: t("breadcrumb.economy"), url: alternates.canonical },
             ]}
           />
@@ -95,7 +95,7 @@ export default async function EconomyCarsLocationPage({ params }: PageProps) {
 
           <p className="mt-6">
             <Link
-              href={`/${locale}/cars?category=ECONOMY`}
+              href={getLocalePathname(locale, "/cars?category=ECONOMY")}
               className="font-medium text-primary hover:underline"
             >
               {t("availableCars.browseAllLink")}
@@ -113,13 +113,13 @@ export default async function EconomyCarsLocationPage({ params }: PageProps) {
         <p>{t("cityDriving.paragraph1")}</p>
         <p>
           {t("cityDriving.casablancaLead")}{" "}
-          <Link href={`/${locale}/location-voiture/casablanca`} className="font-medium text-primary hover:underline">
+          <Link href={getLocalePathname(locale, "/location-voiture/casablanca")} className="font-medium text-primary hover:underline">
             {t("cityDriving.casablancaLink")}
           </Link>
         </p>
         <p>
           {t("cityDriving.marrakechLead")}{" "}
-          <Link href={`/${locale}/location-voiture/marrakech`} className="font-medium text-primary hover:underline">
+          <Link href={getLocalePathname(locale, "/location-voiture/marrakech")} className="font-medium text-primary hover:underline">
             {t("cityDriving.marrakechLink")}
           </Link>
         </p>
@@ -146,12 +146,12 @@ export default async function EconomyCarsLocationPage({ params }: PageProps) {
         heading={t("cta.heading")}
         description={t("cta.description")}
         ctaLabel={t("cta.button")}
-        href={`/${locale}/cars?category=ECONOMY`}
+        href={getLocalePathname(locale, "/cars?category=ECONOMY")}
       />
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Morocco", `/${locale}/location-voiture/economique`)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Morocco", getLocalePathname(locale, "/location-voiture/economique"))) }}
       />
       {economyCars.length > 0 && (
         <script
@@ -163,7 +163,7 @@ export default async function EconomyCarsLocationPage({ params }: PageProps) {
                   name: `${car.brand} ${car.model}`,
                   price: car.pricePerDay,
                   currency: "MAD",
-                  url: `${SITE_URL}/${locale}/cars/${car.id}`,
+                  url: `${SITE_URL}${getLocalePathname(locale, `/cars/${car.id}`)}`,
                 }))
               )
             ),

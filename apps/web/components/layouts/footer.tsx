@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Alkalami } from "next/font/google";
 import { TrackedContactLink } from "@/components/analytics/tracked-contact-link";
+import { getLocalePathname } from "@/lib/seo/alternates";
 
 const alkalami = Alkalami({ subsets: ["arabic"], weight: "400" });
 
@@ -77,7 +78,8 @@ export function Footer() {
   const pathname = usePathname();
   const isArabic = locale === "ar";
 
-  if (pathname?.startsWith(`/${locale}/cars`)) return null;
+  const carsPath = getLocalePathname(locale, "/cars");
+  if (pathname === carsPath || pathname?.startsWith(`${carsPath}/`)) return null;
 
   const bodyTextClass = isArabic
     ? "text-base leading-8"
@@ -88,7 +90,7 @@ export function Footer() {
     isArabic ? "tracking-normal" : "tracking-[0.15em]"
   );
 
-  const localizedHref = (path: string) => `/${locale}${path}`;
+  const localizedHref = (path: string) => getLocalePathname(locale, path);
 
   function EmailIcon() {
     return (
@@ -117,7 +119,7 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-4">
             <Link
-              href={`/${locale}`}
+              href={getLocalePathname(locale, "/")}
               aria-label="Kelvo Cars home"
               className="inline-flex"
             >

@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { getLocalePathname } from "@/lib/seo/alternates";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -16,16 +17,17 @@ export function Navbar() {
   const t = useTranslations("nav");
   const locale = useLocale();
   const pathname = usePathname();
-  const isHomePage = pathname === `/${locale}` || pathname === `/${locale}/`;
+  const homePath = getLocalePathname(locale, "/");
+  const isHomePage = pathname === homePath || pathname === `${homePath}/`;
   // Force a solid header whenever the mobile menu is open — a transparent
   // bar over an opaque dropdown looks broken, and this only matters on
   // phones since the mobile menu never renders at md: and up.
   const glass = !scrolled && isHomePage && !menuOpen;
 
   const NAV_LINKS = [
-    { label: t("cars"), href: `/${locale}/cars` },
+    { label: t("cars"), href: getLocalePathname(locale, "/cars") },
     { label: t("howItWorks"), href: "#how-it-works" },
-    { label: t("about"), href: `/${locale}/about` },
+    { label: t("about"), href: getLocalePathname(locale, "/about") },
   ];
 
   useEffect(() => {
@@ -67,7 +69,7 @@ export function Navbar() {
     >
       <Container className="flex h-16 items-center justify-between">
         <Link
-          href={`/${locale}`}
+          href={homePath}
           className={cn(
             "text-lg font-bold tracking-tight transition-colors duration-300",
             !glass ? "text-foreground" : "text-white"

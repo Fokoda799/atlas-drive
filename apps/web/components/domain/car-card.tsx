@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { getLocalePathname } from "@/lib/seo/alternates";
 import {
   CalendarDays,
   Fuel,
@@ -86,7 +87,7 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity }: CarCardProps) {
       )}
     >
       <Link
-        href={`/${locale}/cars/${car.id}`}
+        href={getLocalePathname(locale, `/cars/${car.id}`)}
         className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         <div className="relative aspect-[8/5] overflow-hidden bg-neutral-100">
@@ -172,7 +173,7 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity }: CarCardProps) {
         </div>
 
         <Link
-          href={isAvailable ? `/${locale}/cars/reserve?${reserveParams.toString()}` : "#"}
+          href={isAvailable ? getLocalePathname(locale, `/cars/reserve?${reserveParams.toString()}`) : "#"}
           aria-disabled={!isAvailable}
           tabIndex={isAvailable ? 0 : -1}
           onClick={(e) => {

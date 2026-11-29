@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
 import { RentalSearch } from "./rental-search";
+import { getLocalePathname } from "@/lib/seo/alternates";
 
 interface HeroProps {
   initialSearch?: {
@@ -38,7 +39,7 @@ export async function Hero({ initialSearch }: HeroProps) {
               but gives users/crawlers an immediate route to the fleet
               without needing to complete the location/date flow first. */}
           <Link
-            href={`/${locale}/cars`}
+            href={getLocalePathname(locale, "/cars")}
             className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
           >
             {t("browseCars")}

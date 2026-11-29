@@ -3,6 +3,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { CarFront } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
+import { getLocalePathname } from "@/lib/seo/alternates";
 
 export default async function CarNotFound() {
   const t = await getTranslations("carDetails.notFound");
@@ -14,7 +15,7 @@ export default async function CarNotFound() {
       <h1 className="text-xl font-semibold text-foreground">{t("title")}</h1>
       <p className="mt-2 max-w-sm text-muted-foreground">{t("description")}</p>
       <Button className="mt-6">
-        <Link href={`/${locale}/cars`}>{t("backToCars")}</Link>
+        <Link href={getLocalePathname(locale, "/cars")}>{t("backToCars")}</Link>
       </Button>
     </Container>
   );

@@ -8,6 +8,7 @@ import { FinalCta } from "@/components/home/final-cta";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
+import { getLocalePathname } from "@/lib/seo/alternates";
 import { LocationFaq } from "@/components/location/location-faq";
 import { MoroccoLocations } from "@/components/home/morocco-locations";
 
@@ -26,7 +27,10 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
   const { locale } = await params;
   const messages = (await import(`../../messages/${locale}.json`)).default;
   const seo = messages.SEO.home;
-  const pageUrl = `${SITE_URL}/${locale}`;
+  const pageUrl = `${SITE_URL}${getLocalePathname(locale, "/")}`;
+  const englishUrl = `${SITE_URL}${getLocalePathname("en", "/")}`;
+  const frenchUrl = `${SITE_URL}${getLocalePathname("fr", "/")}`;
+  const arabicUrl = `${SITE_URL}${getLocalePathname("ar", "/")}`;
 
   return {
     title: seo.title,
@@ -34,10 +38,10 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
     alternates: {
       canonical: pageUrl,
       languages: {
-        en: `${SITE_URL}/en`,
-        fr: `${SITE_URL}/fr`,
-        ar: `${SITE_URL}/ar`,
-        "x-default": `${SITE_URL}/en`,
+        en: englishUrl,
+        fr: frenchUrl,
+        ar: arabicUrl,
+        "x-default": frenchUrl,
       },
     },
     openGraph: {
@@ -66,7 +70,7 @@ export default async function HomePage({
   const tFaq = await getTranslations({ locale, namespace: "homeFaq" });
 
 
-  const pageUrl = `${SITE_URL}/${locale}`;
+  const pageUrl = `${SITE_URL}${getLocalePathname(locale, "/")}`;
 
   const jsonLd = {
     "@context": "https://schema.org",

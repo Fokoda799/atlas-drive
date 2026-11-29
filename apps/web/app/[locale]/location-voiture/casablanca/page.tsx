@@ -7,7 +7,7 @@ import { LocationBreadcrumbs } from "@/components/location/location-breadcrumbs"
 import { LocationSection } from "@/components/location/location-section";
 import { LocationFaq } from "@/components/location/location-faq";
 import { LocationCta } from "@/components/location/location-cta";
-import { buildLocaleAlternates } from "@/lib/seo/alternates";
+import { buildLocaleAlternates, getLocalePathname } from "@/lib/seo/alternates";
 import { buildLocalBusinessJsonLd } from "@/lib/seo/json-ld";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
 import Link from "next/link";
@@ -51,7 +51,7 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
   const destinations = [
     { key: "rabat", href: null },
     { key: "elJadida", href: null },
-    { key: "marrakech", href: `/${locale}/location-voiture/marrakech` },
+    { key: "marrakech", href: getLocalePathname(locale, "/location-voiture/marrakech") },
     { key: "chefchaouen", href: null },
   ].map((d) => ({
     name: t(`destinations.items.${d.key}.name`),
@@ -60,7 +60,11 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
   }));
 
   const vehicleTypes = [
-    {key: "economy", link: `/${locale}/location-voiture/economique`, linkLabel: t("vehicleTypes.economyLink")}, 
+    {
+      key: "economy",
+      link: getLocalePathname(locale, "/location-voiture/economique"),
+      linkLabel: t("vehicleTypes.economyLink"),
+    },
     {key: "automatic", link: null, linkLabel: null}, 
     {key: "family", link: null, linkLabel: null}, 
     {key: "suv", link: null, linkLabel: null}
@@ -78,13 +82,13 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
         <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 lg:px-8">
           <LocationBreadcrumbs
             items={[
-              { label: t("breadcrumb.home"), href: `/${locale}` },
-              { label: t("breadcrumb.carRental"), href: `/${locale}/cars` },
+              { label: t("breadcrumb.home"), href: getLocalePathname(locale, "/") },
+              { label: t("breadcrumb.carRental"), href: getLocalePathname(locale, "/cars") },
               { label: t("breadcrumb.casablanca") },
             ]}
             jsonLdItems={[
-              { name: t("breadcrumb.home"), url: `${SITE_URL}/${locale}` },
-              { name: t("breadcrumb.carRental"), url: `${SITE_URL}/${locale}/cars` },
+              { name: t("breadcrumb.home"), url: `${SITE_URL}${getLocalePathname(locale, "/")}` },
+              { name: t("breadcrumb.carRental"), url: `${SITE_URL}${getLocalePathname(locale, "/cars")}` },
               { name: t("breadcrumb.casablanca"), url: alternates.canonical },
             ]}
           />
@@ -111,7 +115,7 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
         <p>{t("airport.paragraph1")}</p>
         <p>{t("airport.paragraph2")}</p>
         <p>
-          <Link href={`/${locale}/location-voiture/aeroport-casablanca-mohammed-v`} className="font-medium text-primary hover:underline">
+          <Link href={getLocalePathname(locale, "/location-voiture/aeroport-casablanca-mohammed-v")} className="font-medium text-primary hover:underline">
             {t("airport.airportPageLink")}
           </Link>
         </p>
@@ -161,7 +165,7 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
           ))}
         </ul>
         <p className="pt-2">
-          <Link href={`/${locale}/cars`} className="font-medium text-primary hover:underline">
+          <Link href={getLocalePathname(locale, "/cars")} className="font-medium text-primary hover:underline">
             {t("vehicleTypes.browseFleetLink")}
           </Link>
         </p>
@@ -182,12 +186,12 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
         heading={t("cta.heading")}
         description={t("cta.description")}
         ctaLabel={t("cta.button")}
-        href={`/${locale}/cars`}
+        href={getLocalePathname(locale, "/cars")}
       />
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Casablanca", `/${locale}/location-voiture/casablanca`)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Casablanca", getLocalePathname(locale, "/location-voiture/casablanca"))) }}
       />
     </main>
   );

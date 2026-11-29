@@ -8,7 +8,7 @@ import { LocationBreadcrumbs } from "@/components/location/location-breadcrumbs"
 import { LocationSection } from "@/components/location/location-section";
 import { LocationHubLinks } from "@/components/location/location-hub-links";
 import { LocationCta } from "@/components/location/location-cta";
-import { buildLocaleAlternates } from "@/lib/seo/alternates";
+import { buildLocaleAlternates, getLocalePathname } from "@/lib/seo/alternates";
 import { buildLocalBusinessJsonLd } from "@/lib/seo/json-ld";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
 import { LanguageSwitcher } from "@/components/layouts/language-switcher";
@@ -54,11 +54,11 @@ export default async function LocationHubPage({ params }: PageProps) {
             <div className="mx-auto max-w-6xl max-h-16 pt-4 sm:px-6 lg:px-8 *:not-first:mb-5 flex items-center justify-between">
                 <LocationBreadcrumbs
                     items={[
-                    { label: t("breadcrumb.home"), href: `/${locale}` },
+                    { label: t("breadcrumb.home"), href: getLocalePathname(locale, "/") },
                     { label: t("breadcrumb.carRental") },
                     ]}
                     jsonLdItems={[
-                    { name: t("breadcrumb.home"), url: `${SITE_URL}/${locale}` },
+                    { name: t("breadcrumb.home"), url: `${SITE_URL}${getLocalePathname(locale, "/")}` },
                     { name: t("breadcrumb.carRental"), url: alternates.canonical },
                     ]}
                 />
@@ -90,7 +90,7 @@ export default async function LocationHubPage({ params }: PageProps) {
             ))}
             </ul>
             <p className="pt-2">
-            <Link href={`/${locale}/location-voiture/economique`} className="font-medium text-primary hover:underline">
+            <Link href={getLocalePathname(locale, "/location-voiture/economique")} className="font-medium text-primary hover:underline">
                 {t("categories.economyLink")}
             </Link>
             </p>
@@ -123,12 +123,12 @@ export default async function LocationHubPage({ params }: PageProps) {
             heading={t("cta.heading")}
             description={t("cta.description")}
             ctaLabel={t("cta.button")}
-            href={`/${locale}/cars`}
+            href={getLocalePathname(locale, "/cars")}
         />
 
         <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Morocco", `/${locale}/location-voiture`)) }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd("Morocco", getLocalePathname(locale, "/location-voiture"))) }}
         />
         </main>
   );

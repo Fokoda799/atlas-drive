@@ -7,7 +7,7 @@ import { AboutHero } from "@/components/about/about-hero";
 import { AboutContact } from "@/components/about/about-contact";
 import { LocationSection } from "@/components/location/location-section";
 import { MoroccoLocations } from "@/components/home/morocco-locations";
-import { buildLocaleAlternates } from "@/lib/seo/alternates";
+import { buildLocaleAlternates, getLocalePathname } from "@/lib/seo/alternates";
 import { buildOrganizationJsonLd } from "@/lib/seo/json-ld";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
 import { Navbar } from "@/components/layouts/navbar";
@@ -79,7 +79,7 @@ export default async function AboutPage({ params }: PageProps) {
             ))}
             </ul>
             <p className="pt-2">
-            <Link href={`/${locale}/cars`} className="font-medium text-primary hover:underline">
+            <Link href={getLocalePathname(locale, "/cars")} className="font-medium text-primary hover:underline">
                 {t("whatWeOffer.fleetLink")}
             </Link>
             </p>
@@ -114,7 +114,7 @@ export default async function AboutPage({ params }: PageProps) {
             heading={t("contact.heading")}
             description={t("contact.description")}
             ctaLabel={t("contact.cta")}
-            ctaHref={`/${locale}/cars`}
+            ctaHref={getLocalePathname(locale, "/cars")}
             whatsappLabel={t("contact.whatsappLabel")}
             whatsappNumbers={WHATSAPP_NUMBERS}
         />

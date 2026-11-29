@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { getCars } from "@/lib/api/cars";
 import { getLocale, getTranslations } from "next-intl/server";
+import { getLocalePathname } from "@/lib/seo/alternates";
 
 export async function FeaturedCars() {
   const t = await getTranslations("fleet");
@@ -34,7 +35,7 @@ export async function FeaturedCars() {
         )}
 
         <div className="mt-12 flex justify-center">
-          <Link href={`/${locale}/cars`}>
+          <Link href={getLocalePathname(locale, "/cars")}>
             <Button variant="outline" size="lg">
               {t("viewAll")}
               <span className="ml-2">→</span>

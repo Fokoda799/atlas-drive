@@ -13,6 +13,7 @@ import { RentalDateTimeModal } from "@/components/home/rental-date-time-modal";
 import { cn } from "@/lib/utils";
 import { analytics } from "@/lib/analytics";
 import { AnalyticsUiLocation } from "@/lib/analytics/events";
+import { getLocalePathname } from "@/lib/seo/alternates";
 
 export interface RentalSearchState {
   pickupCity: string | null;
@@ -213,7 +214,7 @@ export function RentalSearch({
       ui_location: uiLocation,
     });
 
-    router.push(`/${locale}/cars?${params.toString()}`);
+    router.push(getLocalePathname(locale, `/cars?${params.toString()}`));
   }
 
   const validDates =
