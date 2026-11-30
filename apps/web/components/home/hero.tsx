@@ -16,19 +16,23 @@ export async function Hero({ initialSearch }: HeroProps) {
 
   return (
     <section
-      className="border-b border-border bg-background pt-24 pb-12 sm:pt-28 sm:pb-16"
+      className="border-b border-border bg-background pt-24 pb-12  sm:pb-16"
       id="find-rental"
     >
       <Container>
-        <div className="mb-8 max-w-3xl">
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            {t("title")}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            {t("description")}
-          </p>
-        </div>
-        <HeroSearch initialSearch={initialSearch} />
+        <HeroSearch
+          initialSearch={initialSearch}
+          header={
+            <div className="max-w-2xl">
+              <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl xl:text-5xl">
+                {t("title")}
+              </h1>
+              <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+                {t("description")}
+              </p>
+            </div>
+          }
+        />
       </Container>
     </section>
   );
