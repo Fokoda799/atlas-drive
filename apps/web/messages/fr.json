@@ -138,14 +138,11 @@
   "moroccoLocations": {
     "label": "Location de voiture au Maroc",
     "heading": "Lieux de location de voiture au Maroc",
-    "intro": "Découvrez les pages existantes de Kelvo Cars consacrées à la location de voiture dans ces lieux et catégories de véhicules au Maroc.",
-    "items": {
-      "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc et sa capitale économique.", "link": "Location de voiture à Casablanca" },
-      "casablancaAirport": { "name": "Aéroport Mohammed V de Casablanca", "description": "Découvrez les informations de location de voiture pour l'aéroport international de Casablanca.", "link": "Location de voiture à l'aéroport Mohammed V de Casablanca" },
-      "marrakech": { "name": "Marrakech", "description": "Explorez la médina, les montagnes et au-delà.", "link": "Location de voiture à Marrakech" },
-      "marrakechAirport": { "name": "Aéroport de Marrakech Ménara", "description": "Découvrez les informations de location de voiture pour l'aéroport de Marrakech.", "link": "Location de voiture à l'aéroport de Marrakech Ménara" },
-      "economy": { "name": "Voitures économiques", "description": "Découvrez les options de location de voitures économiques pour vos trajets au Maroc.", "link": "Location de voiture économique au Maroc" }
-    }
+    "intro": "Choisissez une ville pour découvrir les options de livraison Kelvo Cars au Maroc.",
+    "cityTitle": "Location de voiture à {city}",
+    "deliveryWithAirport": "Livraison en ville et à {airport}.",
+    "deliveryInCity": "Livraison à votre adresse à {city}.",
+    "learnMore": "En savoir plus"
   },
   "homeFaq": {
     "heading": "Questions fréquentes",

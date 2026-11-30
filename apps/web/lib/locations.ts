@@ -4,14 +4,14 @@ export const DELIVERY_CITIES = [
     searchValue: "Tangier",
     nameKey: "cities.tanger",
     airportKey: "airports.ibnBattouta",
-    pagePath: null,
+    pagePath: "/location-voiture/tanger",
   },
   {
     slug: "rabat",
     searchValue: "Rabat",
     nameKey: "cities.rabat",
     airportKey: "airports.rabatSale",
-    pagePath: null,
+    pagePath: "/location-voiture/rabat",
   },
   {
     slug: "casablanca",
@@ -25,14 +25,14 @@ export const DELIVERY_CITIES = [
     searchValue: "Berrechid",
     nameKey: "cities.berrechid",
     airportKey: null,
-    pagePath: null,
+    pagePath: "/location-voiture/berrechid",
   },
   {
     slug: "el-jadida",
     searchValue: "El Jadida",
     nameKey: "cities.elJadida",
     airportKey: null,
-    pagePath: null,
+    pagePath: "/location-voiture/el-jadida",
   },
   {
     slug: "marrakech",

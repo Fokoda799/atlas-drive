@@ -5,17 +5,19 @@ import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/container";
 import { TrackedContactLink } from "@/components/analytics/tracked-contact-link";
+import { DELIVERY_CITIES, type DeliveryCitySlug } from "@/lib/locations";
+import { isCityPageReady } from "@/lib/city-content";
 import { getLocalePathname } from "@/lib/seo/alternates";
 import { BrandWordmark } from "./brand-wordmark";
 
 const CITY_LINKS = [
-  { key: "casablanca", href: "/location-voiture/casablanca" },
-  { key: "rabat" },
-  { key: "marrakech", href: "/location-voiture/marrakech" },
-  { key: "tanger" },
-  { key: "berrechid" },
-  { key: "elJadida" },
-] as const;
+  { slug: "casablanca", key: "casablanca" },
+  { slug: "rabat", key: "rabat" },
+  { slug: "marrakech", key: "marrakech" },
+  { slug: "tanger", key: "tanger" },
+  { slug: "berrechid", key: "berrechid" },
+  { slug: "el-jadida", key: "elJadida" },
+] as const satisfies readonly { slug: DeliveryCitySlug; key: string }[];
 
 const SOCIAL_LINKS = [
   { key: "whatsapp", href: "https://wa.me/212673524015" },
@@ -103,23 +105,31 @@ export function FooterContent() {
               {t("cities")}
             </h2>
             <ul className="space-y-1">
-              {/* TODO: Add links when the remaining city pages are available. */}
-              {CITY_LINKS.map((city) => (
-                <li key={city.key}>
-                  {"href" in city ? (
-                    <Link
-                      href={getLocalePathname(locale, city.href)}
-                      className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
-                      {t(`city.${city.key}`)}
-                    </Link>
-                  ) : (
-                    <span className="inline-flex min-h-11 items-center text-sm text-muted-foreground">
-                      {t(`city.${city.key}`)}
-                    </span>
-                  )}
-                </li>
-              ))}
+              {/* TODO: Link the new city pages when their content is ready. */}
+              {CITY_LINKS.map((cityLink) => {
+                const city = DELIVERY_CITIES.find((item) => item.slug === cityLink.slug);
+                const href =
+                  city?.pagePath && isCityPageReady(city.slug)
+                    ? getLocalePathname(locale, city.pagePath)
+                    : null;
+
+                return (
+                  <li key={cityLink.slug}>
+                    {href ? (
+                      <Link
+                        href={href}
+                        className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      >
+                        {t(`city.${cityLink.key}`)}
+                      </Link>
+                    ) : (
+                      <span className="inline-flex min-h-11 items-center text-sm text-muted-foreground">
+                        {t(`city.${cityLink.key}`)}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </section>
 

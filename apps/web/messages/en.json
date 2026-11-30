@@ -138,14 +138,11 @@
   "moroccoLocations": {
     "label": "Car rental in Morocco",
     "heading": "Car Rental Locations in Morocco",
-    "intro": "Explore the existing car-rental pages for these Moroccan locations and vehicle categories.",
-    "items": {
-      "casablanca": { "name": "Casablanca", "description": "Morocco's largest city and economic capital.", "link": "Car Rental in Casablanca" },
-      "casablancaAirport": { "name": "Casablanca Mohammed V Airport", "description": "Explore car-rental information for Casablanca's international airport.", "link": "Car Rental at Casablanca Mohammed V Airport" },
-      "marrakech": { "name": "Marrakech", "description": "Explore the medina, the mountains, and beyond.", "link": "Car Rental in Marrakech" },
-      "marrakechAirport": { "name": "Marrakech Menara Airport", "description": "Explore car-rental information for Marrakech's airport.", "link": "Car Rental at Marrakech Menara Airport" },
-      "economy": { "name": "Economy Cars", "description": "Explore economy-car rental options for trips in Morocco.", "link": "Economy Car Rental in Morocco" }
-    }
+    "intro": "Choose a city to explore Kelvo Cars delivery options across Morocco.",
+    "cityTitle": "Car rental in {city}",
+    "deliveryWithAirport": "Delivery in the city and at {airport}.",
+    "deliveryInCity": "Delivery to your address in {city}.",
+    "learnMore": "Learn more"
   },
   "homeFaq": {
     "heading": "Frequently asked questions",
