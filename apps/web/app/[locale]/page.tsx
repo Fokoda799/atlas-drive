@@ -20,6 +20,7 @@ interface HomePageProps {
     pickupCity?: string;
     pickupAt?: string;
     returnAt?: string;
+    category?: string;
   }>;
 }
 

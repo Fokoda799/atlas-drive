@@ -36,6 +36,35 @@
   }
 }
 
+.route-rail {
+  animation: route-rail-draw 1.4s ease-out both;
+  transform-origin: top;
+}
+
+.route-marker {
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes route-rail-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-rail {
+    animation: none;
+    transform: scaleY(1);
+  }
+
+  .route-marker {
+    transition: none;
+  }
+}
+
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #0A0F16;
@@ -75,6 +104,7 @@
   --color-foreground: var(--ink);
   --color-muted: var(--paper);
   --color-muted-foreground: var(--muted);
+  --color-panel-muted: var(--panel-muted);
   --color-border: var(--line);
 
   /* Feedback */

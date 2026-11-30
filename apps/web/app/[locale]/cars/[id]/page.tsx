@@ -18,7 +18,7 @@ import { TrackVehicleView } from "@/components/analytics/track-car-view";
 
 interface CarDetailsPageProps {
   params: Promise<{ locale: string; id: string }>;
-  searchParams: Promise<{ location?: string; pickupAt?: string; returnAt?: string }>;
+  searchParams: Promise<{ location?: string; pickupAt?: string; returnAt?: string; delivery?: "airport" | "address" }>;
 }
 
 const PATH = "/cars/";
@@ -117,6 +117,7 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
                 initialLocation={search.location}
                 initialPickupAt={search.pickupAt}
                 initialReturnAt={search.returnAt}
+                delivery={search.delivery}
               />
             </div>
           </div>
@@ -128,6 +129,7 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
                 initialLocation={search.location}
                 initialPickupAt={search.pickupAt}
                 initialReturnAt={search.returnAt}
+                delivery={search.delivery}
               />
             </div>
           </aside>

@@ -1,53 +1,34 @@
-import Link from "next/link";
-import Image from "next/image";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
-import { RentalSearch } from "./rental-search";
-import { getLocalePathname } from "@/lib/seo/alternates";
+import { HeroSearch } from "./hero-search";
 
 interface HeroProps {
   initialSearch?: {
     pickupCity?: string;
     pickupAt?: string;
     returnAt?: string;
+    category?: string;
   };
 }
 
 export async function Hero({ initialSearch }: HeroProps) {
-  const [t, locale] = await Promise.all([
-    getTranslations("hero"),
-    getLocale(),
-  ]);
+  const t = await getTranslations("hero");
 
   return (
-    <section className="relative isolate overflow-hidden" id="find-rental">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <Image src="/images/hero-bg.jpg" alt="" fill priority aria-hidden="true" className="object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-secondary/90 via-secondary/50 to-secondary/20" />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-secondary/80 to-transparent sm:h-36" />
-      </div>
-
-      <Container className="relative z-10 flex w-full min-h-screen flex-col items-center justify-start gap-8 text-center py-28 sm:py-28 lg:py-32">
-        <div className="max-w-2xl">
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+    <section
+      className="border-b border-border bg-background pt-24 pb-12 sm:pt-28 sm:pb-16"
+      id="find-rental"
+    >
+      <Container>
+        <div className="mb-8 max-w-3xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             {t("title")}
           </h1>
-          <p className="mx-auto mt-2 max-w-md text-lg text-white/80">
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             {t("description")}
           </p>
-          {/* Secondary CTA — doesn't compete with the search widget below,
-              but gives users/crawlers an immediate route to the fleet
-              without needing to complete the location/date flow first. */}
-          <Link
-            href={getLocalePathname(locale, "/cars")}
-            className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
-          >
-            {t("browseCars")}
-            <span aria-hidden="true">→</span>
-          </Link>
         </div>
-
-        <RentalSearch value={initialSearch} className="w-full max-w-2xl" uiLocation="hero" />
+        <HeroSearch initialSearch={initialSearch} />
       </Container>
     </section>
   );

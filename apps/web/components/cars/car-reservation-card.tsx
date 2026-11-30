@@ -12,6 +12,7 @@ import { analytics } from "@/lib/analytics";
 import { publicCarToAnalyticsItem } from "@/lib/analytics/mappers";
 import { PublicCarDto } from "@/lib/types";
 import { getLocalePathname } from "@/lib/seo/alternates";
+import { DeliveryType } from "@/lib/locations";
 
 
 interface CarReservationCardProps {
@@ -20,6 +21,7 @@ interface CarReservationCardProps {
   initialLocation?: string;
   initialPickupAt?: string;
   initialReturnAt?: string;
+  delivery?: DeliveryType;
 }
 
 export function CarReservationCard({
@@ -28,6 +30,7 @@ export function CarReservationCard({
   initialLocation,
   initialPickupAt,
   initialReturnAt,
+  delivery,
 }: CarReservationCardProps) {
   const t = useTranslations("carDetails.reservationCard");
   const locale = useLocale();
@@ -51,11 +54,12 @@ export function CarReservationCard({
   function handleReserve() {
     if (!canReserve || !search.pickupCity) return;
     const params = new URLSearchParams({
-      car: car.id,
-      location: search.pickupCity,
+      carId: car.id,
+      pickupCity: search.pickupCity,
       pickupAt: search.pickupAt,
       returnAt: search.returnAt,
     });
+    if (delivery) params.set("delivery", delivery);
     analytics.beginReservation({
       vehicle: publicCarToAnalyticsItem(car),
       value: total,

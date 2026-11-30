@@ -11,15 +11,17 @@ import { CarsEmptyState } from "@/components/cars/cars-empty-state";
 import { CarsPagination } from "@/components/cars/cars-pagination";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CarCardSkeletonGrid } from "@/components/cars/car-skeleton";
+import type { DeliveryType } from "@/lib/locations";
 
 interface CarsPageProps {
   cars: PublicCarDto[];
   meta: CarsMeta;
   initialSearch: GetCarsParams;
   filterOptions: CarsFiltersOptions;
+  delivery?: DeliveryType;
 }
 
-export function CarsPage({ cars, meta, initialSearch, filterOptions }: CarsPageProps) {
+export function CarsPage({ cars, meta, initialSearch, filterOptions, delivery }: CarsPageProps) {
   const t = useTranslations("cars");
   const router = useRouter();
   const pathname = usePathname();
@@ -161,6 +163,7 @@ export function CarsPage({ cars, meta, initialSearch, filterOptions }: CarsPageP
           pickupAt={initialSearch.pickupAt}
           returnAt={initialSearch.returnAt}
           pickupCity={initialSearch.pickupCity}
+          delivery={delivery}
         />
       )}
 

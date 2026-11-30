@@ -14,11 +14,13 @@ import { getCarForReservation, checkReservationAvailability, createReservation }
 import { cn } from "@/lib/utils";
 import { useLoadingOverlay } from "../loading/loading-overlay";
 import { analytics } from "@/lib/analytics";
+import { getDeliveryCity, DeliveryType } from "@/lib/locations";
 
 interface ReservationPageSearchParams {
   pickupCity: string | null;
   pickupAt: string | null;
   returnAt: string | null;
+  delivery: DeliveryType | null;
 }
 
 interface ReservationPageProps {
@@ -30,6 +32,14 @@ type LoadStatus = "loading" | "ready" | "error";
 
 export function ReservationPage({ searchParams, car }: ReservationPageProps) {
   const t = useTranslations("reservation");
+  const tHero = useTranslations("hero");
+  const airportCity = searchParams.delivery === "airport"
+    ? getDeliveryCity(searchParams.pickupCity)
+    : undefined;
+  const initialPickupAddress =
+    airportCity?.airportKey
+      ? `${tHero(airportCity.airportKey)}, ${tHero(airportCity.nameKey)}`
+      : "";
 
   const [status, setStatus] = useState<LoadStatus>("ready");
 
@@ -37,7 +47,13 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
   const [pickupLocation, setPickupLocation] = useState(searchParams.pickupCity ?? "");
   const [pickupAt, setPickupAt] = useState(searchParams.pickupAt ?? "");
   const [returnAt, setReturnAt] = useState(searchParams.returnAt ?? "");
-  const [customer, setCustomer] = useState<CustomerFormValues>({ name: "", phone: "", email: "", notes: "" , pickupAddress: ""});
+  const [customer, setCustomer] = useState<CustomerFormValues>({
+    name: "",
+    phone: "",
+    email: "",
+    notes: "",
+    pickupAddress: initialPickupAddress,
+  });
 
   // Availability is checked when the user leaves Step 1, not on page load —
   // that way it's always validated against whatever dates they actually
@@ -132,6 +148,7 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
         customerName: customer.name,
         customerPhone: customer.phone,
         customerEmail: customer.email || undefined,
+        pickupAddress: customer.pickupAddress || undefined,
         pickupAt,
         returnAt,
         pickupCity: pickupLocation,

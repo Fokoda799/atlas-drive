@@ -4,13 +4,16 @@ import { ReservationPage } from "@/components/reservations/reservation-page";
 import { getCarById } from "@/lib/api/cars";
 import { getCarForReservation } from "@/lib/api/reservations";
 import type { Metadata } from "next";
+import type { DeliveryType } from "@/lib/locations";
 
 interface ReserveRouteProps {
   searchParams: Promise<{
     carId?: string;
     pickupCity?: string;
+    location?: string;
     pickupAt?: string;
     returnAt?: string;
+    delivery?: string;
   }>;
 }
 
@@ -37,9 +40,12 @@ export default async function Page({ searchParams }: ReserveRouteProps) {
         <ReservationPage
           car={car}
           searchParams={{
-            pickupCity: params.pickupCity ?? null,
+            pickupCity: params.pickupCity ?? params.location ?? null,
             pickupAt: params.pickupAt ?? null,
             returnAt: params.returnAt ?? null,
+            delivery: params.delivery === "airport" || params.delivery === "address"
+              ? params.delivery as DeliveryType
+              : null,
           }}
         />
       </main>

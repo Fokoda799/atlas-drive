@@ -1,9 +1,9 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter } from "../../i18n/navigation";
+import { getPathname, usePathname } from "../../i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -16,9 +16,7 @@ const LOCALES = [
 export function LanguageSwitcher() {
   const locale = useLocale();
   const t = useTranslations("nav");
-  const router = useRouter();
   const pathname = usePathname();
-  const [isPending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -40,18 +38,17 @@ export function LanguageSwitcher() {
     };
   }, [open]);
 
-  function handleChange(nextLocale: string) {
+  function handleChange(nextLocale: (typeof routing.locales)[number]) {
     setOpen(false);
     if (nextLocale === locale) return;
 
-    const query = Object.fromEntries(new URLSearchParams(window.location.search).entries());
-
-    startTransition(() => {
-      router.replace(
-        { pathname, query },
-        { locale: nextLocale as (typeof routing.locales)[number] }
-      );
-    });
+    const destination = new URL(
+      getPathname({ locale: nextLocale, href: pathname }),
+      window.location.origin
+    );
+    destination.search = window.location.search;
+    destination.hash = window.location.hash;
+    window.location.assign(destination);
   }
 
   return (
@@ -59,14 +56,12 @@ export function LanguageSwitcher() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        disabled={isPending}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t("languageSelectorLabel")}
         className={cn(
           "flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-          "disabled:opacity-50"
         )}
       >
         <Globe aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
