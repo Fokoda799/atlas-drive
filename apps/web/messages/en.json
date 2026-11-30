@@ -10,6 +10,7 @@
     "howItWorks": "How it works",
     "about": "About",
     "findCar": "Find a car",
+    "whatsapp": "WhatsApp",
     "language": "Language",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -362,6 +363,29 @@
   },
   "footer": {
     "description": "Car rental anywhere in Morocco.",
+    "homeLabel": "Kelvo Cars home",
+    "replyHours": "Every day, 8 am to 10 pm Morocco time",
+    "cities": "Cities",
+    "city": {
+      "casablanca": "Casablanca",
+      "rabat": "Rabat",
+      "marrakech": "Marrakech",
+      "tanger": "Tangier",
+      "berrechid": "Berrechid",
+      "elJadida": "El Jadida"
+    },
+    "kelvoCars": "Kelvo Cars",
+    "allCars": "Our cars",
+    "faq": "FAQ",
+    "languageNavigation": "Choose language",
+    "socialLabel": "Kelvo Cars on {network}",
+    "social": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "youtube": "YouTube"
+    },
     "navigation": "Navigation",
     "explore": "Explore",
     "destinations": "Popular destinations",

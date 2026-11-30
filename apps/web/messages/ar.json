@@ -10,6 +10,7 @@
     "howItWorks": "كيف يعمل",
     "about": "من نحن",
     "findCar": "ابحث عن سيارة",
+    "whatsapp": "واتساب",
     "language": "اللغة",
     "openMenu": "افتح القائمة",
     "closeMenu": "أغلق القائمة",
@@ -361,6 +362,29 @@
   },
   "footer": {
     "description": "كراء السيارات في جميع أنحاء المغرب.",
+    "homeLabel": "Kelvo Cars، الصفحة الرئيسية",
+    "replyHours": "كل يوم من الساعة 8 صباحًا إلى 10 مساءً بتوقيت المغرب",
+    "cities": "المدن",
+    "city": {
+      "casablanca": "الدار البيضاء",
+      "rabat": "الرباط",
+      "marrakech": "مراكش",
+      "tanger": "طنجة",
+      "berrechid": "برشيد",
+      "elJadida": "الجديدة"
+    },
+    "kelvoCars": "Kelvo Cars",
+    "allCars": "سياراتنا",
+    "faq": "الأسئلة الشائعة",
+    "languageNavigation": "اختيار اللغة",
+    "socialLabel": "Kelvo Cars على {network}",
+    "social": {
+      "whatsapp": "واتساب",
+      "instagram": "إنستغرام",
+      "facebook": "فيسبوك",
+      "tiktok": "تيك توك",
+      "youtube": "يوتيوب"
+    },
     "navigation": "التنقل",
     "explore": "استكشف",
     "destinations": "وجهات شائعة",

@@ -12,7 +12,7 @@ interface LocationFaqProps {
 
 export function LocationFaq({ heading, items }: LocationFaqProps) {
   return (
-    <section className="py-10 sm:py-12">
+    <section id="faq" className="py-10 sm:py-12">
       <Container className="max-w-3xl">
         <h2 className="text-xl font-bold text-foreground sm:text-2xl">{heading}</h2>
         <div className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">

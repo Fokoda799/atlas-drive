@@ -10,6 +10,7 @@
     "howItWorks": "Comment ça marche",
     "about": "À propos",
     "findCar": "Trouver une voiture",
+    "whatsapp": "WhatsApp",
     "language": "Langue",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
@@ -376,6 +377,29 @@
   },
   "footer": {
     "description": "Location de voitures partout au Maroc.",
+    "homeLabel": "Kelvo Cars, accueil",
+    "replyHours": "tous les jours de 8h à 22h, heure du Maroc",
+    "cities": "Villes",
+    "city": {
+      "casablanca": "Casablanca",
+      "rabat": "Rabat",
+      "marrakech": "Marrakech",
+      "tanger": "Tanger",
+      "berrechid": "Berrechid",
+      "elJadida": "El Jadida"
+    },
+    "kelvoCars": "Kelvo Cars",
+    "allCars": "Nos voitures",
+    "faq": "FAQ",
+    "languageNavigation": "Choisir la langue",
+    "socialLabel": "Kelvo Cars sur {network}",
+    "social": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "youtube": "YouTube"
+    },
     "navigation": "Navigation",
     "explore": "Explorer",
     "destinations": "Destinations populaires",
