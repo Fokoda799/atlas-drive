@@ -115,30 +115,30 @@ export function Navbar() {
             {t("whatsapp")}
           </TrackedContactLink>
           <LanguageSwitcher />
-          <ThemeToggle/>
+          <ThemeToggle className="border border-border text-foreground hover:bg-foreground/10"/>
         </div>
 
-        <ThemeToggle
-          className={cn(
-            "md:hidden",
-          )}
-        />
-
-        <button
-          type="button"
-          aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((open) => !open)}
-          className={cn(
-            "flex h-11 w-11 items-center justify-center rounded-md",
-            "focus-visible:outline-none focus-visible:ring-2",
-            "focus-visible:ring-primary md:hidden",
-            !glass ? "text-foreground" : "text-secondary-foreground"
-          )}
-        >
-          <MenuIcon open={menuOpen} />
-        </button>
+        <div className="flex items-center md:hidden">
+          <ThemeToggle
+            className={cn(
+              "md:hidden",
+            )}
+          />
+          <button
+            type="button"
+            aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+            className={cn(
+              "flex h-11 w-11 items-center justify-center rounded-md",
+              "focus-visible:outline-none focus-visible:ring-2",
+              "focus-visible:ring-primary md:hidden text-foreground",
+            )}
+          >
+            <MenuIcon open={menuOpen} />
+          </button>
+        </div>
       </Container>
 
       {/* Mobile menu */}

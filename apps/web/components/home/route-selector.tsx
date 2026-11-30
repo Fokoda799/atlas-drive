@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CarFront, Plane } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DELIVERY_CITIES, DeliveryCitySlug } from "@/lib/locations";
@@ -153,8 +153,8 @@ export function RouteSelector({
   const [dist, setDist] = useState(0);
   const distRef = useRef(0);
   const initialised = useRef(false);
-  const [routeAnimationStarted, setRouteAnimationStarted] = useState(false);
-  const [routeAnimationComplete, setRouteAnimationComplete] = useState(false);  
+  const [routeAnimationStarted, setRouteAnimationStarted] = useState(false); 
+  const routeMaskId = useId();
 
   const targetIdx = STOPS.findIndex((s) => s.city.slug === selectedCity);
 
@@ -241,7 +241,6 @@ export function RouteSelector({
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setRouteAnimationStarted(true);
-      setRouteAnimationComplete(true);
       return;
     }
 
@@ -282,6 +281,34 @@ export function RouteSelector({
               strokeLinejoin="round"
               strokeLinecap="round"
             />
+            <defs>
+              <mask
+                id={routeMaskId}
+                maskUnits="userSpaceOnUse"
+                maskContentUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width={W}
+                height={H}
+              >
+                <path
+                  d={ROUTE_PATH}
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  pathLength={1}
+                  strokeDasharray="1"
+                  strokeDashoffset={routeAnimationStarted ? 0 : 1}
+                  style={{
+                    transition: routeAnimationStarted
+                      ? "stroke-dashoffset 3.5s ease-in-out"
+                      : "none",
+                  }}
+                />
+              </mask>
+            </defs>
+
             <path
               ref={pathRef}
               d={ROUTE_PATH}
@@ -292,27 +319,8 @@ export function RouteSelector({
               strokeWidth={2.5}
               strokeLinecap="round"
               strokeLinejoin="round"
-
-              pathLength={routeAnimationComplete ? undefined : 1}
-
-              strokeDasharray={
-                routeAnimationComplete ? "9 9" : "1"
-              }
-
-              strokeDashoffset={routeAnimationStarted ? 0 : 1}
-
-              style={{
-                transition:
-                  routeAnimationStarted && !routeAnimationComplete
-                    ? "stroke-dashoffset 3.5s cubic-bezier(0.4, 0, 0.2, 1)"
-                    : "none",
-              }}
-
-              onTransitionEnd={(event) => {
-                if (event.propertyName === "stroke-dashoffset") {
-                  setRouteAnimationComplete(true);
-                }
-              }}
+              strokeDasharray="9 9"
+              mask={`url(#${routeMaskId})`}
             />
           </svg>
 

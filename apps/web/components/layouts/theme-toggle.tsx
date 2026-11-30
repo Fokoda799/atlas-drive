@@ -46,7 +46,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       className={cn(
         "flex size-11 items-center justify-center transition-colors",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-        "rounded-md border border-border text-foreground hover:bg-foreground/10",
+        "rounded-md",
         className
       )}
     >
