@@ -99,8 +99,23 @@ const STOPS = DELIVERY_CITIES.flatMap((city) => {
   return geo ? [{ city, geo, xy: project(geo.city) }] : [];
 });
 
+const ROUTE_ORDER = [
+  "tanger",
+  "rabat",
+  "casablanca",
+  "marrakech",
+];
+
+const ROUTE_STOPS = ROUTE_ORDER.flatMap((slug) => {
+  const stop = STOPS.find((s) => s.city.slug === slug);
+  return stop ? [stop] : [];
+});
+
 const ROUTE_PATH = smoothPath(
-  STOPS.flatMap((s) => [s.xy, ...(s.geo.via ?? []).map(project)]),
+  ROUTE_STOPS.flatMap((s) => [
+    s.xy,
+    ...(s.geo.via ?? []).map(project),
+  ]),
 );
 
 function smoothPath(pts: XY[]): string {
@@ -138,6 +153,8 @@ export function RouteSelector({
   const [dist, setDist] = useState(0);
   const distRef = useRef(0);
   const initialised = useRef(false);
+  const [routeAnimationStarted, setRouteAnimationStarted] = useState(false);
+  const [routeAnimationComplete, setRouteAnimationComplete] = useState(false);  
 
   const targetIdx = STOPS.findIndex((s) => s.city.slug === selectedCity);
 
@@ -221,6 +238,20 @@ export function RouteSelector({
     }
   }
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setRouteAnimationStarted(true);
+      setRouteAnimationComplete(true);
+      return;
+    }
+
+    const raf = requestAnimationFrame(() => {
+      setRouteAnimationStarted(true);
+    });
+
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <aside className="flex h-full flex-col rounded-2xl bg-secondary p-5 text-secondary-foreground sm:p-8">
       <fieldset className="flex min-w-0 flex-1 flex-col">
@@ -261,7 +292,27 @@ export function RouteSelector({
               strokeWidth={2.5}
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeDasharray="9 9"
+
+              pathLength={routeAnimationComplete ? undefined : 1}
+
+              strokeDasharray={
+                routeAnimationComplete ? "9 9" : "1"
+              }
+
+              strokeDashoffset={routeAnimationStarted ? 0 : 1}
+
+              style={{
+                transition:
+                  routeAnimationStarted && !routeAnimationComplete
+                    ? "stroke-dashoffset 3.5s cubic-bezier(0.4, 0, 0.2, 1)"
+                    : "none",
+              }}
+
+              onTransitionEnd={(event) => {
+                if (event.propertyName === "stroke-dashoffset") {
+                  setRouteAnimationComplete(true);
+                }
+              }}
             />
           </svg>
 

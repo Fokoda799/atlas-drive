@@ -11,6 +11,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 import { getLocalePathname } from "@/lib/seo/alternates";
 import { LocationFaq } from "@/components/location/location-faq";
 import { MoroccoLocations } from "@/components/home/morocco-locations";
+import { BackToTop } from "@/components/ui/back-to-top";
 
 interface HomePageProps {
   params: Promise<{
@@ -106,8 +107,12 @@ export default async function HomePage({
         <WhyKelvoCars />
         <HowItWorks />
         <LocationFaq heading={tFaq("heading")} items={faqItems} />
-        <FinalCta />
+        <div id="final-cta">
+          <FinalCta />
+        </div>
       </main>
+
+      <BackToTop />
     </>
   );
 }

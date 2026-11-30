@@ -44,7 +44,7 @@ export function HeroSearch({ initialSearch, header }: HeroSearchProps) {
   const formRef = useRef<HTMLDivElement>(null);
 
   const handleArrival = () => {
-    if (window.matchMedia("(min-width: 1024px)").matches) return;
+  if (window.matchMedia("(min-width: 1024px)").matches) return;
 
     formRef.current?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches

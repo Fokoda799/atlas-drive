@@ -24,7 +24,7 @@ export async function Hero({ initialSearch }: HeroProps) {
           initialSearch={initialSearch}
           header={
             <div className="max-w-2xl">
-              <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl xl:text-5xl">
+              <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-4xl xl:text-5xl">
                 {t("title")}
               </h1>
               <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
