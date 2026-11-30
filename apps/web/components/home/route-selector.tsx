@@ -8,6 +8,7 @@ import { DELIVERY_CITIES, DeliveryCitySlug } from "@/lib/locations";
 interface RouteSelectorProps {
   selectedCity: DeliveryCitySlug;
   onSelectCity: (city: DeliveryCitySlug) => void;
+  onArrival?: () => void;
 }
 
 /* ---------- Map geometry (lon/lat -> SVG space) ---------- */
@@ -128,6 +129,7 @@ const MAX_MS = 2000;
 export function RouteSelector({
   selectedCity,
   onSelectCity,
+  onArrival,
 }: RouteSelectorProps) {
   const t = useTranslations("hero");
 
@@ -198,11 +200,15 @@ export function RouteSelector({
       const d = from + (target - from) * easeInOut(p);
       distRef.current = d;
       setDist(d);
-      if (p < 1) raf = requestAnimationFrame(tick);
+      if (p < 1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        onArrival?.();
+      }
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [lens, targetIdx]);
+  }, [lens, targetIdx, onArrival]);
 
   let carPos: XY | null = null;
   if (targetIdx >= 0) {
@@ -288,7 +294,7 @@ export function RouteSelector({
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-muted bg-secondary transition-colors group-hover:border-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-secondary"
+                className="pointer-events-none absolute left-1/2 top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-secondary-foreground bg-secondary transition-colors group-hover:border-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-secondary"
               />
               <span
                 className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap leading-tight ${

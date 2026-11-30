@@ -60,7 +60,7 @@ export function LanguageSwitcher() {
         aria-expanded={open}
         aria-label={t("languageSelectorLabel")}
         className={cn(
-          "flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted",
+          "flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
         )}
       >

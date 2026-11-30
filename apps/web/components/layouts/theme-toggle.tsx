@@ -44,13 +44,14 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-pressed={theme === "dark"}
       onClick={toggleTheme}
       className={cn(
-        "flex size-11 items-center justify-center rounded-full text-foreground",
-        "hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+        "flex size-11 items-center justify-center transition-colors",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+        "rounded-md border border-border text-foreground hover:bg-foreground/10",
         className
       )}
     >
       {theme === "dark" ? (
-        <Sun size={18} aria-hidden="true" />
+        <Sun size={18} aria-hidden="true"/>
       ) : (
         <Moon size={18} aria-hidden="true" />
       )}

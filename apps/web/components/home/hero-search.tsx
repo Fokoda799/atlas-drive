@@ -1,7 +1,12 @@
+
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { DELIVERY_CITIES, DeliveryCitySlug, getDeliveryCity } from "@/lib/locations";
+import { useRef, useState, type ReactNode } from "react";
+import {
+  DELIVERY_CITIES,
+  type DeliveryCitySlug,
+  getDeliveryCity,
+} from "@/lib/locations";
 import { RouteSelector } from "./route-selector";
 import { RequestForm } from "./request-form";
 
@@ -17,20 +22,69 @@ interface HeroSearchProps {
 
 export function HeroSearch({ initialSearch, header }: HeroSearchProps) {
   const initialCity = getDeliveryCity(initialSearch?.pickupCity)?.slug;
+
   const [selectedCity, setSelectedCity] = useState<DeliveryCitySlug>(
     initialCity ?? DELIVERY_CITIES[2].slug,
   );
 
-  return (
-    <div className="grid w-full gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(21rem,0.92fr)] lg:items-stretch lg:gap-12">
-      <div className="flex flex-col gap-8">
-        {header}
-        <RequestForm selectedCity={selectedCity} initialSearch={initialSearch} />
+  const handleSelectCity = (city: DeliveryCitySlug) => {
+    setSelectedCity(city);
+
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+          .matches
+          ? "auto"
+          : "smooth",
+        block: "center",
+      });
+    });
+  };
+
+  const formRef = useRef<HTMLDivElement>(null);
+
+  const handleArrival = () => {
+    if (window.matchMedia("(min-width: 1024px)").matches) return;
+
+    formRef.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "center",
+    });
+  };
+
+ return (
+  <div className="grid w-full gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(21rem,0.92fr)] lg:items-stretch lg:gap-12">
+
+    {/* Mobile: title first, map second */}
+    <div className="flex flex-col gap-8">
+      {header}
+
+      <div className="lg:hidden">
+        <RouteSelector
+          selectedCity={selectedCity}
+          onSelectCity={setSelectedCity}
+          onArrival={handleArrival}
+        />
       </div>
+
+      <div ref={formRef} id="rental-form" className="scroll-mt-24">
+        <RequestForm
+          selectedCity={selectedCity}
+          initialSearch={initialSearch}
+        />
+      </div>
+    </div>
+
+    {/* Desktop: map on the right */}
+    <div className="hidden lg:block">
       <RouteSelector
         selectedCity={selectedCity}
         onSelectCity={setSelectedCity}
       />
     </div>
-  );
+
+  </div>
+);
 }

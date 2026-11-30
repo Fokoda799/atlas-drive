@@ -13,38 +13,27 @@ export function BrandWordmark({
   reverseSymbol = false,
 }: BrandWordmarkProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2", className)}>
-      {reverseSymbol ? (
+    <span className={cn("inline-flex items-center gap-1", className)}>
+      <>
+        <Image
+          src="/images/kelvo-symbol.png"
+          alt=""
+          aria-hidden="true"
+          width={40}
+          height={40}
+          className={cn("brand-symbol-regular h-10 w-10 shrink-0 object-contain", symbolClassName)}
+        />
         <Image
           src="/images/kelvo-symbol-reverse.png"
           alt=""
           aria-hidden="true"
           width={40}
           height={40}
-          className={cn("h-9 w-9 shrink-0 object-contain", symbolClassName)}
+          className={cn("brand-symbol-reverse h-10 w-10 shrink-0 object-contain", symbolClassName)}
         />
-      ) : (
-        <>
-          <Image
-            src="/images/kelvo-symbol.png"
-            alt=""
-            aria-hidden="true"
-            width={40}
-            height={40}
-            className={cn("brand-symbol-regular h-9 w-9 shrink-0 object-contain", symbolClassName)}
-          />
-          <Image
-            src="/images/kelvo-symbol-reverse.png"
-            alt=""
-            aria-hidden="true"
-            width={40}
-            height={40}
-            className={cn("brand-symbol-reverse h-9 w-9 shrink-0 object-contain", symbolClassName)}
-          />
-        </>
-      )}
-      <span className="whitespace-nowrap text-lg tracking-tight">
-        <span className="font-semibold">Kelvo</span>{" "}
+      </>
+      <span className="whitespace-nowrap text-xl tracking-tight selection:text-primary">
+        <span className="font-semibold">Kelvo</span>
         <span className="font-light">Cars</span>
       </span>
     </span>

@@ -186,7 +186,7 @@ export function RequestForm({ selectedCity, initialSearch }: RequestFormProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t("whatsappCta")}
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-border px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex min-h-11 items-center justify-center rounded-md border border-border px-5 text-sm font-medium text-foreground transition-colors hover:bg-green-500/10 hover:text-green-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {t("whatsappCta")}
           </TrackedContactLink>

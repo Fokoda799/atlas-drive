@@ -73,8 +73,7 @@ export function Navbar() {
           href={homePath}
           className={cn(
             "inline-flex min-h-11 items-center rounded-md transition-colors duration-300",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-            !glass ? "text-foreground" : "text-secondary-foreground"
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary text-foreground",
           )}
         >
           <BrandWordmark reverseSymbol={glass} />
@@ -92,8 +91,7 @@ export function Navbar() {
                 "after:scale-x-0 after:bg-primary",
                 "after:transition-transform after:duration-200",
                 "hover:after:scale-x-100",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                !glass ? "text-foreground" : "text-secondary-foreground"
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary text-foreground",
               )}
             >
               {link.label}
@@ -111,22 +109,18 @@ export function Navbar() {
             aria-label={t("whatsapp")}
             className={cn(
               "inline-flex min-h-11 items-center justify-center rounded-md border px-3 text-sm font-medium",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-              glass
-                ? "border-secondary-foreground/60 text-secondary-foreground hover:bg-secondary-foreground/10"
-                : "border-border text-foreground hover:bg-muted"
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary border-border text-foreground hover:bg-green-500/10 hover:text-green-500",
             )}
           >
             {t("whatsapp")}
           </TrackedContactLink>
-          <ThemeToggle className={glass ? "text-secondary-foreground hover:bg-secondary-foreground/10" : undefined} />
           <LanguageSwitcher />
+          <ThemeToggle/>
         </div>
 
         <ThemeToggle
           className={cn(
             "md:hidden",
-            glass && "text-secondary-foreground hover:bg-secondary-foreground/10"
           )}
         />
 
