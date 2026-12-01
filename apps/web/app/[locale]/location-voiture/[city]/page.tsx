@@ -63,9 +63,9 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     alternates: CITY_CONTENT[citySlug].ready
       ? localeAlternates
       : { canonical: localeAlternates.canonical },
-    ...(!CITY_CONTENT[citySlug].ready && {
-      robots: { index: false, follow: true },
-    }),
+    robots: CITY_CONTENT[citySlug].ready
+      ? undefined
+      : { index: false, follow: true },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
@@ -142,7 +142,7 @@ export default async function CityLocationPage({ params }: CityPageProps) {
       </section>
 
       <LocationSection heading={labels.deliveryHeading}>
-        <p>{content.deliveryNotes}</p>
+        <p className="whitespace-pre-line">{content.deliveryNotes}</p>
         {content.airport && <p>{content.airport}</p>}
       </LocationSection>
 

@@ -25,346 +25,318 @@ type CityContentEntry = {
 } & Record<CityPageLocale, CityLocaleContent>;
 
 export const CITY_CONTENT = {
-  tanger: {
-    ready: false,
-    fr: {
-      metaDescription:
-        "TODO content : location voiture à Tanger, livrée en ville et à l’Aéroport Ibn Battouta. Détails à compléter avant prise en charge avec Kelvo Cars.",
-      heroTitle: "Location de voiture à Tanger",
-      intro:
-        "TODO content : présentation de la location de voiture à Tanger et informations utiles pour votre séjour.",
-      airport: "Aéroport Ibn Battouta",
-      deliveryNotes:
-        "TODO content : modalités de livraison à Tanger et à l'aéroport.",
-      whyHere: [
-        "TODO content : informations locales pour préparer vos déplacements à Tanger.",
-        "TODO content : conseils pratiques à compléter avec les détails propres à la ville.",
+  "tanger": {
+    "ready": true,
+    "fr": {
+      "metaDescription": "Location de voiture à Tanger, livrée à votre adresse ou à l'aéroport Ibn Battouta. Livraison payante selon la zone. Demande en ligne, réponse par WhatsApp.",
+      "heroTitle": "Location de voiture à Tanger avec livraison",
+      "intro": "Louez une voiture à Tanger et recevez-la à votre adresse ou à l'aéroport Ibn Battouta. Envoyez votre demande en ligne : nous vous répondons par téléphone ou WhatsApp, de 8h à 22h, heure du Maroc.",
+      "airport": "Aéroport Ibn Battouta",
+      "deliveryNotes": "Livraison à l'adresse de votre choix à Tanger ou à l'aéroport Ibn Battouta.\nLa livraison est payante. Le tarif dépend de la zone et vous est annoncé à la confirmation.\nLe paiement et la caution se font en espèces. Le contrat est signé à la remise de la voiture.",
+      "whyHere": [
+        "Tanger est la porte d'entrée du nord du Maroc. Beaucoup de voyageurs y arrivent par l'aéroport ou par le port, puis continuent vers Asilah, Tétouan et Chefchaouen, ou vers Rabat et Casablanca par l'autoroute.",
+        "Une voiture livrée à votre arrivée vous évite de chercher une agence avec vos bagages. Vous indiquez la date et le lieu, nous préparons la remise."
       ],
-      faq: [
+      "faq": [
         {
-          question: "Comment organiser une livraison à Tanger ?",
-          answer: "TODO content : les détails de livraison seront ajoutés.",
+          "question": "Livrez-vous la voiture à l'aéroport Ibn Battouta ?",
+          "answer": "Oui. Choisissez « Aéroport » dans le formulaire. La livraison est payante et le tarif dépend de la zone."
         },
         {
-          question: "La voiture peut-elle être livrée à l'aéroport ?",
-          answer: "TODO content : les modalités de livraison à l'aéroport seront précisées.",
+          "question": "Quelles sont les conditions pour louer à Tanger ?",
+          "answer": "Il faut avoir 18 ans minimum et un permis de plus de 2 ans. Le contrat est signé à la remise de la voiture."
         },
         {
-          question: "Comment envoyer une demande de location ?",
-          answer: "TODO content : les étapes de réservation seront ajoutées.",
-        },
-      ],
+          "question": "Comment payer ?",
+          "answer": "En espèces uniquement, pour la location comme pour la caution."
+        }
+      ]
     },
-    en: {
-      metaDescription:
-        "TODO content: car rental in Tangier, delivered in the city and at Ibn Battouta Airport. Local details will help you plan pickup with Kelvo Cars.",
-      heroTitle: "Car rental in Tangier",
-      intro:
-        "TODO content: an introduction to car rental in Tangier and useful information for your stay.",
-      airport: "Ibn Battouta Airport",
-      deliveryNotes:
-        "TODO content: delivery details for Tangier and its airport.",
-      whyHere: [
-        "TODO content: local information to help you plan trips around Tangier.",
-        "TODO content: practical guidance to be completed with city-specific details.",
+    "en": {
+      "metaDescription": "Car rental in Tangier, delivered to your address or Ibn Battouta Airport. Delivery fee by zone. Request online and we reply by phone or WhatsApp.",
+      "heroTitle": "Car rental in Tangier with delivery",
+      "intro": "Rent a car in Tangier and get it at your address or at Ibn Battouta Airport. Send your request online: we reply by phone or WhatsApp, every day from 8am to 10pm Morocco time.",
+      "airport": "Ibn Battouta Airport",
+      "deliveryNotes": "Delivery to the address of your choice in Tangier or to Ibn Battouta Airport.\nDelivery is charged. The fee depends on the zone and is confirmed when we answer your request.\nPayment and the deposit are in cash. The contract is signed when the car is handed over.",
+      "whyHere": [
+        "Tangier is the gateway to northern Morocco. Many travelers arrive at the airport or the port, then head to Asilah, Tetouan and Chefchaouen, or to Rabat and Casablanca by motorway.",
+        "A car delivered on arrival saves you from looking for an office with your luggage. You tell us the date and place, and we prepare the handover."
       ],
-      faq: [
+      "faq": [
         {
-          question: "How can I arrange delivery in Tangier?",
-          answer: "TODO content: delivery details will be added.",
+          "question": "Do you deliver the car to Ibn Battouta Airport?",
+          "answer": "Yes. Choose \"Airport\" in the form. Delivery is charged and the fee depends on the zone."
         },
         {
-          question: "Can the car be delivered to the airport?",
-          answer: "TODO content: airport delivery details will be added.",
+          "question": "What are the requirements to rent in Tangier?",
+          "answer": "You must be at least 18 and have held a license for more than 2 years. The contract is signed when the car is handed over."
         },
         {
-          question: "How do I send a rental request?",
-          answer: "TODO content: reservation steps will be added.",
-        },
-      ],
+          "question": "How do I pay?",
+          "answer": "In cash only, for the rental and for the deposit."
+        }
+      ]
     },
-    ar: {
-      metaDescription:
-        "محتوى TODO: كراء سيارة في طنجة مع التوصيل داخل المدينة وإلى مطار ابن بطوطة. ستضاف تفاصيل محلية لمساعدتك في التخطيط للاستلام من Kelvo Cars قريبًا.",
-      heroTitle: "كراء سيارة في طنجة",
-      intro:
-        "محتوى TODO: مقدمة عن كراء السيارات في طنجة ومعلومات مفيدة لإقامتك.",
-      airport: "مطار ابن بطوطة",
-      deliveryNotes: "محتوى TODO: تفاصيل التوصيل في طنجة وإلى المطار.",
-      whyHere: [
-        "محتوى TODO: معلومات محلية للمساعدة في التخطيط لتنقلاتك في طنجة.",
-        "محتوى TODO: نصائح عملية ستكتمل بتفاصيل خاصة بالمدينة.",
+    "ar": {
+      "metaDescription": "كراء سيارة في طنجة مع التوصيل إلى عنوانك أو إلى مطار ابن بطوطة. التوصيل مؤدى عنه حسب المنطقة. أرسل طلبك عبر الإنترنت.",
+      "heroTitle": "كراء سيارة في طنجة مع التوصيل",
+      "intro": "اكترِ سيارة في طنجة واستلمها في عنوانك أو في مطار ابن بطوطة. أرسل طلبك عبر الإنترنت وسنرد عليك بالهاتف أو عبر واتساب، كل يوم من الثامنة صباحًا إلى العاشرة مساءً بتوقيت المغرب.",
+      "airport": "مطار ابن بطوطة",
+      "deliveryNotes": "التوصيل إلى العنوان الذي تختاره في طنجة أو إلى مطار ابن بطوطة.\nالتوصيل مؤدى عنه، ويختلف ثمنه حسب المنطقة، ونخبرك به عند تأكيد الطلب.\nيتم أداء الكراء ومبلغ الضمان نقدًا، ويوقَّع العقد عند تسليم السيارة.",
+      "whyHere": [
+        "طنجة بوابة شمال المغرب. يصل إليها كثير من المسافرين عبر المطار أو الميناء، ثم يتابعون نحو أصيلة وتطوان وشفشاون، أو نحو الرباط والدار البيضاء عبر الطريق السيار.",
+        "سيارة تصلك عند وصولك توفر عليك البحث عن وكالة وأنت تحمل أمتعتك. تخبرنا بتاريخ ومكان الاستلام، ونحن نجهز التسليم."
       ],
-      faq: [
+      "faq": [
         {
-          question: "كيف يمكن ترتيب التوصيل في طنجة؟",
-          answer: "محتوى TODO: ستضاف تفاصيل التوصيل.",
+          "question": "هل تسلمون السيارة في مطار ابن بطوطة؟",
+          "answer": "نعم. اختر «مطار» في النموذج. التوصيل مؤدى عنه ويختلف ثمنه حسب المنطقة."
         },
         {
-          question: "هل يمكن توصيل السيارة إلى المطار؟",
-          answer: "محتوى TODO: ستضاف تفاصيل التوصيل إلى المطار.",
+          "question": "ما شروط الكراء في طنجة؟",
+          "answer": "يجب ألا يقل سنك عن 18 سنة وأن تتوفر على رخصة سياقة مضى عليها أكثر من سنتين. يوقَّع العقد عند تسليم السيارة."
         },
         {
-          question: "كيف أرسل طلب كراء؟",
-          answer: "محتوى TODO: ستضاف خطوات الحجز.",
-        },
-      ],
-    },
+          "question": "كيف يتم الأداء؟",
+          "answer": "نقدًا فقط، سواء للكراء أو لمبلغ الضمان."
+        }
+      ]
+    }
   },
-  rabat: {
-    ready: false,
-    fr: {
-      metaDescription:
-        "TODO content : location voiture à Rabat, livrée en ville et à l’Aéroport Rabat-Salé. Détails à compléter avant prise en charge avec Kelvo Cars.",
-      heroTitle: "Location de voiture à Rabat",
-      intro:
-        "TODO content : présentation de la location de voiture à Rabat et informations utiles pour votre séjour.",
-      airport: "Aéroport Rabat-Salé",
-      deliveryNotes:
-        "TODO content : modalités de livraison à Rabat et à l'aéroport.",
-      whyHere: [
-        "TODO content : informations locales pour préparer vos déplacements à Rabat.",
-        "TODO content : conseils pratiques à compléter avec les détails propres à la ville.",
+  "rabat": {
+    "ready": true,
+    "fr": {
+      "metaDescription": "Location de voiture à Rabat, livrée à votre adresse ou à l'aéroport Rabat-Salé. Livraison payante selon la zone. Demande en ligne, réponse par WhatsApp.",
+      "heroTitle": "Location de voiture à Rabat avec livraison",
+      "intro": "Louez une voiture à Rabat et recevez-la à votre adresse ou à l'aéroport Rabat-Salé. Envoyez votre demande en ligne : nous vous répondons par téléphone ou WhatsApp, de 8h à 22h, heure du Maroc.",
+      "airport": "Aéroport Rabat-Salé",
+      "deliveryNotes": "Livraison à l'adresse de votre choix à Rabat ou à l'aéroport Rabat-Salé.\nLa livraison est payante. Le tarif dépend de la zone et vous est annoncé à la confirmation.\nLe paiement et la caution se font en espèces. Le contrat est signé à la remise de la voiture.",
+      "whyHere": [
+        "Rabat est la capitale du Maroc. On s'y déplace pour les rendez-vous administratifs, les missions professionnelles, ou pour visiter la Kasbah des Oudayas et la tour Hassan.",
+        "La ville est reliée à Casablanca par l'autoroute, à environ une heure de route, et à Tanger vers le nord. Une voiture livrée à Rabat vous laisse circuler à votre rythme, y compris pour une journée dans une autre ville."
       ],
-      faq: [
+      "faq": [
         {
-          question: "Comment organiser une livraison à Rabat ?",
-          answer: "TODO content : les détails de livraison seront ajoutés.",
+          "question": "Livrez-vous la voiture à l'aéroport Rabat-Salé ?",
+          "answer": "Oui. Choisissez « Aéroport » dans le formulaire. La livraison est payante et le tarif dépend de la zone."
         },
         {
-          question: "La voiture peut-elle être livrée à l'aéroport ?",
-          answer: "TODO content : les modalités de livraison à l'aéroport seront précisées.",
+          "question": "Quelles sont les conditions pour louer à Rabat ?",
+          "answer": "Il faut avoir 18 ans minimum et un permis de plus de 2 ans. Le contrat est signé à la remise de la voiture."
         },
         {
-          question: "Comment envoyer une demande de location ?",
-          answer: "TODO content : les étapes de réservation seront ajoutées.",
-        },
-      ],
+          "question": "Comment envoyer ma demande ?",
+          "answer": "Remplissez le formulaire avec la ville, la date et le type de voiture. Nous confirmons par téléphone ou WhatsApp."
+        }
+      ]
     },
-    en: {
-      metaDescription:
-        "TODO content: car rental in Rabat, delivered in the city and at Rabat-Salé Airport. Local details will help you plan pickup with Kelvo Cars.",
-      heroTitle: "Car rental in Rabat",
-      intro:
-        "TODO content: an introduction to car rental in Rabat and useful information for your stay.",
-      airport: "Rabat-Salé Airport",
-      deliveryNotes:
-        "TODO content: delivery details for Rabat and its airport.",
-      whyHere: [
-        "TODO content: local information to help you plan trips around Rabat.",
-        "TODO content: practical guidance to be completed with city-specific details.",
+    "en": {
+      "metaDescription": "Car rental in Rabat, delivered to your address or Rabat-Salé Airport. Delivery fee by zone. Request online and we reply by phone or WhatsApp.",
+      "heroTitle": "Car rental in Rabat with delivery",
+      "intro": "Rent a car in Rabat and get it at your address or at Rabat-Salé Airport. Send your request online: we reply by phone or WhatsApp, every day from 8am to 10pm Morocco time.",
+      "airport": "Rabat-Salé Airport",
+      "deliveryNotes": "Delivery to the address of your choice in Rabat or to Rabat-Salé Airport.\nDelivery is charged. The fee depends on the zone and is confirmed when we answer your request.\nPayment and the deposit are in cash. The contract is signed when the car is handed over.",
+      "whyHere": [
+        "Rabat is the capital of Morocco. People come for administrative appointments, business trips, or to visit the Kasbah of the Udayas and the Hassan Tower.",
+        "The city is linked to Casablanca by motorway, about an hour away, and to Tangier to the north. A car delivered in Rabat lets you move at your own pace, including for a day in another city."
       ],
-      faq: [
+      "faq": [
         {
-          question: "How can I arrange delivery in Rabat?",
-          answer: "TODO content: delivery details will be added.",
+          "question": "Do you deliver the car to Rabat-Salé Airport?",
+          "answer": "Yes. Choose \"Airport\" in the form. Delivery is charged and the fee depends on the zone."
         },
         {
-          question: "Can the car be delivered to the airport?",
-          answer: "TODO content: airport delivery details will be added.",
+          "question": "What are the requirements to rent in Rabat?",
+          "answer": "You must be at least 18 and have held a license for more than 2 years. The contract is signed when the car is handed over."
         },
         {
-          question: "How do I send a rental request?",
-          answer: "TODO content: reservation steps will be added.",
-        },
-      ],
+          "question": "How do I send my request?",
+          "answer": "Fill in the form with the city, the date and the car type. We confirm by phone or WhatsApp."
+        }
+      ]
     },
-    ar: {
-      metaDescription:
-        "محتوى TODO: كراء سيارة في الرباط مع التوصيل داخل المدينة وإلى مطار الرباط سلا. ستضاف تفاصيل محلية لمساعدتك في التخطيط للاستلام من Kelvo Cars قريبًا.",
-      heroTitle: "كراء سيارة في الرباط",
-      intro:
-        "محتوى TODO: مقدمة عن كراء السيارات في الرباط ومعلومات مفيدة لإقامتك.",
-      airport: "مطار الرباط سلا",
-      deliveryNotes: "محتوى TODO: تفاصيل التوصيل في الرباط وإلى المطار.",
-      whyHere: [
-        "محتوى TODO: معلومات محلية للمساعدة في التخطيط لتنقلاتك في الرباط.",
-        "محتوى TODO: نصائح عملية ستكتمل بتفاصيل خاصة بالمدينة.",
+    "ar": {
+      "metaDescription": "كراء سيارة في الرباط مع التوصيل إلى عنوانك أو إلى مطار الرباط سلا. التوصيل مؤدى عنه حسب المنطقة. أرسل طلبك عبر الإنترنت.",
+      "heroTitle": "كراء سيارة في الرباط مع التوصيل",
+      "intro": "اكترِ سيارة في الرباط واستلمها في عنوانك أو في مطار الرباط سلا. أرسل طلبك عبر الإنترنت وسنرد عليك بالهاتف أو عبر واتساب، كل يوم من الثامنة صباحًا إلى العاشرة مساءً بتوقيت المغرب.",
+      "airport": "مطار الرباط سلا",
+      "deliveryNotes": "التوصيل إلى العنوان الذي تختاره في الرباط أو إلى مطار الرباط سلا.\nالتوصيل مؤدى عنه، ويختلف ثمنه حسب المنطقة، ونخبرك به عند تأكيد الطلب.\nيتم أداء الكراء ومبلغ الضمان نقدًا، ويوقَّع العقد عند تسليم السيارة.",
+      "whyHere": [
+        "الرباط هي عاصمة المغرب. يقصدها الناس لقضاء أغراض إدارية أو مهنية، أو لزيارة قصبة الأوداية وصومعة حسان.",
+        "ترتبط المدينة بالدار البيضاء عبر الطريق السيار على بعد نحو ساعة، وبطنجة في اتجاه الشمال. سيارة تُسلَّم لك في الرباط تتيح لك التنقل بالوتيرة التي تناسبك، ولو ليوم واحد في مدينة أخرى."
       ],
-      faq: [
+      "faq": [
         {
-          question: "كيف يمكن ترتيب التوصيل في الرباط؟",
-          answer: "محتوى TODO: ستضاف تفاصيل التوصيل.",
+          "question": "هل تسلمون السيارة في مطار الرباط سلا؟",
+          "answer": "نعم. اختر «مطار» في النموذج. التوصيل مؤدى عنه ويختلف ثمنه حسب المنطقة."
         },
         {
-          question: "هل يمكن توصيل السيارة إلى المطار؟",
-          answer: "محتوى TODO: ستضاف تفاصيل التوصيل إلى المطار.",
+          "question": "ما شروط الكراء في الرباط؟",
+          "answer": "يجب ألا يقل سنك عن 18 سنة وأن تتوفر على رخصة سياقة مضى عليها أكثر من سنتين. يوقَّع العقد عند تسليم السيارة."
         },
         {
-          question: "كيف أرسل طلب كراء؟",
-          answer: "محتوى TODO: ستضاف خطوات الحجز.",
-        },
-      ],
-    },
+          "question": "كيف أرسل طلبي؟",
+          "answer": "املأ النموذج بالمدينة والتاريخ ونوع السيارة. نؤكد لك الطلب بالهاتف أو عبر واتساب."
+        }
+      ]
+    }
   },
-  berrechid: {
-    ready: false,
-    fr: {
-      metaDescription:
-        "TODO content : location voiture à Berrechid, livraison en ville. Informations pratiques à compléter avec Kelvo Cars avant la prise en charge.",
-      heroTitle: "Location de voiture à Berrechid",
-      intro:
-        "TODO content : présentation de la location de voiture à Berrechid et informations utiles pour votre séjour.",
-      airport: null,
-      deliveryNotes: "TODO content : modalités de livraison à Berrechid.",
-      whyHere: [
-        "TODO content : informations locales pour préparer vos déplacements à Berrechid.",
-        "TODO content : conseils pratiques à compléter avec les détails propres à la ville.",
+  "berrechid": {
+    "ready": true,
+    "fr": {
+      "metaDescription": "Location de voiture à Berrechid, livrée à l'adresse de votre choix, sur l'axe Casablanca–Marrakech. Livraison payante selon la zone. Demande en ligne.",
+      "heroTitle": "Location de voiture à Berrechid avec livraison",
+      "intro": "Louez une voiture à Berrechid et recevez-la à l'adresse de votre choix. Envoyez votre demande en ligne : nous vous répondons par téléphone ou WhatsApp, de 8h à 22h, heure du Maroc.",
+      "airport": null,
+      "deliveryNotes": "Livraison à l'adresse de votre choix à Berrechid.\nLa livraison est payante. Le tarif dépend de la zone et vous est annoncé à la confirmation.\nLe paiement et la caution se font en espèces. Le contrat est signé à la remise de la voiture.",
+      "whyHere": [
+        "Berrechid se trouve à environ 30 km au sud de Casablanca, sur l'axe Casablanca–Marrakech. C'est une ville d'activité où l'on circule surtout en voiture.",
+        "Une voiture livrée chez vous évite le détour par Casablanca. Vous pouvez ensuite rejoindre Casablanca, Settat ou Marrakech à votre rythme."
       ],
-      faq: [
+      "faq": [
         {
-          question: "Comment organiser une livraison à Berrechid ?",
-          answer: "TODO content : les détails de livraison seront ajoutés.",
+          "question": "Livrez-vous la voiture à Berrechid ?",
+          "answer": "Oui, à l'adresse de votre choix. La livraison est payante et le tarif dépend de la zone."
         },
         {
-          question: "Où la voiture peut-elle être livrée ?",
-          answer: "TODO content : les lieux de livraison seront précisés.",
+          "question": "Quelles sont les conditions pour louer ?",
+          "answer": "Il faut avoir 18 ans minimum et un permis de plus de 2 ans. Le contrat est signé à la remise de la voiture."
         },
         {
-          question: "Comment envoyer une demande de location ?",
-          answer: "TODO content : les étapes de réservation seront ajoutées.",
-        },
-      ],
+          "question": "Comment payer ?",
+          "answer": "En espèces uniquement, pour la location comme pour la caution."
+        }
+      ]
     },
-    en: {
-      metaDescription:
-        "TODO content: car rental in Berrechid with city delivery. More local details will be added to help you plan pickup with Kelvo Cars in Morocco.",
-      heroTitle: "Car rental in Berrechid",
-      intro:
-        "TODO content: an introduction to car rental in Berrechid and useful information for your stay.",
-      airport: null,
-      deliveryNotes: "TODO content: delivery details for Berrechid.",
-      whyHere: [
-        "TODO content: local information to help you plan trips around Berrechid.",
-        "TODO content: practical guidance to be completed with city-specific details.",
+    "en": {
+      "metaDescription": "Car rental in Berrechid, delivered to the address of your choice on the Casablanca–Marrakech route. Delivery fee by zone. Request online.",
+      "heroTitle": "Car rental in Berrechid with delivery",
+      "intro": "Rent a car in Berrechid and get it at the address of your choice. Send your request online: we reply by phone or WhatsApp, every day from 8am to 10pm Morocco time.",
+      "airport": null,
+      "deliveryNotes": "Delivery to the address of your choice in Berrechid.\nDelivery is charged. The fee depends on the zone and is confirmed when we answer your request.\nPayment and the deposit are in cash. The contract is signed when the car is handed over.",
+      "whyHere": [
+        "Berrechid is about 30 km south of Casablanca, on the Casablanca–Marrakech route. It is a working town where most people get around by car.",
+        "A car delivered to your door saves the detour through Casablanca. You can then reach Casablanca, Settat or Marrakech at your own pace."
       ],
-      faq: [
+      "faq": [
         {
-          question: "How can I arrange delivery in Berrechid?",
-          answer: "TODO content: delivery details will be added.",
+          "question": "Do you deliver the car in Berrechid?",
+          "answer": "Yes, to the address of your choice. Delivery is charged and the fee depends on the zone."
         },
         {
-          question: "Where can the car be delivered?",
-          answer: "TODO content: delivery locations will be specified.",
+          "question": "What are the requirements to rent?",
+          "answer": "You must be at least 18 and have held a license for more than 2 years. The contract is signed when the car is handed over."
         },
         {
-          question: "How do I send a rental request?",
-          answer: "TODO content: reservation steps will be added.",
-        },
-      ],
+          "question": "How do I pay?",
+          "answer": "In cash only, for the rental and for the deposit."
+        }
+      ]
     },
-    ar: {
-      metaDescription:
-        "محتوى TODO: كراء سيارة في برشيد مع التوصيل داخل المدينة. ستضاف معلومات محلية حول التخطيط للاستلام من Kelvo Cars في المغرب، مع تحديث التفاصيل قريبًا.",
-      heroTitle: "كراء سيارة في برشيد",
-      intro:
-        "محتوى TODO: مقدمة عن كراء السيارات في برشيد ومعلومات مفيدة لإقامتك.",
-      airport: null,
-      deliveryNotes: "محتوى TODO: تفاصيل التوصيل في برشيد.",
-      whyHere: [
-        "محتوى TODO: معلومات محلية للمساعدة في التخطيط لتنقلاتك في برشيد.",
-        "محتوى TODO: نصائح عملية ستكتمل بتفاصيل خاصة بالمدينة.",
+    "ar": {
+      "metaDescription": "كراء سيارة في برشيد مع التوصيل إلى العنوان الذي تختاره، على محور الدار البيضاء ومراكش. التوصيل مؤدى عنه حسب المنطقة.",
+      "heroTitle": "كراء سيارة في برشيد مع التوصيل",
+      "intro": "اكترِ سيارة في برشيد واستلمها في العنوان الذي تختاره. أرسل طلبك عبر الإنترنت وسنرد عليك بالهاتف أو عبر واتساب، كل يوم من الثامنة صباحًا إلى العاشرة مساءً بتوقيت المغرب.",
+      "airport": null,
+      "deliveryNotes": "التوصيل إلى العنوان الذي تختاره في برشيد.\nالتوصيل مؤدى عنه، ويختلف ثمنه حسب المنطقة، ونخبرك به عند تأكيد الطلب.\nيتم أداء الكراء ومبلغ الضمان نقدًا، ويوقَّع العقد عند تسليم السيارة.",
+      "whyHere": [
+        "تقع برشيد على بعد نحو 30 كيلومترًا جنوب الدار البيضاء، على محور الدار البيضاء ومراكش. هي مدينة نشيطة يتنقل فيها الناس غالبًا بالسيارة.",
+        "سيارة تُسلَّم لك عند بابك توفر عليك المرور عبر الدار البيضاء. بعد ذلك يمكنك الوصول إلى الدار البيضاء أو سطات أو مراكش بالوتيرة التي تناسبك."
       ],
-      faq: [
+      "faq": [
         {
-          question: "كيف يمكن ترتيب التوصيل في برشيد؟",
-          answer: "محتوى TODO: ستضاف تفاصيل التوصيل.",
+          "question": "هل تسلمون السيارة في برشيد؟",
+          "answer": "نعم، في العنوان الذي تختاره. التوصيل مؤدى عنه ويختلف ثمنه حسب المنطقة."
         },
         {
-          question: "أين يمكن توصيل السيارة؟",
-          answer: "محتوى TODO: ستحدد أماكن التوصيل.",
+          "question": "ما شروط الكراء؟",
+          "answer": "يجب ألا يقل سنك عن 18 سنة وأن تتوفر على رخصة سياقة مضى عليها أكثر من سنتين. يوقَّع العقد عند تسليم السيارة."
         },
         {
-          question: "كيف أرسل طلب كراء؟",
-          answer: "محتوى TODO: ستضاف خطوات الحجز.",
-        },
-      ],
-    },
+          "question": "كيف يتم الأداء؟",
+          "answer": "نقدًا فقط، سواء للكراء أو لمبلغ الضمان."
+        }
+      ]
+    }
   },
   "el-jadida": {
-    ready: false,
-    fr: {
-      metaDescription:
-        "TODO content : location voiture à El Jadida, livraison en ville. Informations pratiques à compléter avec Kelvo Cars avant la prise en charge.",
-      heroTitle: "Location de voiture à El Jadida",
-      intro:
-        "TODO content : présentation de la location de voiture à El Jadida et informations utiles pour votre séjour.",
-      airport: null,
-      deliveryNotes: "TODO content : modalités de livraison à El Jadida.",
-      whyHere: [
-        "TODO content : informations locales pour préparer vos déplacements à El Jadida.",
-        "TODO content : conseils pratiques à compléter avec les détails propres à la ville.",
+    "ready": true,
+    "fr": {
+      "metaDescription": "Location de voiture à El Jadida, livrée à l'adresse de votre choix sur la côte atlantique. Livraison payante selon la zone. Demande en ligne.",
+      "heroTitle": "Location de voiture à El Jadida avec livraison",
+      "intro": "Louez une voiture à El Jadida et recevez-la à l'adresse de votre choix. Envoyez votre demande en ligne : nous vous répondons par téléphone ou WhatsApp, de 8h à 22h, heure du Maroc.",
+      "airport": null,
+      "deliveryNotes": "Livraison à l'adresse de votre choix à El Jadida.\nLa livraison est payante. Le tarif dépend de la zone et vous est annoncé à la confirmation.\nLe paiement et la caution se font en espèces. Le contrat est signé à la remise de la voiture.",
+      "whyHere": [
+        "El Jadida se trouve à environ 100 km au sud-ouest de Casablanca, sur la côte atlantique. Sa cité portugaise, Mazagan, est classée au patrimoine mondial de l'UNESCO.",
+        "En voiture, on rejoint facilement Azemmour, Sidi Bouzid ou Oualidia. Une voiture livrée à votre adresse vous laisse choisir vos étapes, sans dépendre des horaires de transport."
       ],
-      faq: [
+      "faq": [
         {
-          question: "Comment organiser une livraison à El Jadida ?",
-          answer: "TODO content : les détails de livraison seront ajoutés.",
+          "question": "Livrez-vous la voiture à El Jadida ?",
+          "answer": "Oui, à l'adresse de votre choix. La livraison est payante et le tarif dépend de la zone."
         },
         {
-          question: "Où la voiture peut-elle être livrée ?",
-          answer: "TODO content : les lieux de livraison seront précisés.",
+          "question": "Quelles sont les conditions pour louer ?",
+          "answer": "Il faut avoir 18 ans minimum et un permis de plus de 2 ans. Le contrat est signé à la remise de la voiture."
         },
         {
-          question: "Comment envoyer une demande de location ?",
-          answer: "TODO content : les étapes de réservation seront ajoutées.",
-        },
-      ],
+          "question": "Comment payer ?",
+          "answer": "En espèces uniquement, pour la location comme pour la caution."
+        }
+      ]
     },
-    en: {
-      metaDescription:
-        "TODO content: car rental in El Jadida with city delivery. More local details will be added to help you plan pickup with Kelvo Cars in Morocco.",
-      heroTitle: "Car rental in El Jadida",
-      intro:
-        "TODO content: an introduction to car rental in El Jadida and useful information for your stay.",
-      airport: null,
-      deliveryNotes: "TODO content: delivery details for El Jadida.",
-      whyHere: [
-        "TODO content: local information to help you plan trips around El Jadida.",
-        "TODO content: practical guidance to be completed with city-specific details.",
+    "en": {
+      "metaDescription": "Car rental in El Jadida, delivered to the address of your choice on the Atlantic coast. Delivery fee by zone. Request online and get a reply on WhatsApp.",
+      "heroTitle": "Car rental in El Jadida with delivery",
+      "intro": "Rent a car in El Jadida and get it at the address of your choice. Send your request online: we reply by phone or WhatsApp, every day from 8am to 10pm Morocco time.",
+      "airport": null,
+      "deliveryNotes": "Delivery to the address of your choice in El Jadida.\nDelivery is charged. The fee depends on the zone and is confirmed when we answer your request.\nPayment and the deposit are in cash. The contract is signed when the car is handed over.",
+      "whyHere": [
+        "El Jadida is about 100 km south-west of Casablanca, on the Atlantic coast. Its Portuguese city, Mazagan, is a UNESCO World Heritage Site.",
+        "By car you can easily reach Azemmour, Sidi Bouzid or Oualidia. A car delivered to your address lets you choose your own stops, without depending on transport timetables."
       ],
-      faq: [
+      "faq": [
         {
-          question: "How can I arrange delivery in El Jadida?",
-          answer: "TODO content: delivery details will be added.",
+          "question": "Do you deliver the car in El Jadida?",
+          "answer": "Yes, to the address of your choice. Delivery is charged and the fee depends on the zone."
         },
         {
-          question: "Where can the car be delivered?",
-          answer: "TODO content: delivery locations will be specified.",
+          "question": "What are the requirements to rent?",
+          "answer": "You must be at least 18 and have held a license for more than 2 years. The contract is signed when the car is handed over."
         },
         {
-          question: "How do I send a rental request?",
-          answer: "TODO content: reservation steps will be added.",
-        },
-      ],
+          "question": "How do I pay?",
+          "answer": "In cash only, for the rental and for the deposit."
+        }
+      ]
     },
-    ar: {
-      metaDescription:
-        "محتوى TODO: كراء سيارة في الجديدة مع التوصيل داخل المدينة. ستضاف معلومات محلية حول التخطيط للاستلام من Kelvo Cars في المغرب، مع تحديث التفاصيل قريبًا.",
-      heroTitle: "كراء سيارة في الجديدة",
-      intro:
-        "محتوى TODO: مقدمة عن كراء السيارات في الجديدة ومعلومات مفيدة لإقامتك.",
-      airport: null,
-      deliveryNotes: "محتوى TODO: تفاصيل التوصيل في الجديدة.",
-      whyHere: [
-        "محتوى TODO: معلومات محلية للمساعدة في التخطيط لتنقلاتك في الجديدة.",
-        "محتوى TODO: نصائح عملية ستكتمل بتفاصيل خاصة بالمدينة.",
+    "ar": {
+      "metaDescription": "كراء سيارة في الجديدة مع التوصيل إلى العنوان الذي تختاره، على ساحل المحيط الأطلسي. التوصيل مؤدى عنه حسب المنطقة.",
+      "heroTitle": "كراء سيارة في الجديدة مع التوصيل",
+      "intro": "اكترِ سيارة في الجديدة واستلمها في العنوان الذي تختاره. أرسل طلبك عبر الإنترنت وسنرد عليك بالهاتف أو عبر واتساب، كل يوم من الثامنة صباحًا إلى العاشرة مساءً بتوقيت المغرب.",
+      "airport": null,
+      "deliveryNotes": "التوصيل إلى العنوان الذي تختاره في الجديدة.\nالتوصيل مؤدى عنه، ويختلف ثمنه حسب المنطقة، ونخبرك به عند تأكيد الطلب.\nيتم أداء الكراء ومبلغ الضمان نقدًا، ويوقَّع العقد عند تسليم السيارة.",
+      "whyHere": [
+        "تقع الجديدة على بعد نحو 100 كيلومتر جنوب غرب الدار البيضاء، على ساحل المحيط الأطلسي. وتُعد مدينتها البرتغالية، مازاغان، من مواقع التراث العالمي لليونسكو.",
+        "بالسيارة يمكنك الوصول بسهولة إلى أزمور وسيدي بوزيد والواليدية. سيارة تُسلَّم لك في عنوانك تتيح لك اختيار محطاتك دون الاعتماد على مواعيد النقل."
       ],
-      faq: [
+      "faq": [
         {
-          question: "كيف يمكن ترتيب التوصيل في الجديدة؟",
-          answer: "محتوى TODO: ستضاف تفاصيل التوصيل.",
+          "question": "هل تسلمون السيارة في الجديدة؟",
+          "answer": "نعم، في العنوان الذي تختاره. التوصيل مؤدى عنه ويختلف ثمنه حسب المنطقة."
         },
         {
-          question: "أين يمكن توصيل السيارة؟",
-          answer: "محتوى TODO: ستحدد أماكن التوصيل.",
+          "question": "ما شروط الكراء؟",
+          "answer": "يجب ألا يقل سنك عن 18 سنة وأن تتوفر على رخصة سياقة مضى عليها أكثر من سنتين. يوقَّع العقد عند تسليم السيارة."
         },
         {
-          question: "كيف أرسل طلب كراء؟",
-          answer: "محتوى TODO: ستضاف خطوات الحجز.",
-        },
-      ],
-    },
-  },
+          "question": "كيف يتم الأداء؟",
+          "answer": "نقدًا فقط، سواء للكراء أو لمبلغ الضمان."
+        }
+      ]
+    }
+  }
 } satisfies Record<CityPageSlug, CityContentEntry>;
 
 export const CITY_PAGE_READINESS: Record<DeliveryCitySlug, boolean> = {

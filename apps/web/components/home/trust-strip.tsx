@@ -12,9 +12,9 @@ const BRANDS = [
 
 export function TrustStrip() {
   return (
-    <section className="overflow-hidden border-y border-white/10 bg-secondary py-8 text-white sm:py-10">
+    <section className="overflow-hidden border-y border-white/10 bg-secondary text-white sm:py-4">
       <Container>
-        <div className="mb-8 flex flex-col items-center sm:mb-12">
+        <div className="mb-8 flex flex-col items-center">
           <h2 className="text-xl font-medium tracking-tight sm:text-2xl">
             Our Fleet Brands
           </h2>
