@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import { Container } from "@/components/ui/container";
 
 const BRANDS = [
@@ -52,11 +53,15 @@ function BrandLogo({ name, slug }: BrandLogoProps) {
   return (
     <div className="group flex w-24 shrink-0 flex-col items-center justify-center gap-2 sm:w-auto sm:gap-3">
       <div className="flex h-10 w-full items-center justify-center sm:h-14">
-        <img
+        <Image
           src={`https://cdn.jsdelivr.net/gh/vehiclespecs/brand-logos@v1.0.0/${slug}-logo.svg`}
           alt={`${name} logo`}
+          width={96}
+          height={44}
+          unoptimized
           title={name}
           loading="lazy"
+          decoding="async"
           className="
             h-7 max-w-20 object-contain
             brightness-0 invert opacity-75
