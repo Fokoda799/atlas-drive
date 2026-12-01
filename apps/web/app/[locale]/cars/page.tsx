@@ -7,9 +7,10 @@ import { Metadata } from "next/dist/lib/metadata/types/metadata-interface";
 import { getTranslations } from "next-intl/server";
 import { buildLocaleAlternates } from "@/lib/seo/alternates";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
+import type { DeliveryType } from "@/lib/locations";
 
 interface CarsRouteProps {
-  searchParams: Promise<GetCarsParams>;
+  searchParams: Promise<GetCarsParams & { delivery?: string }>;
 }
 
 interface PageProps {
@@ -39,9 +40,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function Page({ searchParams }: CarsRouteProps) {
-  const params = await searchParams;
-   const [cars, filterOptions] = await Promise.all([
-    getCars(params),
+  const { delivery, ...carSearchParams } = await searchParams;
+  const [cars, filterOptions] = await Promise.all([
+    getCars(carSearchParams),
     getCarFilters(),
   ]);
 
@@ -51,7 +52,13 @@ export default async function Page({ searchParams }: CarsRouteProps) {
     <>
       <SimpleNavbar />
       <main>
-        <CarsPage cars={cars.data} meta={cars.meta} initialSearch={params} filterOptions={filterOptions} />
+        <CarsPage
+          cars={cars.data}
+          meta={cars.meta}
+          initialSearch={carSearchParams}
+          filterOptions={filterOptions}
+          delivery={delivery === "airport" || delivery === "address" ? delivery as DeliveryType : undefined}
+        />
       </main>
       <SimpleFooter />
     </>

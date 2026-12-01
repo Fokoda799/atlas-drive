@@ -30,12 +30,14 @@ import { cn } from "@/lib/utils";
 import { Money } from "@/components/currency/money";
 import { analytics } from "@/lib/analytics";
 import { publicCarToAnalyticsItem } from "@/lib/analytics/mappers";
+import type { DeliveryType } from "@/lib/locations";
 
 interface CarCardProps {
   car: PublicCarDto;
   pickupAt?: string | null;
   returnAt?: string | null;
   pickupCity?: string | null;
+  delivery?: DeliveryType;
 }
 
 const CATEGORY_STYLES: Record<CarCategory, string> = {
@@ -66,7 +68,7 @@ const FEATURE_ICONS: Record<CarFeature, React.ComponentType<{ className?: string
   AUTOMATIC_CLIMATE_CONTROL: Wind,
 };
 
-export function CarCard({ car, pickupAt, returnAt, pickupCity }: CarCardProps) {
+export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCardProps) {
   const t = useTranslations("carCard");
   const locale = useLocale();
   const isRtl = locale === "ar";
@@ -74,7 +76,15 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity }: CarCardProps) {
   const reserveParams = new URLSearchParams({ carId: car.id });
   if (pickupCity) reserveParams.set("pickupCity", pickupCity);
   if (pickupAt) reserveParams.set("pickupAt", pickupAt);
-  if (returnAt) reserveParams.set("returnAt", returnAt)
+  if (returnAt) reserveParams.set("returnAt", returnAt);
+  if (delivery) reserveParams.set("delivery", delivery);
+
+  const detailsParams = new URLSearchParams();
+  if (pickupCity) detailsParams.set("location", pickupCity);
+  if (pickupAt) detailsParams.set("pickupAt", pickupAt);
+  if (returnAt) detailsParams.set("returnAt", returnAt);
+  if (delivery) detailsParams.set("delivery", delivery);
+  const detailsQuery = detailsParams.toString();
 
   const hasAvailabilityData = Boolean(car.availability);
   const isAvailable = !hasAvailabilityData || car.availability?.available === true;
@@ -87,7 +97,10 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity }: CarCardProps) {
       )}
     >
       <Link
-        href={getLocalePathname(locale, `/cars/${car.id}`)}
+        href={getLocalePathname(
+          locale,
+          `/cars/${car.id}${detailsQuery ? `?${detailsQuery}` : ""}`,
+        )}
         className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         <div className="relative aspect-[8/5] overflow-hidden bg-neutral-100">

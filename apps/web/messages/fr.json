@@ -1,8 +1,8 @@
 {
   "SEO": {
     "home": {
-      "title": "Location de voiture au Maroc | Kelvo Cars",
-      "description": "Louez une voiture au Maroc avec Kelvo Cars. Découvrez nos véhicules, choisissez vos dates et envoyez votre demande de réservation en ligne."
+      "title": "Location voiture avec livraison au Maroc | Kelvo Cars",
+      "description": "Voiture de location livrée à l'aéroport ou chez vous à Casablanca, Rabat, Marrakech et Tanger. Livraison payante selon la zone. Demande en ligne."
     }
   },
   "nav": {
@@ -10,14 +10,51 @@
     "howItWorks": "Comment ça marche",
     "about": "À propos",
     "findCar": "Trouver une voiture",
+    "whatsapp": "WhatsApp",
     "language": "Langue",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "languageSelectorLabel": "Choisir la langue"
   },
   "hero": {
-    "title": "Location de voiture au Maroc avec Kelvo Cars",
-    "description": "Découvrez les options de location de voiture Kelvo Cars au Maroc. Choisissez votre lieu de prise en charge et vos dates pour voir les véhicules disponibles pour votre trajet.",
+    "title": "Location de voiture au Maroc, livrée à l'aéroport ou chez vous.",
+    "description": "De Tanger à Marrakech, nous livrons à votre adresse ou à l'aéroport, pour les Marocains de l'étranger comme pour les voyageurs. Nous vous répondons par téléphone ou WhatsApp.",
+    "routeTitle": "Où voulez-vous la voiture ?",
+    "deliveryNote": "Livraison à votre adresse ou à l'aéroport. Payante, tarif selon la zone.",
+    "cityLabel": "Ville",
+    "deliveryLabel": "Lieu de livraison",
+    "airportOption": "Aéroport",
+    "addressOption": "Adresse en ville",
+    "carTypeLabel": "Type de voiture",
+    "anyCategory": "Toutes catégories",
+    "carCategories": {
+      "ECONOMY": "Économique",
+      "COMPACT": "Compacte",
+      "SEDAN": "Berline",
+      "SUV": "SUV",
+      "FAMILY": "Familiale",
+      "LUXURY": "Luxe"
+    },
+    "startDateLabel": "Date de début",
+    "endDateLabel": "Date de fin",
+    "selectStartDate": "Choisir la date de départ",
+    "selectEndDate": "Choisir la date de retour",
+    "submitRequest": "Envoyer ma demande",
+    "whatsappCta": "Écrire sur WhatsApp",
+    "cities": {
+      "tanger": "Tanger",
+      "rabat": "Rabat",
+      "casablanca": "Casablanca",
+      "berrechid": "Berrechid",
+      "elJadida": "El Jadida",
+      "marrakech": "Marrakech"
+    },
+    "airports": {
+      "ibnBattouta": "Aéroport Ibn Battouta",
+      "rabatSale": "Aéroport Rabat-Salé",
+      "mohammedV": "Aéroport Mohammed V",
+      "marrakechMenara": "Aéroport Marrakech-Ménara"
+    },
     "browseCars": "Parcourir nos voitures",
     "locationPlaceholder": "Entrez une ville ou un aéroport",
     "pickupLocationLabel": "Lieu de prise en charge",
@@ -101,14 +138,11 @@
   "moroccoLocations": {
     "label": "Location de voiture au Maroc",
     "heading": "Lieux de location de voiture au Maroc",
-    "intro": "Découvrez les pages existantes de Kelvo Cars consacrées à la location de voiture dans ces lieux et catégories de véhicules au Maroc.",
-    "items": {
-      "casablanca": { "name": "Casablanca", "description": "La plus grande ville du Maroc et sa capitale économique.", "link": "Location de voiture à Casablanca" },
-      "casablancaAirport": { "name": "Aéroport Mohammed V de Casablanca", "description": "Découvrez les informations de location de voiture pour l'aéroport international de Casablanca.", "link": "Location de voiture à l'aéroport Mohammed V de Casablanca" },
-      "marrakech": { "name": "Marrakech", "description": "Explorez la médina, les montagnes et au-delà.", "link": "Location de voiture à Marrakech" },
-      "marrakechAirport": { "name": "Aéroport de Marrakech Ménara", "description": "Découvrez les informations de location de voiture pour l'aéroport de Marrakech.", "link": "Location de voiture à l'aéroport de Marrakech Ménara" },
-      "economy": { "name": "Voitures économiques", "description": "Découvrez les options de location de voitures économiques pour vos trajets au Maroc.", "link": "Location de voiture économique au Maroc" }
-    }
+    "intro": "Choisissez une ville pour découvrir les options de livraison Kelvo Cars au Maroc.",
+    "cityTitle": "Location de voiture à {city}",
+    "deliveryWithAirport": "Livraison en ville et à {airport}.",
+    "deliveryInCity": "Livraison à votre adresse à {city}.",
+    "learnMore": "En savoir plus"
   },
   "homeFaq": {
     "heading": "Questions fréquentes",
@@ -323,6 +357,7 @@
       "customerHeading": "Vos informations",
       "priceHeading": "Prix",
       "location": "Lieu de prise en charge",
+      "pickupAddress": "Adresse de prise en charge",
       "pickup": "Départ",
       "return": "Retour",
       "duration": "Durée",
@@ -376,6 +411,29 @@
   },
   "footer": {
     "description": "Location de voitures partout au Maroc.",
+    "homeLabel": "Kelvo Cars, accueil",
+    "replyHours": "tous les jours de 8h à 22h, heure du Maroc",
+    "cities": "Villes",
+    "city": {
+      "casablanca": "Casablanca",
+      "rabat": "Rabat",
+      "marrakech": "Marrakech",
+      "tanger": "Tanger",
+      "berrechid": "Berrechid",
+      "elJadida": "El Jadida"
+    },
+    "kelvoCars": "Kelvo Cars",
+    "allCars": "Nos voitures",
+    "faq": "FAQ",
+    "languageNavigation": "Choisir la langue",
+    "socialLabel": "Kelvo Cars sur {network}",
+    "social": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "youtube": "YouTube"
+    },
     "navigation": "Navigation",
     "explore": "Explorer",
     "destinations": "Destinations populaires",
@@ -980,5 +1038,84 @@
       "description": "Parcourez les véhicules disponibles et démarrez votre demande de réservation.",
       "button": "Voir les voitures disponibles"
     }
+  },
+  "homeV2": {
+    "rates": {
+      "title": "Les types de voiture, les prix affichés.",
+      "from": "dès {price} MAD",
+      "perDay": "par jour",
+      "request": "Demander",
+      "more": "Berline, luxe ou un autre besoin ? Voyez toutes les voitures disponibles dans",
+      "moreLink": "Nos voitures",
+      "categories": {
+        "ECONOMY": {
+          "name": "Économique",
+          "text": "Pour la ville et les trajets courts."
+        },
+        "SUV": {
+          "name": "SUV",
+          "text": "Pour les bagages et les routes de montagne."
+        },
+        "FAMILY": {
+          "name": "Familiale",
+          "text": "Pour les groupes et les longs trajets avec bagages."
+        },
+        "COMPACT": {
+          "name": "Compacte",
+          "text": "Plus de place que l'économique, pour les trajets entre villes."
+        }
+      }
+    },
+    "locations": {
+      "title": "Villes et aéroports où nous livrons."
+    },
+    "why": {
+      "title": "Pourquoi Kelvo Cars.",
+      "items": [
+        {
+          "title": "On vous livre",
+          "text": "La voiture vient à votre adresse ou à l'aéroport, de Tanger à Marrakech."
+        },
+        {
+          "title": "Prix et conditions annoncés",
+          "text": "Livraison, caution, âge et assurance sont indiqués avant la demande."
+        },
+        {
+          "title": "Une personne vous répond",
+          "text": "Par téléphone ou WhatsApp, de 8h à 22h, en arabe, français ou anglais."
+        },
+        {
+          "title": "Demandez avant d'arriver",
+          "text": "Envoyez votre demande depuis l'étranger. Nous préparons la livraison pour votre arrivée."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Comment ça se passe.",
+      "items": [
+        {
+          "title": "Vous envoyez la demande",
+          "text": "Ville, dates et type de voiture."
+        },
+        {
+          "title": "Nous vous répondons",
+          "text": "Par téléphone ou WhatsApp, de 8h à 22h, heure du Maroc."
+        },
+        {
+          "title": "Nous livrons la voiture",
+          "text": "À l'adresse convenue. Le contrat est signé à la remise."
+        }
+      ]
+    },
+    "faqTitle": "Questions fréquentes.",
+    "cta": {
+      "title": "Dites-nous où et quand.",
+      "primary": "Envoyer ma demande",
+      "secondary": "Écrire sur WhatsApp"
+    }
+  },
+  "cityCta": {
+    "title": "Dites-nous où et quand.",
+    "description": "Envoyez votre demande en ligne. Nous vous répondons par téléphone ou WhatsApp, de 8h à 22h, heure du Maroc."
   }
 }

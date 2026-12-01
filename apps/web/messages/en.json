@@ -1,8 +1,8 @@
 {
   "SEO": {
     "home": {
-      "title": "Car Rental in Morocco | Kelvo Cars",
-      "description": "Rent a car in Morocco with Kelvo Cars. Discover our vehicles, choose your dates and request your rental online."
+      "title": "Car Rental in Morocco with Delivery | Kelvo Cars",
+      "description": "Rent a car in Morocco and get it delivered to the airport or your door in Casablanca, Rabat, Marrakech and Tangier. Delivery fee by zone. Request online."
     }
   },
   "nav": {
@@ -10,14 +10,51 @@
     "howItWorks": "How it works",
     "about": "About",
     "findCar": "Find a car",
+    "whatsapp": "WhatsApp",
     "language": "Language",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "languageSelectorLabel": "Select language"
   },
   "hero": {
-    "title": "Car Rental in Morocco with Kelvo Cars",
-    "description": "Browse Kelvo Cars car rental options in Morocco. Choose your pickup location and dates to see vehicles available for your trip.",
+    "title": "Car rental in Morocco, delivered to the airport or your door.",
+    "description": "From Tangier to Marrakech, we deliver to your address or the airport, for Moroccans abroad and travelers alike. Reach us by phone or WhatsApp.",
+    "routeTitle": "Where would you like the car?",
+    "deliveryNote": "Delivery to your address or the airport. Delivery is paid, with pricing based on the area.",
+    "cityLabel": "City",
+    "deliveryLabel": "Delivery place",
+    "airportOption": "Airport",
+    "addressOption": "City address",
+    "carTypeLabel": "Car type",
+    "anyCategory": "All categories",
+    "carCategories": {
+      "ECONOMY": "Economy",
+      "COMPACT": "Compact",
+      "SEDAN": "Sedan",
+      "SUV": "SUV",
+      "FAMILY": "Family",
+      "LUXURY": "Luxury"
+    },
+    "startDateLabel": "Start date",
+    "endDateLabel": "End date",
+    "selectStartDate": "Choose a start date",
+    "selectEndDate": "Choose an end date",
+    "submitRequest": "Send my request",
+    "whatsappCta": "Message us on WhatsApp",
+    "cities": {
+      "tanger": "Tangier",
+      "rabat": "Rabat",
+      "casablanca": "Casablanca",
+      "berrechid": "Berrechid",
+      "elJadida": "El Jadida",
+      "marrakech": "Marrakech"
+    },
+    "airports": {
+      "ibnBattouta": "Ibn Battouta Airport",
+      "rabatSale": "Rabat-Salé Airport",
+      "mohammedV": "Mohammed V Airport",
+      "marrakechMenara": "Marrakech Menara Airport"
+    },
     "browseCars": "Browse Our Cars",
     "locationPlaceholder": "Enter a city or airport",
     "pickupLocationLabel": "Pickup location",
@@ -101,14 +138,11 @@
   "moroccoLocations": {
     "label": "Car rental in Morocco",
     "heading": "Car Rental Locations in Morocco",
-    "intro": "Explore the existing car-rental pages for these Moroccan locations and vehicle categories.",
-    "items": {
-      "casablanca": { "name": "Casablanca", "description": "Morocco's largest city and economic capital.", "link": "Car Rental in Casablanca" },
-      "casablancaAirport": { "name": "Casablanca Mohammed V Airport", "description": "Explore car-rental information for Casablanca's international airport.", "link": "Car Rental at Casablanca Mohammed V Airport" },
-      "marrakech": { "name": "Marrakech", "description": "Explore the medina, the mountains, and beyond.", "link": "Car Rental in Marrakech" },
-      "marrakechAirport": { "name": "Marrakech Menara Airport", "description": "Explore car-rental information for Marrakech's airport.", "link": "Car Rental at Marrakech Menara Airport" },
-      "economy": { "name": "Economy Cars", "description": "Explore economy-car rental options for trips in Morocco.", "link": "Economy Car Rental in Morocco" }
-    }
+    "intro": "Choose a city to explore Kelvo Cars delivery options across Morocco.",
+    "cityTitle": "Car rental in {city}",
+    "deliveryWithAirport": "Delivery in the city and at {airport}.",
+    "deliveryInCity": "Delivery to your address in {city}.",
+    "learnMore": "Learn more"
   },
   "homeFaq": {
     "heading": "Frequently asked questions",
@@ -309,6 +343,7 @@
       "customerHeading": "Your information",
       "priceHeading": "Price",
       "location": "Pickup location",
+      "pickupAddress": "Pickup address",
       "pickup": "Pickup",
       "return": "Return",
       "duration": "Duration",
@@ -362,6 +397,29 @@
   },
   "footer": {
     "description": "Car rental anywhere in Morocco.",
+    "homeLabel": "Kelvo Cars home",
+    "replyHours": "Every day, 8 am to 10 pm Morocco time",
+    "cities": "Cities",
+    "city": {
+      "casablanca": "Casablanca",
+      "rabat": "Rabat",
+      "marrakech": "Marrakech",
+      "tanger": "Tangier",
+      "berrechid": "Berrechid",
+      "elJadida": "El Jadida"
+    },
+    "kelvoCars": "Kelvo Cars",
+    "allCars": "Our cars",
+    "faq": "FAQ",
+    "languageNavigation": "Choose language",
+    "socialLabel": "Kelvo Cars on {network}",
+    "social": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "youtube": "YouTube"
+    },
     "navigation": "Navigation",
     "explore": "Explore",
     "destinations": "Popular destinations",
@@ -999,5 +1057,84 @@
       "description": "Browse available vehicles and start your reservation request.",
       "button": "Browse Available Cars"
     }
+  },
+  "homeV2": {
+    "rates": {
+      "title": "Car types, with prices shown.",
+      "from": "from {price} MAD",
+      "perDay": "per day",
+      "request": "Request",
+      "more": "Sedan, luxury or another need? See all available cars in",
+      "moreLink": "Our cars",
+      "categories": {
+        "ECONOMY": {
+          "name": "Economy",
+          "text": "For the city and short trips."
+        },
+        "SUV": {
+          "name": "SUV",
+          "text": "For luggage and mountain roads."
+        },
+        "FAMILY": {
+          "name": "Family",
+          "text": "For groups and long trips with luggage."
+        },
+        "COMPACT": {
+          "name": "Compact",
+          "text": "More room than economy, for trips between cities."
+        }
+      }
+    },
+    "locations": {
+      "title": "Cities and airports we deliver to."
+    },
+    "why": {
+      "title": "Why Kelvo Cars.",
+      "items": [
+        {
+          "title": "We deliver",
+          "text": "The car comes to your address or the airport, from Tangier to Marrakech."
+        },
+        {
+          "title": "Prices and terms stated up front",
+          "text": "Delivery, deposit, age and insurance are shown before you send a request."
+        },
+        {
+          "title": "A person answers you",
+          "text": "By phone or WhatsApp, 8am to 10pm, in Arabic, French or English."
+        },
+        {
+          "title": "Ask before you arrive",
+          "text": "Send your request from abroad. We prepare the delivery for your arrival."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How it works.",
+      "items": [
+        {
+          "title": "You send the request",
+          "text": "City, dates and car type."
+        },
+        {
+          "title": "We answer you",
+          "text": "By phone or WhatsApp, 8am to 10pm Morocco time."
+        },
+        {
+          "title": "We deliver the car",
+          "text": "To the agreed address. The contract is signed at handover."
+        }
+      ]
+    },
+    "faqTitle": "Frequently asked questions.",
+    "cta": {
+      "title": "Tell us where and when.",
+      "primary": "Send my request",
+      "secondary": "Write on WhatsApp"
+    }
+  },
+  "cityCta": {
+    "title": "Tell us where and when.",
+    "description": "Send your request online. We reply by phone or WhatsApp, every day from 8am to 10pm Morocco time."
   }
 }

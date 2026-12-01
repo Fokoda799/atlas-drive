@@ -1,13 +1,47 @@
+import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
+import { Readex_Pro } from "next/font/google";
+import "../globals.css";
 
 import { routing } from "@/i18n/routing";
 import { Footer } from "@/components/layouts/footer";
-import head from "next/dist/shared/lib/head";
+import { AlertProvider } from "@/components/providers/alert-provider";
+import { LoadingOverlayProvider } from "@/components/loading/loading-overlay";
+import { CurrencyProvider } from "@/components/providers/currency-provider";
+import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
 
 type Locale = (typeof routing.locales)[number];
+
+const readexPro = Readex_Pro({
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-readex-pro",
+  display: "swap",
+});
+
+const themeInitializationScript = `(() => {
+  const savedTheme = document.cookie
+    .split(";")
+    .map((cookie) => cookie.trim())
+    .find((cookie) => cookie.startsWith("theme="))
+    ?.slice("theme=".length);
+
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+})();`;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_NAME,
+    template: "%s",
+  },
+  description: "Car rental in Morocco with Kelvo Cars.",
+};
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -42,24 +76,32 @@ export default async function LocaleLayout({
     <html
       lang={currentLocale}
       dir={currentLocale === "ar" ? "rtl" : "ltr"}
-      className="h-full antialiased"
+      className={`h-full antialiased ${readexPro.variable}`}
+      suppressHydrationWarning
     >
       <head>
-        <Script></Script>
+        <Script id="theme-initialization" strategy="beforeInteractive">
+          {themeInitializationScript}
+        </Script>
       </head>
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider
-          locale={currentLocale}
-          messages={messages}
-          now={new Date()}
-          timeZone="Africa/Casablanca"
-          formats={{}}
-        >
-          {children}
-          <Footer />
-        </NextIntlClientProvider>
-        
-        {gaId && <GoogleAnalytics gaId={gaId} />}
+        <CurrencyProvider>
+          <LoadingOverlayProvider>
+            <AlertProvider>
+              <NextIntlClientProvider
+                locale={currentLocale}
+                messages={messages}
+                now={new Date()}
+                timeZone="Africa/Casablanca"
+                formats={{}}
+              >
+                {children}
+                <Footer />
+              </NextIntlClientProvider>
+              {gaId && <GoogleAnalytics gaId={gaId} />}
+            </AlertProvider>
+          </LoadingOverlayProvider>
+        </CurrencyProvider>
       </body>
     </html>
   );

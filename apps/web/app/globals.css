@@ -1,25 +1,117 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light;
+  --paper: #EEF0F2;
+  --surface: #FFFFFF;
+  --ink: #0B1220;
+  --muted: #566170;
+  --line: #CDD3DA;
+  --panel: #0B1220;
+  --panel-ink: #F2F4F6;
+  --panel-muted: #9AA5B3;
+  --accent: #F28C28;
+  --on-accent: #0B1220;
+}
+
+.brand-symbol-reverse {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand-symbol-regular {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand-symbol-reverse {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .brand-symbol-regular {
+    display: none;
+  }
+
+  :root:not([data-theme]) .brand-symbol-reverse {
+    display: block;
+  }
+}
+
+.route-rail {
+  animation: route-rail-draw 1.4s ease-out both;
+  transform-origin: top;
+}
+
+.route-marker {
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes route-rail-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-rail {
+    animation: none;
+    transform: scaleY(1);
+  }
+
+  .route-marker {
+    transition: none;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0A0F16;
+  --surface: #121926;
+  --ink: #F2F4F6;
+  --muted: #9AA5B3;
+  --line: #243041;
+  --panel: #05080D;
+  --panel-ink: #F2F4F6;
+  --panel-muted: #9AA5B3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #0A0F16;
+    --surface: #121926;
+    --ink: #F2F4F6;
+    --muted: #9AA5B3;
+    --line: #243041;
+    --panel: #05080D;
+    --panel-ink: #F2F4F6;
+    --panel-muted: #9AA5B3;
+  }
+}
+
 @theme {
   /* Brand */
-  --color-primary: #F59E0B;
-  --color-primary-foreground: #111827;
-  --color-secondary: #111827;
-  --color-secondary-foreground: #FFFFFF;
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--on-accent);
+  --color-secondary: var(--panel);
+  --color-secondary-foreground: var(--panel-ink);
 
   /* Surfaces */
-  --color-background: #F8FAFC;
-  --color-surface: #FFFFFF;
-  --color-foreground: #111827;
-  --color-muted: #F1F5F9;
-  --color-muted-foreground: #64748B;
-  --color-border: #E2E8F0;
+  --color-background: var(--paper);
+  --color-surface: var(--surface);
+  --color-foreground: var(--ink);
+  --color-muted: var(--paper);
+  --color-muted-foreground: var(--muted);
+  --color-panel-muted: var(--panel-muted);
+  --color-border: var(--line);
 
   /* Feedback */
   --color-success: #16A34A;
   --color-success-foreground: #FFFFFF;
-  --color-warning: #D97706;
-  --color-warning-foreground: #111827;
+  --color-warning: var(--accent);
+  --color-warning-foreground: var(--on-accent);
   --color-destructive: #DC2626;
   --color-destructive-foreground: #FFFFFF;
 
@@ -52,8 +144,30 @@ body {
   background-color: var(--color-background);
   color: var(--color-foreground);
   scroll-behavior: smooth;
+  font-family: var(--font-readex-pro), sans-serif;
 }
 
 button {
   cursor: pointer;
+}
+
+@keyframes brand-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.brand-marquee {
+  animation: brand-marquee 12s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee {
+    animation: none;
+  }
 }

@@ -2,14 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { LanguageSwitcher } from "./language-switcher";
 import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import { getLocalePathname } from "@/lib/seo/alternates";
+import { ThemeToggle } from "./theme-toggle";
+import { BrandWordmark } from "./brand-wordmark";
+import { TrackedContactLink } from "@/components/analytics/tracked-contact-link";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -71,16 +72,11 @@ export function Navbar() {
         <Link
           href={homePath}
           className={cn(
-            "text-lg font-bold tracking-tight transition-colors duration-300",
-            !glass ? "text-foreground" : "text-white"
+            "inline-flex min-h-11 items-center rounded-md transition-colors duration-300",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary text-foreground",
           )}
         >
-          <Image 
-            src="/images/logo.png"
-            alt="Kelvo Cars"
-            width={130}
-            height={65}
-          />
+          <BrandWordmark reverseSymbol={glass} />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -89,13 +85,13 @@ export function Navbar() {
               key={link.label}
               href={link.href}
               className={cn(
-                "relative text-sm font-medium transition-colors",
-                "after:absolute after:left-0 after:-bottom-1",
-                "after:h-0.5 after:w-full after:origin-left",
+                "relative flex min-h-11 items-center text-sm font-medium transition-colors",
+                "after:absolute after:inset-x-0 after:-bottom-1",
+                "after:h-0.5 after:w-full after:origin-center",
                 "after:scale-x-0 after:bg-primary",
                 "after:transition-transform after:duration-200",
                 "hover:after:scale-x-100",
-                !glass ? "text-foreground" : "text-white"
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary text-foreground",
               )}
             >
               {link.label}
@@ -104,24 +100,45 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
+          <TrackedContactLink
+            href="https://wa.me/212673524015"
+            kind="whatsapp"
+            uiLocation="navbar"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("whatsapp")}
+            className={cn(
+              "inline-flex min-h-11 items-center justify-center rounded-md border px-3 text-sm font-medium",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary border-border text-foreground hover:bg-green-500/10 hover:text-green-500",
+            )}
+          >
+            {t("whatsapp")}
+          </TrackedContactLink>
           <LanguageSwitcher />
+          <ThemeToggle className="border border-border text-foreground hover:bg-foreground/10"/>
         </div>
 
-        <button
-          type="button"
-          aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((open) => !open)}
-          className={cn(
-            "flex h-11 w-11 items-center justify-center rounded-md",
-            "focus-visible:outline-none focus-visible:ring-2",
-            "focus-visible:ring-primary md:hidden",
-            !glass ? "text-foreground" : "text-white"
-          )}
-        >
-          <MenuIcon open={menuOpen} />
-        </button>
+        <div className="flex items-center md:hidden">
+          <ThemeToggle
+            className={cn(
+              "md:hidden",
+            )}
+          />
+          <button
+            type="button"
+            aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+            className={cn(
+              "flex h-11 w-11 items-center justify-center rounded-md",
+              "focus-visible:outline-none focus-visible:ring-2",
+              "focus-visible:ring-primary md:hidden text-foreground",
+            )}
+          >
+            <MenuIcon open={menuOpen} />
+          </button>
+        </div>
       </Container>
 
       {/* Mobile menu */}
@@ -138,11 +155,23 @@ export function Navbar() {
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="rounded-md px-2 py-3 text-sm font-medium text-foreground hover:bg-muted"
+              className="flex min-h-11 items-center rounded-md px-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {link.label}
             </Link>
           ))}
+
+          <TrackedContactLink
+            href="https://wa.me/212673524015"
+            kind="whatsapp"
+            uiLocation="navbar"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("whatsapp")}
+            className="flex min-h-11 items-center rounded-md px-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {t("whatsapp")}
+          </TrackedContactLink>
 
           <div className="mt-2 flex items-center justify-between border-t border-border pt-3">
             <span className="text-sm text-muted-foreground">{t("language")}</span>

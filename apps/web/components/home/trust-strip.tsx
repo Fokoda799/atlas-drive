@@ -1,28 +1,80 @@
+
+import Image from "next/image";
 import { Container } from "@/components/ui/container";
-import { useTranslations } from "next-intl";
 
-const TRUST_ITEMS = [
-    "flexible",
-    "transparent",
-    "easy",
-    "local",
-  ];
-
+const BRANDS = [
+  { name: "Dacia", slug: "dacia" },
+  { name: "Renault", slug: "renault" },
+  { name: "Peugeot", slug: "peugeot" },
+  { name: "Hyundai", slug: "hyundai" },
+  { name: "Opel", slug: "opel" },
+  { name: "Volkswagen", slug: "volkswagen" },
+];
 
 export function TrustStrip() {
-
-  const t = useTranslations("trustStrip");
-
   return (
-    <section className="border-b border-border bg-surface">
-      <Container className="flex flex-wrap justify-center gap-x-14 gap-y-3 py-6">
-        {TRUST_ITEMS.map((item) => (
-          <span key={item} className="flex items-center gap-2 text-sm font-medium text-foreground">
-            <span aria-hidden="true" className="text-success">✓</span>
-            {t(item)}
-          </span>
-        ))}
+    <section className="overflow-hidden bg-secondary text-white py-6">
+      <Container>
+
+        {/* Mobile: infinite marquee */}
+        <div className="overflow-hidden sm:hidden">
+          <div className="brand-marquee flex w-max">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                aria-hidden={copy === 1}
+                className="flex shrink-0 items-center gap-10 pr-10"
+              >
+                {BRANDS.map((brand) => (
+                  <BrandLogo key={brand.slug} {...brand} />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop: static grid */}
+        <div className="hidden grid-cols-6 items-center gap-8 sm:grid">
+          {BRANDS.map((brand) => (
+            <BrandLogo key={brand.slug} {...brand} />
+          ))}
+        </div>
       </Container>
     </section>
+  );
+}
+
+interface BrandLogoProps {
+  name: string;
+  slug: string;
+}
+
+function BrandLogo({ name, slug }: BrandLogoProps) {
+  return (
+    <div className="group flex w-24 shrink-0 flex-col items-center justify-center gap-2 sm:w-auto sm:gap-3">
+      <div className="flex h-10 w-full items-center justify-center sm:h-14">
+        <Image
+          src={`https://cdn.jsdelivr.net/gh/vehiclespecs/brand-logos@v1.0.0/${slug}-logo.svg`}
+          alt={`${name} logo`}
+          width={96}
+          height={44}
+          unoptimized
+          title={name}
+          loading="lazy"
+          decoding="async"
+          className="
+            h-7 max-w-20 object-contain
+            brightness-0 invert opacity-75
+            transition-all duration-300
+            group-hover:scale-110 group-hover:opacity-100
+            sm:h-11 sm:max-w-24
+          "
+        />
+      </div>
+
+      <span className="whitespace-nowrap text-xs font-medium text-white/75 transition-colors group-hover:text-white sm:text-sm">
+        {name}
+      </span>
+    </div>
   );
 }

@@ -58,6 +58,7 @@ export function ReservationReview({
         <Card>
           <CardContent className="space-y-1.5 text-sm">
             <RowItem label={t("location")} value={pickupLocation} />
+            {customer.pickupAddress && <RowItem label={t("pickupAddress")} value={customer.pickupAddress} />}
             <RowItem label={t("pickup")} value={formatDateTime(pickupAt, locale)} />
             <RowItem label={t("return")} value={formatDateTime(returnAt, locale)} />
             <RowItem label={t("duration")} value={t("days", { count: days })} />
