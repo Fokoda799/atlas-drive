@@ -64,7 +64,7 @@ export function FooterContent() {
               <div className="flex flex-wrap gap-2">
                 {SOCIAL_LINKS.map((social) => {
                   const linkClassName =
-                    "inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+                    "inline-flex size-11 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
                   const icon = <SocialIcon name={social.key} />;
                   const label = getSocialLabel(social.key);
 

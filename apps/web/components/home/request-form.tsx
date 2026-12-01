@@ -88,13 +88,13 @@ export function RequestForm({ selectedCity, initialSearch }: RequestFormProps) {
     <>
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6"
+        className="grid gap-4"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <label
               htmlFor="request-city"
-              className="mb-1.5 block text-sm font-medium text-foreground"
+              className="mb-1.5 block text-sm font-normal text-muted-foreground"
             >
               {t("cityLabel")}
             </label>
@@ -103,14 +103,14 @@ export function RequestForm({ selectedCity, initialSearch }: RequestFormProps) {
               type="text"
               readOnly
               value={t(city.nameKey)}
-              className="h-11 w-full rounded-md border border-border bg-muted px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="h-[52px] w-full rounded-[6px] border-[1.5px] border-border bg-surface px-3 text-base font-semibold text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary"
             />
           </div>
 
           <div>
             <label
               htmlFor="request-delivery"
-              className="mb-1.5 block text-sm font-medium text-foreground"
+              className="mb-1.5 block text-sm font-normal text-muted-foreground"
             >
               {t("deliveryLabel")}
             </label>
@@ -120,7 +120,7 @@ export function RequestForm({ selectedCity, initialSearch }: RequestFormProps) {
               onChange={(event) =>
                 setDelivery(event.target.value as DeliveryType)
               }
-              className="h-11"
+              className="h-[52px] rounded-[6px]"
             >
               {city.airportKey && (
                 <option value="airport">{t("airportOption")}</option>
@@ -132,7 +132,7 @@ export function RequestForm({ selectedCity, initialSearch }: RequestFormProps) {
           <div>
             <label
               htmlFor="request-category"
-              className="mb-1.5 block text-sm font-medium text-foreground"
+              className="mb-1.5 block text-sm font-normal text-muted-foreground"
             >
               {t("carTypeLabel")}
             </label>
@@ -142,7 +142,7 @@ export function RequestForm({ selectedCity, initialSearch }: RequestFormProps) {
               onChange={(event) =>
                 setCategory(event.target.value as CarCategory | "")
               }
-              className="h-11"
+              className="h-[52px] rounded-[6px]"
             >
               <option value="">{t("anyCategory")}</option>
               {CAR_CATEGORIES.map((item) => (
@@ -158,7 +158,7 @@ export function RequestForm({ selectedCity, initialSearch }: RequestFormProps) {
             value={pickupAt}
             placeholder={t("selectStartDate")}
             onClick={() => setDatePicker("pickup")}
-            className="min-h-11 rounded-md border border-border bg-background px-3 py-2"
+            className="min-h-[52px] rounded-[6px] border border-border bg-background px-3 py-2"
           />
           <RentalDateField
             label={t("endDateLabel")}
@@ -166,16 +166,16 @@ export function RequestForm({ selectedCity, initialSearch }: RequestFormProps) {
             placeholder={t("selectEndDate")}
             onClick={() => setDatePicker("return")}
             error={Boolean(pickupAt && returnAt && !validDates)}
-            className="min-h-11 rounded-md border border-border bg-background px-3 py-2"
+            className="min-h-[52px] rounded-[6px] border border-border bg-background px-3 py-2"
           />
         </div>
 
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <div className="flex flex-col gap-3  sm:flex-row">
           <Button
             type="submit"
             size="lg"
             disabled={!validDates}
-            className="min-h-11 flex-1 bg-primary text-primary-foreground"
+            className="h-[52px] min-h-[52px] flex-1 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-primary motion-reduce:transition-none"
           >
             {t("submitRequest")}
           </Button>
@@ -186,7 +186,7 @@ export function RequestForm({ selectedCity, initialSearch }: RequestFormProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t("whatsappCta")}
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-border px-5 text-sm font-medium text-foreground transition-colors hover:bg-green-500/10 hover:text-green-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex min-h-[52px] items-center justify-center rounded-md border border-border px-5 text-sm font-medium text-foreground transition-colors hover:bg-green-500/10 hover:text-green-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none"
           >
             {t("whatsappCta")}
           </TrackedContactLink>

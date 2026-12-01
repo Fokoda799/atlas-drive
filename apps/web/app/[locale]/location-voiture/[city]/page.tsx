@@ -87,6 +87,7 @@ export default async function CityLocationPage({ params }: CityPageProps) {
   if (!city) notFound();
 
   const tHero = await getTranslations({ locale, namespace: "hero" });
+  const tCityCta = await getTranslations({ locale, namespace: "cityCta" });
   const cityName = tHero(city.nameKey);
   const content = CITY_CONTENT[citySlug][locale as CityPageLocale];
   const labels = CITY_PAGE_LABELS[locale as CityPageLocale];
@@ -158,8 +159,8 @@ export default async function CityLocationPage({ params }: CityPageProps) {
       <LocationFaq heading={labels.faqHeading} items={content.faq} />
 
       <LocationCta
-        heading={labels.ctaHeading}
-        description={labels.ctaDescription}
+        heading={tCityCta("title")}
+        description={tCityCta("description")}
         ctaLabel={labels.ctaButton}
         href={getLocalePathname(locale, "/cars")}
       />

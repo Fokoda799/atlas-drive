@@ -1038,5 +1038,84 @@
       "description": "Parcourez les véhicules disponibles et démarrez votre demande de réservation.",
       "button": "Voir les voitures disponibles"
     }
+  },
+  "homeV2": {
+    "rates": {
+      "title": "Les types de voiture, les prix affichés.",
+      "from": "dès {price} MAD",
+      "perDay": "par jour",
+      "request": "Demander",
+      "more": "Berline, luxe ou un autre besoin ? Voyez toutes les voitures disponibles dans",
+      "moreLink": "Nos voitures",
+      "categories": {
+        "ECONOMY": {
+          "name": "Économique",
+          "text": "Pour la ville et les trajets courts."
+        },
+        "SUV": {
+          "name": "SUV",
+          "text": "Pour les bagages et les routes de montagne."
+        },
+        "FAMILY": {
+          "name": "Familiale",
+          "text": "Pour les groupes et les longs trajets avec bagages."
+        },
+        "COMPACT": {
+          "name": "Compacte",
+          "text": "Plus de place que l'économique, pour les trajets entre villes."
+        }
+      }
+    },
+    "locations": {
+      "title": "Villes et aéroports où nous livrons."
+    },
+    "why": {
+      "title": "Pourquoi Kelvo Cars.",
+      "items": [
+        {
+          "title": "On vous livre",
+          "text": "La voiture vient à votre adresse ou à l'aéroport, de Tanger à Marrakech."
+        },
+        {
+          "title": "Prix et conditions annoncés",
+          "text": "Livraison, caution, âge et assurance sont indiqués avant la demande."
+        },
+        {
+          "title": "Une personne vous répond",
+          "text": "Par téléphone ou WhatsApp, de 8h à 22h, en arabe, français ou anglais."
+        },
+        {
+          "title": "Demandez avant d'arriver",
+          "text": "Envoyez votre demande depuis l'étranger. Nous préparons la livraison pour votre arrivée."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Comment ça se passe.",
+      "items": [
+        {
+          "title": "Vous envoyez la demande",
+          "text": "Ville, dates et type de voiture."
+        },
+        {
+          "title": "Nous vous répondons",
+          "text": "Par téléphone ou WhatsApp, de 8h à 22h, heure du Maroc."
+        },
+        {
+          "title": "Nous livrons la voiture",
+          "text": "À l'adresse convenue. Le contrat est signé à la remise."
+        }
+      ]
+    },
+    "faqTitle": "Questions fréquentes.",
+    "cta": {
+      "title": "Dites-nous où et quand.",
+      "primary": "Envoyer ma demande",
+      "secondary": "Écrire sur WhatsApp"
+    }
+  },
+  "cityCta": {
+    "title": "Dites-nous où et quand.",
+    "description": "Envoyez votre demande en ligne. Nous vous répondons par téléphone ou WhatsApp, de 8h à 22h, heure du Maroc."
   }
 }

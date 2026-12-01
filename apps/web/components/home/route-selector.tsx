@@ -252,9 +252,9 @@ export function RouteSelector({
   }, []);
 
   return (
-    <aside className="flex h-full flex-col rounded-2xl bg-secondary p-5 text-secondary-foreground sm:p-8">
+    <aside className="flex h-full flex-col rounded-2xl bg-secondary p-3 text-secondary-foreground sm:p-8">
       <fieldset className="flex min-w-0 flex-1 flex-col">
-        <legend className="text-lg font-semibold">{t("routeTitle")}</legend>
+        <legend className="sm:text-lg text-sm font-semibold mb-3">{t("routeTitle")}</legend>
 
         {/* dir=ltr: the map is geographic, it must not mirror in RTL locales */}
         <div
@@ -328,10 +328,10 @@ export function RouteSelector({
           {carPos && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute z-20 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg"
+              className="pointer-events-none absolute z-20 flex sm:size-9 size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg"
               style={pct(carPos)}
             >
-              <CarFront size={18} strokeWidth={2.2} />
+              <CarFront size={15} strokeWidth={2.2} />
             </div>
           )}
 
@@ -339,7 +339,7 @@ export function RouteSelector({
           {STOPS.map(({ city, geo, xy }) => (
             <label
               key={city.slug}
-              className="group absolute z-10 size-9 -translate-x-1/2 -translate-y-1/2 cursor-pointer"
+              className="group absolute z-10 size-5 sm:size-9 -translate-x-1/2 -translate-y-1/2 cursor-pointer"
               style={pct(xy)}
             >
               <input
@@ -349,7 +349,7 @@ export function RouteSelector({
                 checked={selectedCity === city.slug}
                 onChange={() => onSelectCity(city.slug)}
                 aria-label={t(city.nameKey)}
-                className="peer absolute inset-0 cursor-pointer appearance-none rounded-full opacity-0"
+                className="peer absolute inset-0 cursor-pointer appearance-none rounded-full size-5 opacity-0"
               />
               <span
                 aria-hidden="true"
@@ -362,11 +362,11 @@ export function RouteSelector({
                     : "right-full mr-2.5 text-right"
                 }`}
               >
-                <span className="block text-base font-medium peer-checked:font-semibold">
+                <span className="block sm:text-base text-sm font-medium peer-checked:font-semibold">
                   {t(city.nameKey)}
                 </span>
                 {city.airportKey && (
-                  <span className="block text-xs text-panel-muted">
+                  <span className="block sm:text-xs text-[10px] text-panel-muted">
                     {t(city.airportKey)}
                   </span>
                 )}
@@ -376,7 +376,7 @@ export function RouteSelector({
         </div>
       </fieldset>
 
-      <p className="mt-4 text-sm leading-6 text-panel-muted">
+      <p className="mt-4 text-xs lg:text-sm leading-6 text-panel-muted">
         {t("deliveryNote")}
       </p>
     </aside>

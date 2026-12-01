@@ -27,24 +27,10 @@ export function HeroSearch({ initialSearch, header }: HeroSearchProps) {
     initialCity ?? DELIVERY_CITIES[2].slug,
   );
 
-  const handleSelectCity = (city: DeliveryCitySlug) => {
-    setSelectedCity(city);
-
-    requestAnimationFrame(() => {
-      formRef.current?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-          .matches
-          ? "auto"
-          : "smooth",
-        block: "center",
-      });
-    });
-  };
-
   const formRef = useRef<HTMLDivElement>(null);
 
   const handleArrival = () => {
-  if (window.matchMedia("(min-width: 1024px)").matches) return;
+    if (window.matchMedia("(min-width: 1024px)").matches) return;
 
     formRef.current?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -54,37 +40,33 @@ export function HeroSearch({ initialSearch, header }: HeroSearchProps) {
     });
   };
 
- return (
-  <div className="grid w-full gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(21rem,0.92fr)] lg:items-stretch lg:gap-12">
+  return (
+    <div className="grid w-full gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(21rem,0.92fr)] lg:items-stretch lg:gap-12">
+      <div className="flex flex-col gap-8">
+        {header}
 
-    {/* Mobile: title first, map second */}
-    <div className="flex flex-col gap-8">
-      {header}
+        <div className="lg:hidden [&>aside]:rounded-[20px] [&>aside>fieldset>div>div.absolute.z-20]:size-9 [&_label.group]:size-11 [&_label.group>input]:size-11">
+          <RouteSelector
+            selectedCity={selectedCity}
+            onSelectCity={setSelectedCity}
+            onArrival={handleArrival}
+          />
+        </div>
 
-      <div className="lg:hidden">
+        <div ref={formRef} id="rental-form" className="scroll-mt-24">
+          <RequestForm
+            selectedCity={selectedCity}
+            initialSearch={initialSearch}
+          />
+        </div>
+      </div>
+
+      <div className="hidden lg:block [&>aside]:rounded-[20px] [&>aside>fieldset>div>div.absolute.z-20]:size-9 [&_label.group]:size-11 [&_label.group>input]:size-11">
         <RouteSelector
           selectedCity={selectedCity}
           onSelectCity={setSelectedCity}
-          onArrival={handleArrival}
-        />
-      </div>
-
-      <div ref={formRef} id="rental-form" className="scroll-mt-24">
-        <RequestForm
-          selectedCity={selectedCity}
-          initialSearch={initialSearch}
         />
       </div>
     </div>
-
-    {/* Desktop: map on the right */}
-    <div className="hidden lg:block">
-      <RouteSelector
-        selectedCity={selectedCity}
-        onSelectCity={setSelectedCity}
-      />
-    </div>
-
-  </div>
-);
+  );
 }

@@ -21,7 +21,7 @@ export function BrandWordmark({
           aria-hidden="true"
           width={40}
           height={40}
-          className={cn("brand-symbol-regular h-10 w-10 shrink-0 object-contain", symbolClassName)}
+          className={cn("brand-symbol-regular h-8 w-8 md:h-10 md:w-10  shrink-0 object-contain", symbolClassName)}
         />
         <Image
           src="/images/kelvo-symbol-reverse.png"
@@ -29,10 +29,10 @@ export function BrandWordmark({
           aria-hidden="true"
           width={40}
           height={40}
-          className={cn("brand-symbol-reverse h-10 w-10 shrink-0 object-contain", symbolClassName)}
+          className={cn("brand-symbol-reverse h-8 w-8 md:h-10 md:w-10 shrink-0 object-contain", symbolClassName)}
         />
       </>
-      <span className="whitespace-nowrap text-xl tracking-tight selection:text-primary">
+      <span className="whitespace-nowrap md:text-xl text-md tracking-tight selection:text-primary">
         <span className="font-semibold">Kelvo</span>
         <span className="font-light">Cars</span>
       </span>

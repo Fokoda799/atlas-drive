@@ -1,7 +1,6 @@
 import { Navbar } from "@/components/layouts/navbar";
 import { Hero } from "@/components/home/hero";
-import { TrustStrip } from "@/components/home/trust-strip";
-import { FeaturedCars } from "@/components/home/featured-cars";
+import { RateList } from "@/components/home/rate-list";
 import { WhyKelvoCars } from "@/components/home/why-kelvo-cars";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { FinalCta } from "@/components/home/final-cta";
@@ -12,6 +11,7 @@ import { getLocalePathname } from "@/lib/seo/alternates";
 import { LocationFaq } from "@/components/location/location-faq";
 import { MoroccoLocations } from "@/components/home/morocco-locations";
 import { BackToTop } from "@/components/ui/back-to-top";
+import { TrustStrip } from "@/components/home/trust-strip";
 
 interface HomePageProps {
   params: Promise<{
@@ -102,11 +102,15 @@ export default async function HomePage({
       <main>
         <Hero initialSearch={search} />
         <TrustStrip />
+        <RateList />
         <MoroccoLocations locale={locale} />
-        <FeaturedCars />
         <WhyKelvoCars />
         <HowItWorks />
-        <LocationFaq heading={tFaq("heading")} items={faqItems} />
+        <LocationFaq
+          heading={tFaq("heading")}
+          items={faqItems}
+          variant="home"
+        />
         <div id="final-cta">
           <FinalCta />
         </div>

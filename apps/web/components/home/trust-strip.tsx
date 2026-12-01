@@ -12,13 +12,8 @@ const BRANDS = [
 
 export function TrustStrip() {
   return (
-    <section className="overflow-hidden border-y border-white/10 bg-secondary text-white sm:py-4">
+    <section className="overflow-hidden bg-secondary text-white py-6">
       <Container>
-        <div className="mb-8 flex flex-col items-center">
-          <h2 className="text-xl font-medium tracking-tight sm:text-2xl">
-            Our Fleet Brands
-          </h2>
-        </div>
 
         {/* Mobile: infinite marquee */}
         <div className="overflow-hidden sm:hidden">

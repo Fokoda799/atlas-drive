@@ -1057,5 +1057,84 @@
       "description": "Browse available vehicles and start your reservation request.",
       "button": "Browse Available Cars"
     }
+  },
+  "homeV2": {
+    "rates": {
+      "title": "Car types, with prices shown.",
+      "from": "from {price} MAD",
+      "perDay": "per day",
+      "request": "Request",
+      "more": "Sedan, luxury or another need? See all available cars in",
+      "moreLink": "Our cars",
+      "categories": {
+        "ECONOMY": {
+          "name": "Economy",
+          "text": "For the city and short trips."
+        },
+        "SUV": {
+          "name": "SUV",
+          "text": "For luggage and mountain roads."
+        },
+        "FAMILY": {
+          "name": "Family",
+          "text": "For groups and long trips with luggage."
+        },
+        "COMPACT": {
+          "name": "Compact",
+          "text": "More room than economy, for trips between cities."
+        }
+      }
+    },
+    "locations": {
+      "title": "Cities and airports we deliver to."
+    },
+    "why": {
+      "title": "Why Kelvo Cars.",
+      "items": [
+        {
+          "title": "We deliver",
+          "text": "The car comes to your address or the airport, from Tangier to Marrakech."
+        },
+        {
+          "title": "Prices and terms stated up front",
+          "text": "Delivery, deposit, age and insurance are shown before you send a request."
+        },
+        {
+          "title": "A person answers you",
+          "text": "By phone or WhatsApp, 8am to 10pm, in Arabic, French or English."
+        },
+        {
+          "title": "Ask before you arrive",
+          "text": "Send your request from abroad. We prepare the delivery for your arrival."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How it works.",
+      "items": [
+        {
+          "title": "You send the request",
+          "text": "City, dates and car type."
+        },
+        {
+          "title": "We answer you",
+          "text": "By phone or WhatsApp, 8am to 10pm Morocco time."
+        },
+        {
+          "title": "We deliver the car",
+          "text": "To the agreed address. The contract is signed at handover."
+        }
+      ]
+    },
+    "faqTitle": "Frequently asked questions.",
+    "cta": {
+      "title": "Tell us where and when.",
+      "primary": "Send my request",
+      "secondary": "Write on WhatsApp"
+    }
+  },
+  "cityCta": {
+    "title": "Tell us where and when.",
+    "description": "Send your request online. We reply by phone or WhatsApp, every day from 8am to 10pm Morocco time."
   }
 }

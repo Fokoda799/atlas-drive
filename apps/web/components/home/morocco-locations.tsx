@@ -8,18 +8,17 @@ import { getLocalePathname } from "@/lib/seo/alternates";
 
 export async function MoroccoLocations({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "moroccoLocations" });
+  const tHome = await getTranslations({ locale, namespace: "homeV2" });
   const tHero = await getTranslations({ locale, namespace: "hero" });
 
   return (
-    <section className="border-y border-border bg-muted/40 py-16 sm:py-20">
-      <Container>
-        <div className="mb-10 max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">{t("label")}</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("heading")}</h2>
-          <p className="mt-3 text-muted-foreground">{t("intro")}</p>
-        </div>
+    <section className="border-t border-border py-16 sm:py-[88px]">
+      <Container className="max-w-[1200px] px-5 sm:px-10 lg:px-10">
+        <h2 className="mb-8 max-w-[20ch] text-[28px] font-semibold leading-[1.08] tracking-tight text-foreground sm:mb-10 sm:text-[44px]">
+          {tHome("locations.title")}
+        </h2>
 
-        <ul className="grid grid-cols-1 gap-0 md:grid-cols-3">
+        <ul className="grid grid-cols-1 border-s border-t border-border md:grid-cols-3">
           {DELIVERY_CITIES.map((city) => {
             const cityName = tHero(city.nameKey);
             const airport = city.airportKey ? tHero(city.airportKey) : null;
@@ -29,32 +28,32 @@ export async function MoroccoLocations({ locale }: { locale: string }) {
                 : null;
             const cell = (
               <>
-                <h3 className="font-semibold text-foreground">
+                <h3 className="text-[22px] font-semibold leading-[1.2] tracking-tight text-foreground">
                   {t("cityTitle", { city: cityName })}
                 </h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">
+                <p className="text-base text-muted-foreground">
                   {airport
                     ? t("deliveryWithAirport", { city: cityName, airport })
                     : t("deliveryInCity", { city: cityName })}
                 </p>
-                <span className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary">
+                <span className="mt-auto inline-flex items-center gap-2.5 pt-3 text-base font-medium text-fourground">
                   {t("learnMore")}
-                  <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+                  <ArrowRight className="size-4 rtl:rotate-180 " aria-hidden="true" />
                 </span>
               </>
             );
 
             return (
-              <li key={city.slug} className="border border-border">
+              <li key={city.slug} className="border-e border-b border-border">
                 {href ? (
                   <Link
                     href={href}
-                    className="group block h-full bg-background p-5 transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                    className="group flex min-h-[200px] h-full flex-col gap-2 bg-background px-7 pb-[26px] pt-7 transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-primary motion-reduce:transition-none"
                   >
                     {cell}
                   </Link>
                 ) : (
-                  <div className="h-full bg-background p-5">{cell}</div>
+                  <div className="flex min-h-[200px] h-full flex-col gap-2 bg-background px-7 pb-[26px] pt-7">{cell}</div>
                 )}
               </li>
             );
