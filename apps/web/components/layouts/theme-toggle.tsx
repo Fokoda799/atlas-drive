@@ -12,9 +12,9 @@ function getCurrentTheme(): Theme {
     return explicitTheme;
   }
 
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return window.matchMedia("(prefers-color-scheme: light)").matches
+    ? "light"
+    : "dark";
 }
 
 export function ThemeToggle({ className }: { className?: string }) {

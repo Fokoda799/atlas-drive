@@ -95,7 +95,7 @@ export function MultiSelect({
       <button
         type="button"
         onClick={handleToggle}
-        className="flex min-h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none transition-colors hover:bg-accent/50 focus:border-primary focus:ring-2 focus:ring-primary/20"
+        className="flex min-h-10 w-full items-center justify-between rounded-lg border border-border bg-surface px-3 py-2 text-left text-sm text-foreground shadow-sm outline-none transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed"
       >
         <span
           className={
@@ -130,7 +130,7 @@ export function MultiSelect({
       {/* Dropdown */}
       {open && (
         <div
-            className={`absolute z-50 w-full overflow-auto rounded-md border border-border bg-background p-1 shadow-lg ${
+            className={`absolute z-[60] w-full overflow-auto rounded-xl border border-border bg-surface p-1.5 shadow-xl animate-dropdown-in ${
             openUpward
                 ? "bottom-full mb-1"
                 : "top-full mt-1"
@@ -148,7 +148,7 @@ export function MultiSelect({
                 onClick={() =>
                   toggleOption(option.value)
                 }
-                className="flex w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-accent"
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-foreground transition-colors hover:bg-muted"
               >
                 <span
                   className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border ${
