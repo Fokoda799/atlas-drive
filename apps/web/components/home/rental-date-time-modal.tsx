@@ -99,7 +99,7 @@ export function RentalDateTimeModal({
         type="button"
         aria-label={t("closeModal")}
         onClick={onClose}
-        className="absolute inset-0 bg-black/50 backdrop-blur-[2px]"
+        className="absolute inset-0 animate-modal-backdrop bg-black/50 backdrop-blur-[2px]"
       />
 
       {/* Desktop modal */}
@@ -107,6 +107,7 @@ export function RentalDateTimeModal({
         role="dialog"
         aria-modal="true"
         className="
+          animate-calendar-modal
           absolute left-1/2 top-1/2 z-10
           hidden w-[min(92vw,600px)]
           -translate-x-1/2 -translate-y-1/2
@@ -143,6 +144,7 @@ export function RentalDateTimeModal({
         role="dialog"
         aria-modal="true"
         className="
+          animate-calendar-sheet
           absolute inset-x-0 bottom-0 z-10
           flex max-h-[85dvh]
           flex-col

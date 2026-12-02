@@ -100,7 +100,6 @@ export function RentalDateTimePicker({
 
     requestAnimationFrame(() => {
       timeSectionRef.current?.scrollIntoView({
-        behavior: "smooth",
         block: "start",
       });
     });
