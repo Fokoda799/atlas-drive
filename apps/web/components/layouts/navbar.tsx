@@ -109,13 +109,13 @@ export function Navbar() {
             aria-label={t("whatsapp")}
             className={cn(
               "inline-flex min-h-11 items-center justify-center rounded-md border px-3 text-sm font-medium",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary border-border text-foreground hover:bg-green-500/10 hover:text-green-500",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary border-border text-foreground bg-background hover:bg-green-950 hover:text-green-500",
             )}
           >
             {t("whatsapp")}
           </TrackedContactLink>
           <LanguageSwitcher />
-          <ThemeToggle className="border border-border text-foreground hover:bg-foreground/10"/>
+          <ThemeToggle className="border border-border text-foreground bg-background hover:bg-surface"/>
         </div>
 
         <div className="flex items-center md:hidden">
@@ -175,7 +175,7 @@ export function Navbar() {
 
           <div className="mt-2 flex items-center justify-between border-t border-border pt-3">
             <span className="text-sm text-muted-foreground">{t("language")}</span>
-            <LanguageSwitcher />
+            <LanguageSwitcher placement="top" />
           </div>
         </nav>
       </div>

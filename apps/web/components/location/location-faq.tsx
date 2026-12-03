@@ -1,5 +1,9 @@
+"use client";
+
 import { Container } from "@/components/ui/container";
 import { Plus } from "lucide-react";
+import { useId, useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface FaqItem {
   question: string;
@@ -26,21 +30,7 @@ export function LocationFaq({
           </h2>
           <div className="border-t border-border">
             {items.map((item) => (
-              <details
-                key={item.question}
-                className="group border-b border-border"
-              >
-                <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-6 py-5 text-xl font-medium tracking-tight text-foreground marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
-                  <span>{item.question}</span>
-                  <Plus
-                    className="size-5 shrink-0 text-primary transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <p className="max-w-[60ch] pb-6 pe-10 text-[17px] leading-7 text-muted-foreground">
-                  {item.answer}
-                </p>
-              </details>
+              <FaqDisclosure key={item.question} item={item} home />
             ))}
           </div>
         </Container>
@@ -54,15 +44,67 @@ export function LocationFaq({
         <h2 className="text-xl font-bold text-foreground sm:text-2xl">{heading}</h2>
         <div className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">
           {items.map((item) => (
-            <details key={item.question} className="group p-4">
-              <summary className="cursor-pointer list-none text-sm font-medium text-foreground marker:content-none">
-                {item.question}
-              </summary>
-              <p className="mt-2 text-sm text-muted-foreground">{item.answer}</p>
-            </details>
+            <FaqDisclosure key={item.question} item={item} />
           ))}
         </div>
       </Container>
     </section>
+  );
+}
+
+function FaqDisclosure({
+  item,
+  home = false,
+}: {
+  item: FaqItem;
+  home?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+
+  return (
+    <div className={cn(home && "border-b border-border")}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((current) => !current)}
+        className={cn(
+          "flex w-full items-center justify-between gap-6 text-left text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary",
+          home
+            ? "min-h-[64px] py-5 text-xl font-medium tracking-tight"
+            : "p-4 text-sm font-medium",
+        )}
+      >
+        <span>{item.question}</span>
+        <Plus
+          aria-hidden="true"
+          className={cn(
+            "size-5 shrink-0 text-primary transition-transform duration-300 motion-reduce:transition-none",
+            open && "rotate-45",
+          )}
+        />
+      </button>
+      <div
+        id={panelId}
+        aria-hidden={!open}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <p
+            className={cn(
+              home
+                ? "max-w-[60ch] pb-6 pe-10 text-[17px] leading-7 text-muted-foreground"
+                : "px-4 pb-4 text-sm text-muted-foreground",
+            )}
+          >
+            {item.answer}
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
+  // Let the proxy normalize slashes and redirect legacy hosts in one response.
+  skipTrailingSlashRedirect: true,
   images: {
     remotePatterns: [
       {

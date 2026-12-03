@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { apiFetch } from "@/lib/api/api-fetch";
 import type { CarCategory, PublicCarDto } from "@/lib/types";
 import { getLocalePathname } from "@/lib/seo/alternates";
+import { CarSketch } from "../cars/car-sketch";
 
 const RATE_CATEGORIES = [
   "ECONOMY",
@@ -102,7 +103,10 @@ export async function RateList() {
                 }`}
               >
                 <div className="col-span-2 md:col-span-1">
-                  <CarSilhouette category={category} label={name} />
+                  <CarSketch
+                    category={category}
+                    className="h-20 w-full text-foreground"
+                  />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">

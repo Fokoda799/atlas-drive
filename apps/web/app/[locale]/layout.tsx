@@ -3,7 +3,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
-import { Readex_Pro } from "next/font/google";
 import "../globals.css";
 
 import { routing } from "@/i18n/routing";
@@ -12,8 +11,15 @@ import { AlertProvider } from "@/components/providers/alert-provider";
 import { LoadingOverlayProvider } from "@/components/loading/loading-overlay";
 import { CurrencyProvider } from "@/components/providers/currency-provider";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
+import { Readex_Pro, Reem_Kufi } from "next/font/google";
 
 type Locale = (typeof routing.locales)[number];
+
+const reemKufi = Reem_Kufi({
+  subsets: ["latin", "arabic"],
+  variable: "--font-title",
+  display: "swap",
+});
 
 const readexPro = Readex_Pro({
   subsets: ["arabic", "latin"],
@@ -76,7 +82,7 @@ export default async function LocaleLayout({
     <html
       lang={currentLocale}
       dir={currentLocale === "ar" ? "rtl" : "ltr"}
-      className={`h-full antialiased ${readexPro.variable}`}
+      className={`h-full antialiased ${readexPro.variable} ${reemKufi.variable}`}
       suppressHydrationWarning
     >
       <head>
