@@ -12,6 +12,7 @@ import { AlertProvider } from "@/components/providers/alert-provider";
 import { LoadingOverlayProvider } from "@/components/loading/loading-overlay";
 import { CurrencyProvider } from "@/components/providers/currency-provider";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
+import { RoadScrollbar } from "@/components/ui/road-scrollbar";
 
 type Locale = (typeof routing.locales)[number];
 
@@ -95,6 +96,7 @@ export default async function LocaleLayout({
                 timeZone="Africa/Casablanca"
                 formats={{}}
               >
+                <RoadScrollbar />
                 {children}
                 <Footer />
               </NextIntlClientProvider>

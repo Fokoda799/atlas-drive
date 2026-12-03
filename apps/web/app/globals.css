@@ -171,3 +171,56 @@ button {
     animation: none;
   }
 }
+
+/* OPTION 2: custom road scrollbar with a car. Paste at the end of your global CSS. */
+
+/* Only replace the native scrollbar for mouse/trackpad users.
+   Touch devices keep their normal overlay scrollbar. */
+.road-scroll {
+  display: none;
+}
+
+@media (pointer: fine) {
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  .road-scroll {
+    display: block;
+  }
+}
+
+/* The road: asphalt with a dashed center line */
+.road-scroll__lane {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: 10px;
+  background-color: var(--panel);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--panel-muted) 0 12px,
+    transparent 12px 26px
+  );
+  background-size: 2px 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.road-scroll__car {
+  transition: transform 150ms ease;
+}
+
+.road-scroll[data-dragging="true"] .road-scroll__car {
+  transform: scale(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road-scroll__car {
+    transition: none;
+  }
+}
+
