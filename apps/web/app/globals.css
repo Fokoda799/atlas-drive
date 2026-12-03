@@ -171,3 +171,49 @@ button {
     animation: none;
   }
 }
+
+/* OPTION 1: pure CSS road scrollbar. Paste at the end of your global CSS. */
+
+/* Firefox: thin orange bar (it can't draw dashes) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--panel);
+}
+
+/* Chrome, Edge, Safari: asphalt track with a dashed center line.
+   Modern Chrome ignores ::-webkit-scrollbar when scrollbar-color is set,
+   so reset those two properties wherever webkit scrollbars exist. */
+@supports selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 14px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: var(--panel);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--panel-muted) 0 12px,
+      transparent 12px 26px
+    );
+    background-size: 2px 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* The car: an orange pill on the road */
+  ::-webkit-scrollbar-thumb {
+    min-height: 56px;
+    background-color: var(--accent);
+    border: 3px solid var(--panel);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #ffa24d;
+  }
+}
