@@ -13,7 +13,7 @@ const LOCALES = [
   { code: "ar", label: "العربية", short: "AR" },
 ] as const;
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ placement = "bottom" }: { placement?: "top" | "bottom" }) {
   const locale = useLocale();
   const t = useTranslations("nav");
   const pathname = usePathname();
@@ -71,7 +71,10 @@ export function LanguageSwitcher() {
       {open && (
         <div
           role="listbox"
-          className="absolute end-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-lg border border-border bg-surface py-1 shadow-lg"
+          className={cn(
+            "absolute end-0 z-50 w-40 overflow-hidden rounded-lg border border-border bg-surface py-1 shadow-lg",
+            placement === "top" ? "bottom-full mb-2" : "top-full mt-2"
+          )}
         >
           {LOCALES.map((item) => (
             <button

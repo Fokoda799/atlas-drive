@@ -119,6 +119,8 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
+
+  --font-title: var(--font-title), var(--font-readex-pro), sans-serif;
 }
 
 
@@ -270,3 +272,5 @@ button {
     display: block;
   }
 }
+
+

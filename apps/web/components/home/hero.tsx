@@ -16,10 +16,15 @@ export async function Hero({ initialSearch }: HeroProps) {
 
   return (
     <section
-      className="border-b border-border bg-background pb-16 pt-20 sm:pb-16 sm:pt-20 lg:pb-24 lg:pt-20"
+      className="relative isolate overflow-hidden border-b border-border bg-background pb-16 pt-20 sm:pb-16 sm:pt-20 lg:pb-24 lg:pt-20"
       id="find-rental"
     >
-      <Container className="px-5 sm:px-10 lg:px-10">
+      {/* Fades the world map out toward the next section */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-linear-to-t from-background via-background/80 to-transparent lg:h-72"
+      />
+      <Container className="relative z-10 px-5 sm:px-10 lg:px-10">
         <HeroSearch
           initialSearch={initialSearch}
           header={

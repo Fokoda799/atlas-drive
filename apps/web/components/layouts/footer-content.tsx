@@ -45,10 +45,10 @@ export function FooterContent() {
   }
 
   return (
-    <footer className="border-t border-border bg-background text-foreground">
-      <Container className="py-10 sm:py-12">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
-          <div>
+    <footer className="border-t border-border bg-background text-foreground px-3">
+      <Container className="py-10 sm:py-12 lg:py-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.5fr_0.8fr_0.8fr] lg:gap-12">
+          <div className="col-span-2 lg:col-span-1">
             <Link
               href={homeHref}
               aria-label={t("homeLabel")}
@@ -56,15 +56,20 @@ export function FooterContent() {
             >
               <BrandWordmark />
             </Link>
-            <p className="mt-3 text-sm text-muted-foreground">{t("description")}</p>
-            <p className="mt-2 text-sm text-muted-foreground">{t("replyHours")}</p>
 
-            <div className="mt-5">
-              <h2 className="mb-2 text-sm font-semibold">{t("followUs")}</h2>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
+              {t("description")}
+            </p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {t("replyHours")}
+            </p>
+
+            <div className="mt-6">
+              <h2 className="mb-3 text-sm font-semibold">{t("followUs")}</h2>
               <div className="flex flex-wrap gap-2">
                 {SOCIAL_LINKS.map((social) => {
                   const linkClassName =
-                    "inline-flex size-11 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+                    "inline-flex size-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
                   const icon = <SocialIcon name={social.key} />;
                   const label = getSocialLabel(social.key);
 
@@ -105,26 +110,28 @@ export function FooterContent() {
               {t("cities")}
             </h2>
             <ul className="space-y-1">
-              {/* TODO: Link the new city pages when their content is ready. */}
               {CITY_LINKS.map((cityLink) => {
-                const city = DELIVERY_CITIES.find((item) => item.slug === cityLink.slug);
+                const city = DELIVERY_CITIES.find(
+                  (item) => item.slug === cityLink.slug
+                );
                 const href =
                   city?.pagePath && isCityPageReady(city.slug)
                     ? getLocalePathname(locale, city.pagePath)
                     : null;
+                const label = t(`city.${cityLink.key}`);
 
                 return (
                   <li key={cityLink.slug}>
                     {href ? (
                       <Link
                         href={href}
-                        className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
-                        {t(`city.${cityLink.key}`)}
+                        {label}
                       </Link>
                     ) : (
-                      <span className="inline-flex min-h-11 items-center text-sm text-muted-foreground">
-                        {t(`city.${cityLink.key}`)}
+                      <span className="inline-flex min-h-10 items-center text-sm text-muted-foreground">
+                        {label}
                       </span>
                     )}
                   </li>
@@ -141,7 +148,7 @@ export function FooterContent() {
               <li>
                 <Link
                   href={getLocalePathname(locale, "/cars")}
-                  className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   {t("allCars")}
                 </Link>
@@ -149,7 +156,7 @@ export function FooterContent() {
               <li>
                 <Link
                   href={faqHref}
-                  className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   {t("faq")}
                 </Link>
@@ -162,7 +169,7 @@ export function FooterContent() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={getSocialLabel("whatsapp")}
-                  className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   {t("contact")}
                 </TrackedContactLink>
@@ -171,19 +178,31 @@ export function FooterContent() {
           </section>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-border pt-5 text-sm text-muted-foreground sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Kelvo Cars</p>
-          <nav aria-label={t("languageNavigation")} className="flex flex-wrap gap-x-4">
-            {LANGUAGES.map((language) => (
-              <Link
-                key={language.locale}
-                href={getLocalePathname(language.locale, pathname)}
-                aria-current={language.locale === locale ? "page" : undefined}
-                className="inline-flex min-h-11 items-center hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                {language.label}
-              </Link>
-            ))}
+
+          <nav
+            aria-label={t("languageNavigation")}
+            className="flex flex-wrap gap-x-5 gap-y-1"
+          >
+            {LANGUAGES.map((language) => {
+              const isCurrent = language.locale === locale;
+
+              return (
+                <Link
+                  key={language.locale}
+                  href={getLocalePathname(language.locale, pathname)}
+                  aria-current={isCurrent ? "page" : undefined}
+                  className={
+                    isCurrent
+                      ? "inline-flex min-h-10 items-center font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      : "inline-flex min-h-10 items-center transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  }
+                >
+                  {language.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
       </Container>
