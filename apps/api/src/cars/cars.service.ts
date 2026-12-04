@@ -157,6 +157,18 @@ export class CarsService {
       'list cars',
     );
 
+    const filteredCars = cars.filter((car) => {
+      const customerPrice = this.calculateCustomerPrice(
+        car.basePricePerDay,
+        car.markupRate,
+      ).toNumber();
+
+      return (
+        (dto.minPrice === undefined || customerPrice >= dto.minPrice) &&
+        (dto.maxPrice === undefined || customerPrice <= dto.maxPrice)
+      );
+    });
+
     /*
     * Group cars by brand + model.
     *
@@ -170,7 +182,7 @@ export class CarsService {
     */
     const groups = new Map<string, typeof cars>();
 
-    for (const car of cars) {
+    for (const car of filteredCars) {
       const brand = car.brand.trim().toLowerCase();
       const model = car.model.trim().toLowerCase();
 
@@ -250,7 +262,7 @@ export class CarsService {
       pages.push(pageCars);
     }
 
-    const total = cars.length;
+    const total = filteredCars.length;
     const totalPages = pages.length;
 
     const pageCars = pages[page - 1] ?? [];
@@ -700,43 +712,69 @@ export class CarsService {
   }
 
   async getFilters() {
-    const [brands, seats] = await Promise.all([
-      this.prisma.car.findMany({
-        select: {
-          brand: true,
+    const visibleCars = await this.prisma.car.findMany({
+      where: {
+        status: {
+          not: CarStatus.HIDDEN,
         },
-        distinct: ["brand"],
-        orderBy: {
-          brand: "asc",
-        },
-      }),
-
-      this.prisma.car.findMany({
-        select: {
-          seats: true,
-        },
-        distinct: ["seats"],
-        orderBy: {
-          seats: "asc",
-        },
-      }),
-    ]);
+      },
+      select: {
+        brand: true,
+        seats: true,
+        category: true,
+        fuelType: true,
+        transmission: true,
+        basePricePerDay: true,
+        markupRate: true,
+      },
+      orderBy: {
+        brand: 'asc',
+      },
+    });
 
     const uniqueBrands = [
       ...new Set(
-        brands
+        visibleCars
           .map(({ brand }) => brand.trim())
           .filter(Boolean),
       ),
     ];
 
+    const priceRange = visibleCars.reduce<{ min: number; max: number } | null>(
+      (range, car) => {
+        const customerPrice = this.calculateCustomerPrice(
+          car.basePricePerDay,
+          car.markupRate,
+        ).toNumber();
+        const min = Math.floor(customerPrice / 50) * 50;
+        const max = Math.ceil(customerPrice / 50) * 50;
+
+        return range
+          ? {
+              min: Math.min(range.min, min),
+              max: Math.max(range.max, max),
+            }
+          : { min, max };
+      },
+      null,
+    );
+
     return {
       data: {
         brands: uniqueBrands,
-        categories: Object.values(CarCategory),
-        fuelTypes: Object.values(FuelType),
-        transmissions: Object.values(Transmission),
-        seats: seats.map((car) => car.seats),
+        categories: Object.values(CarCategory).filter((category) =>
+          visibleCars.some((car) => car.category === category),
+        ),
+        fuelTypes: Object.values(FuelType).filter((fuelType) =>
+          visibleCars.some((car) => car.fuelType === fuelType),
+        ),
+        transmissions: Object.values(Transmission).filter((transmission) =>
+          visibleCars.some((car) => car.transmission === transmission),
+        ),
+        seats: [...new Set(visibleCars.map((car) => car.seats))].sort(
+          (a, b) => a - b,
+        ),
+        ...(priceRange ? { priceRange } : {}),
       }
     };
   }

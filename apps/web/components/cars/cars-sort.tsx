@@ -11,18 +11,18 @@ interface CarsSortProps {
 }
 
 export function CarsSort({ value, onChange }: CarsSortProps) {
-  const t = useTranslations("cars.sort");
+  const t = useTranslations("carsV2.sort");
 
   return (
     <div className="flex items-center gap-2">
-      <label htmlFor="cars-sort" className="text-sm font-medium text-muted-foreground">
+      <label htmlFor="cars-sort" className="text-sm text-muted-foreground">
         {t("label")}
       </label>
       <Select
         id="cars-sort"
         value={value}
         onChange={(e) => onChange(e.target.value as SortOption)}
-        className="w-auto"
+        className="min-h-12 w-auto rounded-md border border-border bg-surface px-3 text-base shadow-none"
       >
         <option value="recommended">{t("recommended")}</option>
         <option value="priceLow">{t("priceLow")}</option>

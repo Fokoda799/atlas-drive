@@ -1117,5 +1117,80 @@
   "cityCta": {
     "title": "Dites-nous où et quand.",
     "description": "Envoyez votre demande en ligne. Nous vous répondons par téléphone ou WhatsApp, de 8h à 22h, heure du Maroc."
+  },
+  "carsV2": {
+    "delivery": {
+      "label": "Livraison",
+      "edit": "Modifier",
+      "close": "Fermer",
+      "choose": "Choisir",
+      "chooseText": "Choisir la ville et les dates",
+      "airport": "Aéroport",
+      "address": "Adresse",
+      "placeLabel": "Lieu de livraison",
+      "start": "Début",
+      "end": "Fin",
+      "note": "Livraison payante, tarif selon la zone, annoncé à la confirmation. La ville et les dates sont reprises dans votre demande.",
+      "summaryAirport": "{city}, aéroport, {dates}",
+      "summaryAddress": "{city}, adresse, {dates}"
+    },
+    "filters": {
+      "button": "Filtres",
+      "buttonCount": "Filtres ({count})",
+      "allCategories": "Toutes",
+      "transmission": "Boîte",
+      "seats": "Places",
+      "fuel": "Carburant",
+      "brand": "Marque",
+      "budget": "Budget par jour",
+      "budgetAll": "Tous les prix",
+      "budgetUpTo": "Jusqu'à {price} MAD",
+      "all": "Toutes",
+      "allMasc": "Tous",
+      "auto": "Auto",
+      "manual": "Manuelle",
+      "seatsMin": "{count} et +",
+      "clearAll": "Tout effacer",
+      "removeFilter": "Retirer le filtre {label}"
+    },
+    "sort": {
+      "label": "Trier par",
+      "recommended": "Recommandées",
+      "priceLow": "Prix : du plus bas au plus haut",
+      "priceHigh": "Prix : du plus haut au plus bas",
+      "newest": "Plus récentes"
+    },
+    "card": {
+      "perDay": "par jour",
+      "totalForDays": "{total} pour {days, plural, one {# jour} other {# jours}}, livraison en plus",
+      "noDates": "Prix par jour, hors livraison",
+      "available": "Disponible",
+      "availableFrom": "Disponible dès le {date}",
+      "request": "Demander cette voiture",
+      "details": "Voir les détails",
+      "seats": "{count, plural, one {# place} other {# places}}"
+    },
+    "help": {
+      "title": "Vous ne voyez pas la bonne voiture ?",
+      "text": "Dites-nous la ville, les dates et le nombre de personnes. Une personne vous répond par téléphone ou WhatsApp, de 8h à 22h.",
+      "cta": "Écrire sur WhatsApp"
+    },
+    "empty": {
+      "title": "Aucune voiture ne correspond.",
+      "text": "Élargissez le budget ou changez de catégorie. Vous pouvez aussi nous écrire ce qu'il vous faut : nous répondons tous les jours de 8h à 22h, heure du Maroc.",
+      "clear": "Effacer les filtres",
+      "whatsapp": "Écrire sur WhatsApp"
+    },
+    "seo": {
+      "title": "Choisir sa voiture.",
+      "p1": "Les prix affichés sont par jour, en espèces à la livraison. Le tarif de livraison dépend de la zone et vous est annoncé avant la confirmation.",
+      "p2": "Pour la ville et les trajets courts, une voiture économique suffit. Pour les bagages et les routes de montagne, choisissez un SUV. Pour six ou sept personnes, prenez une familiale.",
+      "p3": "Conducteur de 18 ans minimum, permis de plus de 2 ans, contrat signé à la remise."
+    },
+    "breadcrumb": {
+      "home": "Accueil",
+      "cars": "Nos voitures"
+    },
+    "listLabel": "Liste des voitures"
   }
 }

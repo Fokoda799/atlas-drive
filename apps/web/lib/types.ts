@@ -279,5 +279,9 @@ export interface CarsFiltersOptions {
   fuelTypes: FuelType[];
   transmissions: Transmission[];
   seats: number[];
+  priceRange?: {
+    min: number;
+    max: number;
+  };
 }
 

@@ -1,103 +1,86 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { PublicCarDto, FuelType, Transmission, GetCarsParams, CarsMeta, CarsFilterState, CarCategory, CarsFiltersOptions } from "@/lib/types";
-import { CarsSearchSummary } from "@/components/cars/cars-search-summary";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { CarsDeliveryBar } from "@/components/cars/cars-delivery-bar";
 import { CarsFilters } from "@/components/cars/cars-filters";
 import { CarsSort, SortOption } from "@/components/cars/cars-sort";
 import { CarsGrid } from "@/components/cars/cars-grid";
 import { CarsEmptyState } from "@/components/cars/cars-empty-state";
 import { CarsPagination } from "@/components/cars/cars-pagination";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CarCardSkeletonGrid } from "@/components/cars/car-skeleton";
+import {
+  CarCategory,
+  CarsFilterState,
+  CarsFiltersOptions,
+  CarsMeta,
+  FuelType,
+  PublicCarDto,
+  Transmission,
+} from "@/lib/types";
 import type { DeliveryType } from "@/lib/locations";
 
 interface CarsPageProps {
   cars: PublicCarDto[];
   meta: CarsMeta;
-  initialSearch: GetCarsParams;
   filterOptions: CarsFiltersOptions;
   delivery?: DeliveryType;
 }
 
-export function CarsPage({ cars, meta, initialSearch, filterOptions, delivery }: CarsPageProps) {
+const SORT_OPTIONS: SortOption[] = ["recommended", "priceLow", "priceHigh", "newest"];
+
+export function CarsPage({
+  cars,
+  meta,
+  filterOptions,
+  delivery,
+}: CarsPageProps) {
   const t = useTranslations("cars");
+  const tV2 = useTranslations("carsV2");
+  const tFilters = useTranslations("carsV2.filters");
+  const tHero = useTranslations("hero");
+  const tCar = useTranslations("carCard");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-
   const [isLoading, startTransition] = useTransition();
-
-  const [filters, setFilters] = useState<CarsFilterState>({
-    brand: initialSearch.brand ?? null,
-    category: initialSearch.category ?? null,
-    fuelType: (initialSearch.fuelType as FuelType | undefined) ?? null,
-    transmission: (initialSearch.transmission as Transmission | undefined) ?? null,
-    seats: initialSearch.seats ?? null,
-    minPrice: initialSearch.minPrice?.toString() ?? "",
-    maxPrice: initialSearch.maxPrice?.toString() ?? "",
-  });
-  const [sort, setSort] = useState<SortOption>((initialSearch.sort as SortOption) ?? "recommended");
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  // NOTE: these options are derived only from the *current page* of results,
-  // not the full catalog. That's fine for the mock dataset but will produce
-  // an incomplete/shifting filter list against the real API — a brand with
-  // no matches on the current page will vanish from this dropdown. Replace
-  // with a dedicated filter-metadata endpoint (or a static list) before
-  // relying on this in production.
+  const filters: CarsFilterState = {
+    brand: searchParams.get("brand"),
+    category: searchParams.get("category") as CarCategory | null,
+    fuelType: searchParams.get("fuelType") as FuelType | null,
+    transmission: searchParams.get("transmission") as Transmission | null,
+    seats: searchParams.has("seats")
+      ? Number(searchParams.get("seats"))
+      : null,
+    minPrice: searchParams.get("minPrice") ?? "",
+    maxPrice: searchParams.get("maxPrice") ?? "",
+  };
+  const sortValue = searchParams.get("sort") ?? "recommended";
+  const sort = SORT_OPTIONS.includes(sortValue as SortOption)
+    ? (sortValue as SortOption)
+    : "recommended";
 
   function updateParams(updates: Record<string, string | null>) {
     const params = new URLSearchParams(searchParams.toString());
 
-    Object.entries(updates).forEach(([key, value]) => {
-      if (value === null || value === "") {
-        params.delete(key);
-      } else {
-        params.set(key, value);
-      }
-    });
-
-    // Every filter/sort change starts back at page 1.
-    if (updates.page === undefined) {
-      params.delete("page");
+    for (const [key, value] of Object.entries(updates)) {
+      if (value === null || value === "") params.delete(key);
+      else params.set(key, value);
     }
 
+    if (updates.page === undefined) params.delete("page");
     const query = params.toString();
     const href = query ? `${pathname}?${query}` : pathname;
 
-    // Mark the navigation as non-urgent so the grid can communicate that
-    // filtered server-rendered results are being fetched.
     startTransition(() => {
       router.push(href, { scroll: false });
     });
   }
 
-  function handleClearFilters() {
-    const cleared: CarsFilterState = {
-      brand: null,
-      category: null,
-      fuelType: null,
-      transmission: null,
-      seats: null,
-      minPrice: "",
-      maxPrice: "",
-    };
-    setFilters(cleared);
-    updateParams({
-      brand: null,
-      category: null,
-      fuelType: null,
-      transmission: null,
-      seats: null,
-      minPrice: null,
-      maxPrice: null,
-    });
-  }
-
-  function handleFilterChange(next: CarsFilterState) {
-    setFilters(next);
+  function updateFilters(next: CarsFilterState) {
     updateParams({
       brand: next.brand,
       category: next.category,
@@ -109,164 +92,229 @@ export function CarsPage({ cars, meta, initialSearch, filterOptions, delivery }:
     });
   }
 
-  function handleSortChange(next: SortOption) {
-    setSort(next);
-    updateParams({ sort: next === "recommended" ? null : next });
+  function clearFilters() {
+    updateParams({
+      brand: null,
+      category: null,
+      fuelType: null,
+      transmission: null,
+      seats: null,
+      minPrice: null,
+      maxPrice: null,
+    });
   }
 
-  function handlePageChange(page: number) {
-    updateParams({ page: page > 1 ? page.toString() : null });
+  function applyDelivery(value: {
+    pickupCity: string;
+    pickupAt: string;
+    returnAt: string;
+    delivery: DeliveryType;
+  }) {
+    updateParams({
+      pickupCity: value.pickupCity,
+      pickupAt: value.pickupAt,
+      returnAt: value.returnAt,
+      delivery: value.delivery,
+    });
   }
+
+  const activeFilters: { key: string; label: string }[] = [];
+  if (filters.category) {
+    activeFilters.push({
+      key: "category",
+      label: tHero(`carCategories.${filters.category}`),
+    });
+  }
+  if (filters.transmission) {
+    activeFilters.push({
+      key: "transmission",
+      label: tCar(`transmission.${filters.transmission}`),
+    });
+  }
+  if (filters.seats !== null) {
+    activeFilters.push({
+      key: "seats",
+      label: tCar("seats", { count: filters.seats }),
+    });
+  }
+  if (filters.fuelType) {
+    activeFilters.push({
+      key: "fuelType",
+      label: tCar(`fuelType.${filters.fuelType}`),
+    });
+  }
+  if (filters.brand) activeFilters.push({ key: "brand", label: filters.brand });
+  if (filters.minPrice) {
+    activeFilters.push({
+      key: "minPrice",
+      label: `${t("filters.minPrice")}: ${filters.minPrice}`,
+    });
+  }
+  if (filters.maxPrice) {
+    activeFilters.push({
+      key: "maxPrice",
+      label: tFilters("budgetUpTo", { price: filters.maxPrice }),
+    });
+  }
+
+  const deliveryKey = [
+    searchParams.get("pickupCity") ?? "",
+    searchParams.get("pickupAt") ?? "",
+    searchParams.get("returnAt") ?? "",
+    delivery ?? "",
+  ].join("|");
 
   return (
-    <div className="mt-12 px-8 pt-6 pb-4">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">{t("title")}</h1>
-        <p className="mt-1 text-muted-foreground">{t("description")}</p>
-      </div>
+    <div className="mx-auto max-w-[1200px] px-5 pb-12 pt-6 sm:px-10">
+      <header className="pb-5">
+        <h1 className="text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-tight tracking-tight text-foreground">
+          {t("title")}.
+        </h1>
+      </header>
 
-      <div className="mb-8">
-        <CarsSearchSummary
-          pickupCity={initialSearch.pickupCity || null}
-          pickupAt={initialSearch.pickupAt || null}
-          returnAt={initialSearch.returnAt || null}
-        />
-      </div>
-
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={() => setFiltersOpen(true)}
-          aria-expanded={filtersOpen}
-          className="inline-flex items-center gap-2 rounded-md border border-border px-3.5 py-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        >
-          <FilterIcon />
-          {t("filters.title")}
-        </button>
-        <p className="hidden text-sm text-muted-foreground sm:block">
-          {t("results.available", { count: meta.total })}
-        </p>
-        <CarsSort value={sort} onChange={handleSortChange} />
-      </div>
-
-      <p className="mb-4 text-sm text-muted-foreground sm:hidden">
-        {t("results.available", { count: meta.total })}
-      </p>
-
-      {meta.total === 0 ? (
-        <CarsEmptyState onClear={handleClearFilters} />
-      ) : isLoading ? (
-        <CarCardSkeletonGrid count={9} />
-      ) : (
-        <CarsGrid
-          cars={cars}
-          pickupAt={initialSearch.pickupAt}
-          returnAt={initialSearch.returnAt}
-          pickupCity={initialSearch.pickupCity}
+      <div className="mb-5">
+        <CarsDeliveryBar
+          key={deliveryKey}
+          pickupCity={searchParams.get("pickupCity") ?? ""}
+          pickupAt={searchParams.get("pickupAt") ?? ""}
+          returnAt={searchParams.get("returnAt") ?? ""}
           delivery={delivery}
+          onApply={applyDelivery}
         />
-      )}
+      </div>
 
-      <CarsPagination currentPage={meta.page} totalPages={meta.totalPages} onChange={handlePageChange} />
-
-      {filtersOpen && (
-        <FiltersDrawer onClose={() => setFiltersOpen(false)} title={t("filters.title")}>
-          <CarsFilters
-            filters={filters}
-            onChange={handleFilterChange}
-            onClear={handleClearFilters}
-            brandOptions={filterOptions.brands}
-            categoryOptions={filterOptions.categories}
-            fuelTypeOptions={filterOptions.fuelTypes}
-            transmissionOptions={filterOptions.transmissions}
-            seatOptions={filterOptions.seats}
+      <section aria-label={tHero("carTypeLabel")} className="pb-5">
+        <div className="flex snap-x overflow-x-auto border-s border-t border-border">
+          <CategoryTile
+            label={tFilters("allCategories")}
+            selected={!filters.category}
+            onClick={() => updateParams({ category: null })}
           />
-        </FiltersDrawer>
-      )}
-    </div>
-  );
-}
+          {filterOptions.categories.map((category) => (
+            <CategoryTile
+              key={category}
+              label={tHero(`carCategories.${category}`)}
+              selected={filters.category === category}
+              onClick={() =>
+                updateParams({ category: filters.category === category ? null : category })
+              }
+            />
+          ))}
+        </div>
+      </section>
 
-function uniqueSorted(values: string[]): string[] {
-  return Array.from(new Set(values)).sort((a, b) => a.localeCompare(b));
-}
-
-function FilterIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function FiltersDrawer({
-  title,
-  onClose,
-  children,
-}: {
-  title: string;
-  onClose: () => void;
-  children: React.ReactNode;
-}) {
-  useEffect(() => {
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
-  }, []);
-
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
-
-  return (
-    <div className="fixed inset-0 z-50">
-      {/* Backdrop — blurred, per request */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 "
-        onClick={onClose}
-      />
-
-      {/* Drawer — pinned to the inline-start edge (left in LTR, right in
-          RTL) via the `start-0` logical property. Fixes a prior typo
-          (`inser-s-0`) that left the drawer with no horizontal anchor at
-          all. */}
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        className="absolute inset-y-0 start-0 flex w-full max-w-xs flex-col bg-surface shadow-2xl"
-      >
-        <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-4">
-          <h2 className="font-semibold text-foreground">{title}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-y border-border py-3">
+        <div className="flex flex-wrap items-center gap-4">
           <button
             type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="rounded p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-expanded={filtersOpen}
+            aria-controls="cars-filter-panel"
+            onClick={() => setFiltersOpen((open) => !open)}
+            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-foreground px-4 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <CloseIcon />
+            {activeFilters.length > 0
+              ? tFilters("buttonCount", { count: activeFilters.length })
+              : tFilters("button")}
+          </button>
+          <p aria-live="polite" className="text-sm font-medium text-foreground">
+            {t("results.available", { count: meta.total })}
+          </p>
+        </div>
+        <CarsSort
+          value={sort}
+          onChange={(value) => updateParams({ sort: value === "recommended" ? null : value })}
+        />
+      </div>
+
+      <div id="cars-filter-panel" hidden={!filtersOpen} className="border-b border-border">
+        <CarsFilters
+          filters={filters}
+          onChange={updateFilters}
+          brandOptions={filterOptions.brands}
+          fuelTypeOptions={filterOptions.fuelTypes}
+          seatOptions={filterOptions.seats}
+          priceRange={filterOptions.priceRange}
+        />
+      </div>
+
+      {activeFilters.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 py-3">
+          {activeFilters.map((filter) => (
+            <button
+              key={filter.key}
+              type="button"
+              aria-label={tFilters("removeFilter", { label: filter.label })}
+              onClick={() => updateParams({ [filter.key]: null })}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-3 text-sm text-foreground hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {filter.label}
+              <span aria-hidden="true">×</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="min-h-11 px-2 text-sm text-foreground underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {tFilters("clearAll")}
           </button>
         </div>
+      )}
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 touch-pan-y">
-          {children}
-        </div>
-      </div>
+      <section aria-labelledby="cars-list-heading" className="pt-2">
+        <h2 id="cars-list-heading" className="sr-only">
+          {tV2("listLabel")}
+        </h2>
+        {isLoading ? (
+          <CarCardSkeletonGrid count={9} />
+        ) : meta.total === 0 ? (
+          <CarsEmptyState onClear={clearFilters} />
+        ) : (
+          <CarsGrid
+            cars={cars}
+            pickupAt={searchParams.get("pickupAt")}
+            returnAt={searchParams.get("returnAt")}
+            pickupCity={searchParams.get("pickupCity")}
+            delivery={delivery}
+          />
+        )}
+      </section>
+
+      <CarsPagination
+        currentPage={meta.page}
+        totalPages={meta.totalPages}
+        onChange={(page) => updateParams({ page: page > 1 ? page.toString() : null })}
+      />
+
+      <section className="max-w-[62ch] pt-14 sm:pt-20">
+        <h2 className="mb-4 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl">
+          {tV2("seo.title")}
+        </h2>
+        <p className="mb-3 text-base text-muted-foreground">{tV2("seo.p1")}</p>
+        <p className="mb-3 text-base text-muted-foreground">{tV2("seo.p2")}</p>
+        <p className="text-base text-muted-foreground">{tV2("seo.p3")}</p>
+      </section>
     </div>
   );
 }
 
-function CloseIcon() {
+function CategoryTile({
+  label,
+  selected,
+  onClick,
+}: {
+  label: string;
+  selected: boolean;
+  onClick: () => void;
+}) {
   return (
-    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onClick}
+      className="relative min-h-12 flex-none border-e border-b border-border px-4 text-sm font-medium text-foreground hover:bg-surface aria-pressed:bg-surface after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-[repeating-linear-gradient(to_right,var(--accent)_0_12px,transparent_12px_20px)] after:opacity-0 aria-pressed:after:opacity-100 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-5 sm:text-base"
+    >
+      {label}
+    </button>
   );
 }

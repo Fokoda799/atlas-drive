@@ -1136,5 +1136,80 @@
   "cityCta": {
     "title": "Tell us where and when.",
     "description": "Send your request online. We reply by phone or WhatsApp, every day from 8am to 10pm Morocco time."
+  },
+  "carsV2": {
+    "delivery": {
+      "label": "Delivery",
+      "edit": "Edit",
+      "close": "Close",
+      "choose": "Choose",
+      "chooseText": "Choose city and dates",
+      "airport": "Airport",
+      "address": "Address",
+      "placeLabel": "Delivery place",
+      "start": "Start",
+      "end": "End",
+      "note": "Paid delivery, fee by zone, stated at confirmation. The city and dates are carried into your request.",
+      "summaryAirport": "{city}, airport, {dates}",
+      "summaryAddress": "{city}, address, {dates}"
+    },
+    "filters": {
+      "button": "Filters",
+      "buttonCount": "Filters ({count})",
+      "allCategories": "All",
+      "transmission": "Gearbox",
+      "seats": "Seats",
+      "fuel": "Fuel",
+      "brand": "Brand",
+      "budget": "Budget per day",
+      "budgetAll": "All prices",
+      "budgetUpTo": "Up to {price} MAD",
+      "all": "All",
+      "allMasc": "All",
+      "auto": "Automatic",
+      "manual": "Manual",
+      "seatsMin": "{count}+",
+      "clearAll": "Clear all",
+      "removeFilter": "Remove filter {label}"
+    },
+    "sort": {
+      "label": "Sort by",
+      "recommended": "Recommended",
+      "priceLow": "Price: low to high",
+      "priceHigh": "Price: high to low",
+      "newest": "Newest"
+    },
+    "card": {
+      "perDay": "per day",
+      "totalForDays": "{total} for {days, plural, one {# day} other {# days}}, delivery extra",
+      "noDates": "Price per day, delivery not included",
+      "available": "Available",
+      "availableFrom": "Available from {date}",
+      "request": "Request this car",
+      "details": "View details",
+      "seats": "{count, plural, one {# seat} other {# seats}}"
+    },
+    "help": {
+      "title": "Can't see the right car?",
+      "text": "Tell us the city, the dates and how many people. A person answers by phone or WhatsApp, 8am to 10pm.",
+      "cta": "Write on WhatsApp"
+    },
+    "empty": {
+      "title": "No car matches.",
+      "text": "Widen the budget or change the category. You can also write to us with what you need: we reply every day from 8am to 10pm Morocco time.",
+      "clear": "Clear filters",
+      "whatsapp": "Write on WhatsApp"
+    },
+    "seo": {
+      "title": "Choosing your car.",
+      "p1": "Prices shown are per day, paid in cash at delivery. The delivery fee depends on the zone and is stated before confirmation.",
+      "p2": "For the city and short trips, an economy car is enough. For luggage and mountain roads, choose an SUV. For six or seven people, take a family car.",
+      "p3": "Driver aged 18 or over with a license held for more than 2 years. The contract is signed at handover."
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "cars": "Our cars"
+    },
+    "listLabel": "List of cars"
   }
 }

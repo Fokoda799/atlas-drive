@@ -14,24 +14,24 @@ export function CarsPagination({ currentPage, totalPages, onChange }: CarsPagina
   if (totalPages <= 1) return null;
 
   return (
-    <nav aria-label={t("page", { current: currentPage, total: totalPages })} className="mt-10 flex items-center justify-center gap-4">
+    <nav aria-label={t("page", { current: currentPage, total: totalPages })} className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
       <button
         type="button"
         disabled={currentPage === 1}
         onClick={() => onChange(currentPage - 1)}
-        className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-foreground px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:border-border disabled:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <ChevronIcon direction="prev" />
         {t("previous")}
       </button>
 
-      <span className="text-sm text-muted-foreground">{t("page", { current: currentPage, total: totalPages })}</span>
+      <span className="order-first w-full text-center text-sm text-muted-foreground sm:order-none sm:w-auto">{t("page", { current: currentPage, total: totalPages })}</span>
 
       <button
         type="button"
         disabled={currentPage === totalPages}
         onClick={() => onChange(currentPage + 1)}
-        className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-foreground px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:border-border disabled:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         {t("next")}
         <ChevronIcon direction="next" />

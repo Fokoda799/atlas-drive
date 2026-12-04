@@ -3,31 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { getLocalePathname } from "@/lib/seo/alternates";
-import {
-  CalendarDays,
-  Fuel,
-  Cog,
-  Users,
-  CheckCircle2,
-  Snowflake,
-  Camera,
-  Gauge,
-  Bluetooth,
-  Power,
-  Navigation,
-  CircleParking,
-  Usb,
-  Smartphone,
-  Baby,
-  KeyRound,
-  Wind,
-} from "lucide-react";
-
-import { Card } from "@/components/ui/card";
-import { PublicCarDto, CarFeature, CarCategory } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { Check, Clock3, Cog, Fuel, Users } from "lucide-react";
+import { CarSketch } from "@/components/cars/car-sketch";
 import { Money } from "@/components/currency/money";
+import { PublicCarDto, CarFeature } from "@/lib/types";
+import { calculateRentalDays } from "@/lib/rental-days";
+import { getLocalePathname } from "@/lib/seo/alternates";
 import { analytics } from "@/lib/analytics";
 import { publicCarToAnalyticsItem } from "@/lib/analytics/mappers";
 import type { DeliveryType } from "@/lib/locations";
@@ -40,38 +21,29 @@ interface CarCardProps {
   delivery?: DeliveryType;
 }
 
-const CATEGORY_STYLES: Record<CarCategory, string> = {
-  ECONOMY: "bg-blue-500 text-white",
-  COMPACT: "bg-teal-500 text-white",
-  SEDAN: "bg-indigo-500 text-white",
-  SUV: "bg-emerald-600 text-white",
-  FAMILY: "bg-amber-500 text-black",
-  LUXURY: "bg-purple-700 text-white",
-};
+const SHOW_CAR_PHOTO = false;
 
-const reserveButtonClasses =
-  "inline-flex items-center justify-center rounded-md border border-border bg-transparent px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-50";
-
-const FEATURE_ICONS: Record<CarFeature, React.ComponentType<{ className?: string }>> = {
-  AIR_CONDITIONING: Snowflake,
-  BACKUP_CAMERA: Camera,
-  CRUISE_CONTROL: Gauge,
-  BLUETOOTH: Bluetooth,
-  START_STOP: Power,
-  GPS: Navigation,
-  PARKING_SENSORS: CircleParking,
-  USB: Usb,
-  APPLE_CARPLAY: Smartphone,
-  ANDROID_AUTO: Smartphone,
-  CHILD_SEAT: Baby,
-  KEYLESS_ENTRY: KeyRound,
-  AUTOMATIC_CLIMATE_CONTROL: Wind,
+const FEATURE_LABELS: Record<CarFeature, string> = {
+  AIR_CONDITIONING: "features.AIR_CONDITIONING",
+  BACKUP_CAMERA: "features.BACKUP_CAMERA",
+  CRUISE_CONTROL: "features.CRUISE_CONTROL",
+  BLUETOOTH: "features.BLUETOOTH",
+  START_STOP: "features.START_STOP",
+  GPS: "features.GPS",
+  PARKING_SENSORS: "features.PARKING_SENSORS",
+  USB: "features.USB",
+  APPLE_CARPLAY: "features.APPLE_CARPLAY",
+  ANDROID_AUTO: "features.ANDROID_AUTO",
+  CHILD_SEAT: "features.CHILD_SEAT",
+  KEYLESS_ENTRY: "features.KEYLESS_ENTRY",
+  AUTOMATIC_CLIMATE_CONTROL: "features.AUTOMATIC_CLIMATE_CONTROL",
 };
 
 export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCardProps) {
-  const t = useTranslations("carCard");
+  const t = useTranslations("carsV2.card");
+  const tCar = useTranslations("carCard");
+  const tHero = useTranslations("hero");
   const locale = useLocale();
-  const isRtl = locale === "ar";
 
   const reserveParams = new URLSearchParams({ carId: car.id });
   if (pickupCity) reserveParams.set("pickupCity", pickupCity);
@@ -85,135 +57,152 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
   if (returnAt) detailsParams.set("returnAt", returnAt);
   if (delivery) detailsParams.set("delivery", delivery);
   const detailsQuery = detailsParams.toString();
-
-  const hasAvailabilityData = Boolean(car.availability);
-  const isAvailable = !hasAvailabilityData || car.availability?.available === true;
+  const detailsHref = getLocalePathname(
+    locale,
+    `/cars/${car.id}${detailsQuery ? `?${detailsQuery}` : ""}`,
+  );
+  const available = !car.availability || car.availability.available;
+  const rentalDays = pickupAt && returnAt ? calculateRentalDays(pickupAt, returnAt) : 0;
+  const rentalTotal = rentalDays * Number(car.pricePerDay);
 
   return (
-    <Card
-      className={cn(
-        "w-full overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-shadow duration-300",
-        hasAvailabilityData && !isAvailable && "opacity-75 grayscale-[0.3]"
-      )}
-    >
-      <Link
-        href={getLocalePathname(
-          locale,
-          `/cars/${car.id}${detailsQuery ? `?${detailsQuery}` : ""}`,
-        )}
-        className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-      >
-        <div className="relative aspect-[8/5] overflow-hidden bg-neutral-100">
-          {car?.images?.[0]?.url ? (
-            <Image
-              src={car.images[0].url}
-              alt={`${car.brand} ${car.model}`}
-              fill
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center bg-neutral-100 text-sm text-neutral-400">
-              {t("noImage")}
-            </div>
-          )}
+    <article className="group flex min-w-0 flex-col bg-background transition-colors hover:bg-surface">
+      <div className="relative flex h-[168px] items-end overflow-hidden px-5 text-foreground sm:h-44 sm:px-7">
+        <p className="absolute start-5 top-4 text-sm text-muted-foreground sm:start-7">
+          {tHero(`carCategories.${car.category}`)}
+        </p>
 
-          <div
-            className={cn(
-              "absolute top-0 max-w-[78%] bg-secondary px-4 py-3 pe-8 text-secondary-foreground [clip-path:polygon(0_0,100%_0,80%_100%,0_100%)] rtl:[clip-path:polygon(0_0,100%_0,100%_100%,20%_100%)]",
-              isRtl ? "right-0" : "left-0"
-            )}
+        {car.availability && (
+          <p
+            className={`absolute end-4 top-4 inline-flex min-h-9 max-w-[65%] items-center gap-1.5 rounded-full border px-2.5 text-xs leading-tight sm:end-6 ${
+              car.availability.available
+                ? "border-border bg-surface text-foreground"
+                : "border-border bg-muted text-muted-foreground"
+            }`}
           >
-            <p className="text-[10px] font-semibold uppercase tracking-wider opacity-70">{car.brand}</p>
-            <p className="truncate text-lg font-black uppercase leading-tight">{car.model}</p>
+            {car.availability.available ? (
+              <>
+                <Check aria-hidden="true" className="h-4 w-4 shrink-0" />
+                {t("available")}
+              </>
+            ) : car.availability.availableFrom ? (
+              <>
+                <Clock3 aria-hidden="true" className="h-4 w-4 shrink-0" />
+                {t("availableFrom", {
+                  date: new Intl.DateTimeFormat(locale, {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  }).format(new Date(car.availability.availableFrom)),
+                })}
+              </>
+            ) : (
+              <>
+                <Clock3 aria-hidden="true" className="h-4 w-4 shrink-0" />
+                {tCar("unavailable")}
+              </>
+            )}
+          </p>
+        )}
+
+        {SHOW_CAR_PHOTO && car.images?.[0]?.url ? (
+          <Image
+            src={car.images[0].url}
+            alt=""
+            fill
+            className="object-cover"
+            sizes="(min-width: 1000px) 33vw, (min-width: 900px) 50vw, 100vw"
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="cars-card-car relative z-10 w-full max-w-[250px] transition-transform duration-500 ease-out group-hover:ltr:translate-x-[18px] group-hover:rtl:-translate-x-[18px] group-focus-within:ltr:translate-x-[18px] group-focus-within:rtl:-translate-x-[18px]"
+          >
+            <CarSketch category={car.category} variant="silhouette" />
+          </div>
+        )}
+
+        <span
+          aria-hidden="true"
+          className="cars-road pointer-events-none absolute inset-x-0 bottom-1 h-1"
+        />
+      </div>
+
+      <div className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-4 sm:px-7">
+        <h3 className="text-xl font-semibold leading-tight tracking-tight sm:text-2xl">
+          <Link
+            href={detailsHref}
+            className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {car.brand} <span className="font-light">{car.model}</span>
+          </Link>
+        </h3>
+
+        <ul className="flex flex-wrap items-center border-y border-border text-sm">
+          <li className="flex min-h-11 items-center gap-2 pe-3 text-foreground">
+            <Users aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
+            {t("seats", { count: car.seats })}
+          </li>
+          <li className="flex min-h-11 items-center gap-2 border-s border-border px-3 text-foreground">
+            <Cog aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
+            {tCar(`transmission.${car.transmission}`)}
+          </li>
+          <li className="flex min-h-11 items-center gap-2 border-s border-border px-3 text-foreground">
+            <Fuel aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
+            {tCar(`fuelType.${car.fuelType}`)}
+          </li>
+          {car.year !== null && (
+            <li className="flex min-h-11 items-center border-s border-border ps-3 text-muted-foreground">
+              {car.year}
+            </li>
+          )}
+        </ul>
+
+        {car.features.length > 0 && (
+          <p className="truncate text-sm text-muted-foreground">
+            {car.features.slice(0, 3).map((feature) => tCar(FEATURE_LABELS[feature])).join(" · ")}
+          </p>
+        )}
+
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-2">
+          <div>
+            <p className="text-2xl font-medium leading-none tracking-tight">
+              <Money amount={car.pricePerDay} />
+            </p>
+            <p className="mt-1.5 text-sm text-muted-foreground">{t("perDay")}</p>
+            {rentalDays > 0 && (
+              <p className="mt-1 text-xs text-muted-foreground">
+                {t.rich("totalForDays", {
+                  total: () => <Money amount={rentalTotal} />,
+                  days: rentalDays,
+                })}
+              </p>
+            )}
           </div>
 
-          {hasAvailabilityData && (
-            <div className="absolute start-4 top-16">
-              <span
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-wide shadow-sm",
-                  isAvailable ? "bg-success text-success-foreground" : "bg-neutral-700/90 text-white"
-                )}
-              >
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                {isAvailable ? t("available") : t("unavailable")}
-              </span>
-            </div>
-          )}
-
-          {/* Features — now overlaid on the bottom of the image itself, not
-              below the stat grid. A gradient scrim behind the text keeps it
-              legible regardless of what the photo looks like at that spot. */}
-          {car.features.length > 0 && (
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent px-3 pb-2.5 pt-6">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                {car.features.slice(0, 4).map((feature) => {
-                  const Icon = FEATURE_ICONS[feature];
-                  return (
-                    <span
-                      key={feature}
-                      className="flex items-center gap-1 rounded-full bg-black/30 px-2 py-1 text-[16px] font-medium text-white backdrop-blur-sm"
-                    >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                      {t(`features.${feature}`)}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
+          {available ? (
+            <Link
+              href={getLocalePathname(locale, `/cars/reserve?${reserveParams.toString()}`)}
+              onClick={() =>
+                analytics.beginReservation({
+                  vehicle: publicCarToAnalyticsItem(car),
+                  ui_location: "vehicle_list",
+                })
+              }
+              className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none"
+            >
+              {t("request")}
+            </Link>
+          ) : (
+            <Link
+              href={detailsHref}
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-foreground px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none"
+            >
+              {t("details")}
+            </Link>
           )}
         </div>
-
-        <div className="grid grid-cols-4 divide-x divide-border border-b border-border bg-muted/40">
-          <StatCell icon={<CalendarDays className="h-4 w-4" />} label={t("yearLabel")} value={car.year ?? "—"} />
-          <StatCell icon={<Fuel className="h-4 w-4" />} label={t("fuelTypeLabel")} value={t(`fuelType.${car.fuelType}`)} />
-          <StatCell
-            icon={<Cog className="h-4 w-4" />}
-            label={t("transmissionLabel")}
-            value={t(`transmission.${car.transmission}`)}
-          />
-          <StatCell icon={<Users className="h-4 w-4" />} label={t("seatsLabel")} value={car.seats} />
-        </div>
-      </Link>
-
-      <div className="flex items-center justify-between px-5 py-4">
-        <div className="flex items-baseline gap-1.5">
-          <span className="font-mono text-2xl tracking-tight text-neutral-900">
-            <Money amount={car.pricePerDay} />
-          </span>
-          <span className="text-sm font-medium text-neutral-400">{t("perDay")}</span>
-        </div>
-
-        <Link
-          href={isAvailable ? getLocalePathname(locale, `/cars/reserve?${reserveParams.toString()}`) : "#"}
-          aria-disabled={!isAvailable}
-          tabIndex={isAvailable ? 0 : -1}
-          onClick={(e) => {
-            if (!isAvailable) {
-              e.preventDefault();
-              return;
-            }
-            analytics.beginReservation({
-              vehicle: publicCarToAnalyticsItem(car),
-              ui_location: "vehicle_list",
-            })
-          }}
-          className={reserveButtonClasses}
-        >
-          {t("reserve")}
-        </Link>
       </div>
-    </Card>
-  );
-}
-
-function StatCell({ icon, label, value }: { icon: React.ReactNode; label: string; value: string | number }) {
-  return (
-    <div className="flex flex-col items-center gap-1 px-2 py-3 text-center">
-      <div className="text-muted-foreground">{icon}</div>
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="text-sm font-bold text-foreground">{value}</p>
-    </div>
+    </article>
   );
 }

@@ -7,9 +7,10 @@ import { DELIVERY_CITIES, DeliveryCitySlug } from "@/lib/locations";
 import { WORLD_DOTS, WORLD_DOT_SPACING } from "./world-dots";
 
 interface RouteSelectorProps {
-  selectedCity: DeliveryCitySlug;
+  selectedCity: DeliveryCitySlug | null;
   onSelectCity: (city: DeliveryCitySlug) => void;
   onArrival?: () => void;
+  variant?: "map" | "horizontal";
 }
 
 /* ---------- Map geometry (lon/lat -> SVG space) ----------
@@ -173,6 +174,7 @@ export function RouteSelector({
   selectedCity,
   onSelectCity,
   onArrival,
+  variant = "map",
 }: RouteSelectorProps) {
   const t = useTranslations("hero");
   const locale = useLocale();
@@ -192,6 +194,7 @@ export function RouteSelector({
 
   // Measure where each city sits along the curved path
   useEffect(() => {
+    if (variant !== "map") return;
     const path = pathRef.current;
     if (!path) return;
     const total = path.getTotalLength();
@@ -215,11 +218,11 @@ export function RouteSelector({
         return best.l;
       }),
     );
-  }, []);
+  }, [variant]);
 
   // Animate the car along the path
   useEffect(() => {
-    if (!lens || targetIdx < 0) return;
+    if (variant !== "map" || !lens || targetIdx < 0) return;
     const target = lens[targetIdx];
 
     if (!initialised.current) {
@@ -257,7 +260,7 @@ export function RouteSelector({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [lens, targetIdx, onArrival]);
+  }, [lens, targetIdx, onArrival, variant]);
 
   let carPos: XY | null = null;
   if (targetIdx >= 0) {
@@ -271,13 +274,53 @@ export function RouteSelector({
   }
 
   useEffect(() => {
+    if (variant !== "map") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setRouteAnimationStarted(true);
       return;
     }
     const raf = requestAnimationFrame(() => setRouteAnimationStarted(true));
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [variant]);
+
+  if (variant === "horizontal") {
+    return (
+      <fieldset className="min-w-0">
+        <legend className="mb-3 text-sm font-medium text-secondary-foreground">
+          {t("routeTitle")}
+        </legend>
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[8.33%] top-5 h-1 bg-[repeating-linear-gradient(to_right,var(--accent)_0_12px,transparent_12px_24px)]"
+          />
+          <div className="relative grid grid-cols-6 gap-1">
+            {DELIVERY_CITIES.map((city) => (
+              <button
+                key={city.slug}
+                type="button"
+                aria-pressed={selectedCity === city.slug}
+                onClick={() => onSelectCity(city.slug)}
+                className="flex min-h-11 min-w-0 flex-col items-center gap-1 rounded-md px-1 pb-1 pt-0 text-center text-sm text-secondary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary aria-pressed:font-semibold"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`z-10 flex size-10 items-center justify-center rounded-full border-2 ${
+                    selectedCity === city.slug
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background"
+                  }`}
+                >
+                  {selectedCity === city.slug && <CarFront aria-hidden="true" size={18} />}
+                </span>
+                <span className="max-w-full truncate">{t(city.nameKey)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </fieldset>
+    );
+  }
 
   return (
     <aside className="flex h-full flex-col bg-transparent p-3 text-foreground sm:p-8">
