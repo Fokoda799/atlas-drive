@@ -8,7 +8,10 @@ import { RouteSelector } from "@/components/home/route-selector";
 import { CityPicker } from "@/components/location/city-picker";
 import { DELIVERY_CITIES, getDeliveryCity } from "@/lib/locations";
 import type { DeliveryCitySlug, DeliveryType } from "@/lib/locations";
+import { useHydrated } from "@/lib/use-hydrated";
 import { cn } from "@/lib/utils";
+
+const BUSINESS_TIME_ZONE = "Africa/Casablanca";
 
 interface CarsDeliveryBarProps {
   pickupCity?: string;
@@ -35,6 +38,7 @@ export function CarsDeliveryBar({
   const tSearch = useTranslations("cars.searchSummary");
   const routeTitle = useTranslations("hero")("routeTitle");
   const locale = useLocale();
+  const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   const [dateField, setDateField] = useState<"pickup" | "return" | null>(null);
   const [draft, setDraft] = useState({
@@ -51,7 +55,9 @@ export function CarsDeliveryBar({
   const hasSearch = Boolean(pickupCity || pickupAt || returnAt);
   const dates = [pickupAt, returnAt]
     .filter(Boolean)
-    .map((value) => formatDate(value, locale))
+    .map((value) =>
+      formatDate(value, locale, hydrated ? BUSINESS_TIME_ZONE : "UTC"),
+    )
     .join(" – ");
   const summary = hasSearch
     ? t(delivery === "airport" ? "summaryAirport" : "summaryAddress", {
@@ -232,7 +238,7 @@ export function CarsDeliveryBar({
   );
 }
 
-function formatDate(value: string, locale: string) {
+function formatDate(value: string, locale: string, timeZone: string) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
   return new Intl.DateTimeFormat(locale, {
@@ -240,5 +246,6 @@ function formatDate(value: string, locale: string) {
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
+    timeZone,
   }).format(date);
 }

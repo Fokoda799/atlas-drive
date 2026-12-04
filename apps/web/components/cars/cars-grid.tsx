@@ -70,7 +70,7 @@ function HelpCell() {
         uiLocation="other"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-11 w-fit items-center justify-center rounded-md border border-secondary-foreground px-4 text-sm font-medium hover:bg-secondary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="inline-flex min-h-11 w-fit items-center justify-center rounded-md border border-secondary-foreground px-4 text-sm font-medium hover:bg-green-950 hover:text-green-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         {t("cta")}
       </TrackedContactLink>

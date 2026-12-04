@@ -1,7 +1,11 @@
 "use client";
 
 import { CalendarDays, Clock3 } from "lucide-react";
+import { useLocale } from "next-intl";
+import { useHydrated } from "@/lib/use-hydrated";
 import { cn } from "@/lib/utils";
+
+const BUSINESS_TIME_ZONE = "Africa/Casablanca";
 
 interface RentalDateFieldProps {
   label: string;
@@ -20,6 +24,9 @@ export function RentalDateField({
   className,
   error,
 }: RentalDateFieldProps) {
+  const locale = useLocale();
+  const hydrated = useHydrated();
+
   return (
     <button
       type="button"
@@ -51,7 +58,7 @@ export function RentalDateField({
               error && "text-destructive"
             )}
           >
-            {formatDate(value)}
+            {formatDate(value, locale, hydrated ? BUSINESS_TIME_ZONE : "UTC")}
           </span>
 
           <span className="text-muted-foreground">
@@ -60,7 +67,7 @@ export function RentalDateField({
 
           <span className="flex items-center gap-1 text-sm text-muted-foreground">
             <Clock3 size={13} />
-            {formatTime(value)}
+            {formatTime(value, locale, hydrated ? BUSINESS_TIME_ZONE : "UTC")}
           </span>
         </div>
       ) : (
@@ -72,18 +79,20 @@ export function RentalDateField({
   );
 }
 
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat(undefined, {
+function formatDate(value: string, locale: string, timeZone: string) {
+  return new Intl.DateTimeFormat(locale, {
     weekday: "short",
     month: "short",
     day: "numeric",
     year: "numeric",
+    timeZone,
   }).format(new Date(value));
 }
 
-function formatTime(value: string) {
-  return new Intl.DateTimeFormat(undefined, {
-    hour: "numeric",
+function formatTime(value: string, locale: string, timeZone: string) {
+  return new Intl.DateTimeFormat(locale, {
+    hour: "2-digit",
     minute: "2-digit",
+    timeZone,
   }).format(new Date(value));
 }

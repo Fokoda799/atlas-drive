@@ -22,7 +22,7 @@ export async function SimpleNavbar() {
         </Link>
 
         <div className="flex items-center gap-3">
-          <ThemeToggle />
+          <ThemeToggle className="border border-border text-foreground bg-background hover:bg-surface"/>
           <LanguageSwitcher />
         </div>
       </Container>

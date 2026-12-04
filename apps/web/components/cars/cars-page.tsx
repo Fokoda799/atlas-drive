@@ -20,6 +20,7 @@ import {
   Transmission,
 } from "@/lib/types";
 import type { DeliveryType } from "@/lib/locations";
+import { FilterIcon } from "lucide-react";
 
 interface CarsPageProps {
   cars: PublicCarDto[];
@@ -215,6 +216,7 @@ export function CarsPage({
             onClick={() => setFiltersOpen((open) => !open)}
             className="inline-flex min-h-11 items-center gap-2 rounded-md border border-foreground px-4 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
+            <FilterIcon className="h-4 w-4" />
             {activeFilters.length > 0
               ? tFilters("buttonCount", { count: activeFilters.length })
               : tFilters("button")}
@@ -264,7 +266,11 @@ export function CarsPage({
         </div>
       )}
 
-      <section aria-labelledby="cars-list-heading" className="pt-2">
+      <section
+        id="cars-results"
+        aria-labelledby="cars-list-heading"
+        className="scroll-mt-24 pt-2"
+      >
         <h2 id="cars-list-heading" className="sr-only">
           {tV2("listLabel")}
         </h2>
@@ -287,7 +293,15 @@ export function CarsPage({
         <CarsPagination
           currentPage={meta.page}
           totalPages={meta.totalPages}
-          onChange={(page) => updateParams({ page: page > 1 ? page.toString() : null })}
+          onChange={(page) => {
+            updateParams({ page: page > 1 ? page.toString() : null });
+            document.getElementById("cars-results")?.scrollIntoView({
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "auto"
+                : "smooth",
+              block: "start",
+            });
+          }}
         />
       )}
 

@@ -1,8 +1,10 @@
+
 "use client";
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { FuelType, Transmission, CarsFilterState } from "@/lib/types";
+import { Select } from "../ui/select";
 
 interface CarsFiltersProps {
   filters: CarsFilterState;
@@ -12,6 +14,9 @@ interface CarsFiltersProps {
   seatOptions: number[];
   priceRange?: { min: number; max: number };
 }
+
+const segmentClass =
+  "flex min-h-11 flex-1 items-center justify-center whitespace-nowrap border-e border-border px-3 text-sm font-medium text-foreground transition-colors last:border-e-0 hover:bg-muted aria-pressed:bg-[#0c1220] aria-pressed:text-white focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
 export function CarsFilters({
   filters,
@@ -23,86 +28,103 @@ export function CarsFilters({
 }: CarsFiltersProps) {
   const t = useTranslations("carsV2.filters");
   const tCar = useTranslations("carCard");
+
   const requestedBudget = filters.maxPrice
     ? Number(filters.maxPrice)
     : priceRange?.max;
-  const selectedBudget = priceRange && requestedBudget !== undefined
-    ? Math.min(priceRange.max, Math.max(priceRange.min, requestedBudget))
-    : undefined;
-  const transmissionOptions: { value: Transmission | null; label: string }[] = [
+
+  const selectedBudget =
+    priceRange && requestedBudget !== undefined
+      ? Math.min(priceRange.max, Math.max(priceRange.min, requestedBudget))
+      : undefined;
+
+  const transmissionOptions: {
+    value: Transmission | null;
+    label: string;
+  }[] = [
     { value: null, label: t("allMasc") },
     { value: "AUTOMATIC", label: t("auto") },
     { value: "MANUAL", label: t("manual") },
   ];
 
   return (
-    <div className="grid gap-6 border-t border-border py-5 min-[900px]:grid-cols-2 min-[1100px]:grid-cols-4">
+    <div className="grid gap-x-8 gap-y-6 border-t border-border py-5 min-[900px]:grid-cols-2 min-[1100px]:grid-cols-4">
+      {/* Transmission */}
       <FilterGroup label={t("transmission")}>
-        <div className="flex overflow-hidden rounded-md border border-border">
+        <SegmentedControl>
           {transmissionOptions.map((option) => (
-            <button
+            <Segment
               key={option.value ?? "all"}
-              type="button"
-              aria-pressed={filters.transmission === option.value}
+              label={option.label}
+              selected={filters.transmission === option.value}
               onClick={() =>
                 onChange({ ...filters, transmission: option.value })
               }
-              className="min-h-11 flex-1 border-e border-border px-2 text-sm text-foreground last:border-e-0 aria-pressed:bg-foreground aria-pressed:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              {option.label}
-            </button>
+            />
           ))}
-        </div>
+        </SegmentedControl>
       </FilterGroup>
 
+      {/* Seats */}
       <FilterGroup label={t("seats")}>
-        <div className="flex flex-wrap gap-2">
-          <ChoiceButton
+        <SegmentedControl>
+          <Segment
             label={t("all")}
             selected={filters.seats === null}
             onClick={() => onChange({ ...filters, seats: null })}
           />
+
           {seatOptions.map((count) => (
-            <ChoiceButton
+            <Segment
               key={count}
               label={tCar("seats", { count })}
               selected={filters.seats === count}
               onClick={() =>
-                onChange({ ...filters, seats: filters.seats === count ? null : count })
+                onChange({
+                  ...filters,
+                  seats: filters.seats === count ? null : count,
+                })
               }
             />
           ))}
-        </div>
+        </SegmentedControl>
       </FilterGroup>
 
+      {/* Fuel */}
       <FilterGroup label={t("fuel")}>
-        <div className="flex flex-wrap gap-2">
-          <ChoiceButton
+        <SegmentedControl>
+          <Segment
             label={t("all")}
             selected={filters.fuelType === null}
             onClick={() => onChange({ ...filters, fuelType: null })}
           />
+
           {fuelTypeOptions.map((fuelType) => (
-            <ChoiceButton
+            <Segment
               key={fuelType}
               label={tCar(`fuelType.${fuelType}`)}
               selected={filters.fuelType === fuelType}
               onClick={() =>
                 onChange({
                   ...filters,
-                  fuelType: filters.fuelType === fuelType ? null : fuelType,
+                  fuelType:
+                    filters.fuelType === fuelType ? null : fuelType,
                 })
               }
             />
           ))}
-        </div>
+        </SegmentedControl>
       </FilterGroup>
 
+      {/* Brand — preserved */}
       <FilterGroup label={t("brand")}>
-        <select
+        <Select
           value={filters.brand ?? ""}
           onChange={(event) =>
-            onChange({ ...filters, brand: event.currentTarget.value || null })
+            onChange({
+              ...filters,
+              brand: event.currentTarget.value || null,
+            })
           }
           className="min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
@@ -112,11 +134,15 @@ export function CarsFilters({
               {brand}
             </option>
           ))}
-        </select>
+        </Select>
       </FilterGroup>
 
+      {/* Budget */}
       {priceRange && selectedBudget !== undefined && (
-        <FilterGroup label={t("budget")} className="min-[900px]:col-span-2 min-[1100px]:col-span-4">
+        <FilterGroup
+          label={t("budget")}
+          className="min-[900px]:col-span-2 min-[1100px]:col-span-4"
+        >
           <BudgetSlider
             key={filters.maxPrice}
             min={priceRange.min}
@@ -132,6 +158,35 @@ export function CarsFilters({
         </FilterGroup>
       )}
     </div>
+  );
+}
+
+function SegmentedControl({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex w-full overflow-hidden rounded-md border border-border bg-background">
+      {children}
+    </div>
+  );
+}
+
+function Segment({
+  label,
+  selected,
+  onClick,
+}: {
+  label: string;
+  selected: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onClick}
+      className={segmentClass}
+    >
+      {label}
+    </button>
   );
 }
 
@@ -166,10 +221,13 @@ function BudgetSlider({
         onKeyUp={commit}
         onBlur={commit}
         aria-label={t("budget")}
-        className="min-h-11 w-full accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="h-11 w-full cursor-pointer accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       />
-      <output className="text-sm font-medium text-foreground">
-        {draft >= max ? t("budgetAll") : t("budgetUpTo", { price: draft })}
+
+      <output className="min-w-24 text-end text-xl font-semibold text-foreground">
+        {draft >= max
+          ? t("budgetAll")
+          : t("budgetUpTo", { price: draft })}
       </output>
     </div>
   );
@@ -177,7 +235,7 @@ function BudgetSlider({
 
 function FilterGroup({
   label,
-  className,
+  className = "",
   children,
 }: {
   label: string;
@@ -186,29 +244,10 @@ function FilterGroup({
 }) {
   return (
     <div className={className}>
-      <p className="mb-2 text-sm text-muted-foreground">{label}</p>
+      <p className="mb-3 text-base font-medium text-muted-foreground">
+        {label}
+      </p>
       {children}
     </div>
-  );
-}
-
-function ChoiceButton({
-  label,
-  selected,
-  onClick,
-}: {
-  label: string;
-  selected: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      onClick={onClick}
-      className="min-h-11 rounded-md border border-border px-3 text-sm text-foreground aria-pressed:bg-foreground aria-pressed:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-    >
-      {label}
-    </button>
   );
 }

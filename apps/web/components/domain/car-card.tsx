@@ -9,9 +9,11 @@ import { Money } from "@/components/currency/money";
 import { PublicCarDto, CarFeature } from "@/lib/types";
 import { calculateRentalDays } from "@/lib/rental-days";
 import { getLocalePathname } from "@/lib/seo/alternates";
+import { useHydrated } from "@/lib/use-hydrated";
 import { analytics } from "@/lib/analytics";
 import { publicCarToAnalyticsItem } from "@/lib/analytics/mappers";
 import type { DeliveryType } from "@/lib/locations";
+import { HorizontalScrollArea } from "../ui/HorizontalScrollArea";
 
 interface CarCardProps {
   car: PublicCarDto;
@@ -22,6 +24,8 @@ interface CarCardProps {
 }
 
 const SHOW_CAR_PHOTO = false;
+const TOTAL_AMOUNT_MARKER = "__TOTAL_AMOUNT__";
+const BUSINESS_TIME_ZONE = "Africa/Casablanca";
 
 const FEATURE_LABELS: Record<CarFeature, string> = {
   AIR_CONDITIONING: "features.AIR_CONDITIONING",
@@ -44,6 +48,7 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
   const tCar = useTranslations("carCard");
   const tHero = useTranslations("hero");
   const locale = useLocale();
+  const hydrated = useHydrated();
 
   const reserveParams = new URLSearchParams({ carId: car.id });
   if (pickupCity) reserveParams.set("pickupCity", pickupCity);
@@ -64,9 +69,17 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
   const available = !car.availability || car.availability.available;
   const rentalDays = pickupAt && returnAt ? calculateRentalDays(pickupAt, returnAt) : 0;
   const rentalTotal = rentalDays * Number(car.pricePerDay);
+  const totalForDaysText = t("totalForDays", {
+    total: TOTAL_AMOUNT_MARKER,
+    days: rentalDays,
+  });
+  const totalAmountIndex = totalForDaysText.indexOf(TOTAL_AMOUNT_MARKER);
+  if (totalAmountIndex === -1) {
+    throw new Error('The "carsV2.card.totalForDays" message must include {total}.');
+  }
 
   return (
-    <article className="group flex min-w-0 flex-col bg-background transition-colors hover:bg-surface">
+    <article className="group flex h-full min-w-0 flex-col bg-background transition-colors hover:bg-surface">
       <div className="relative flex h-[168px] items-end overflow-hidden px-5 text-foreground sm:h-44 sm:px-7">
         <p className="absolute start-5 top-4 text-sm text-muted-foreground sm:start-7">
           {tHero(`carCategories.${car.category}`)}
@@ -76,7 +89,7 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
           <p
             className={`absolute end-4 top-4 inline-flex min-h-9 max-w-[65%] items-center gap-1.5 rounded-full border px-2.5 text-xs leading-tight sm:end-6 ${
               car.availability.available
-                ? "border-border bg-surface text-foreground"
+                ? "border-border bg-green-700/10 text-green-500"
                 : "border-border bg-muted text-muted-foreground"
             }`}
           >
@@ -93,6 +106,7 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
                     month: "short",
                     day: "numeric",
                     year: "numeric",
+                    timeZone: hydrated ? BUSINESS_TIME_ZONE : "UTC",
                   }).format(new Date(car.availability.availableFrom)),
                 })}
               </>
@@ -105,22 +119,26 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
           </p>
         )}
 
-        {SHOW_CAR_PHOTO && car.images?.[0]?.url ? (
-          <Image
-            src={car.images[0].url}
-            alt=""
-            fill
-            className="object-cover"
-            sizes="(min-width: 1000px) 33vw, (min-width: 900px) 50vw, 100vw"
-          />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="cars-card-car relative z-10 w-full max-w-[250px] transition-transform duration-500 ease-out group-hover:ltr:translate-x-[18px] group-hover:rtl:-translate-x-[18px] group-focus-within:ltr:translate-x-[18px] group-focus-within:rtl:-translate-x-[18px]"
-          >
-            <CarSketch category={car.category} variant="silhouette" />
-          </div>
-        )}
+        <Link
+          href={detailsHref}
+        >
+          {SHOW_CAR_PHOTO && car.images?.[0]?.url ? (
+            <Image
+              src={car.images[0].url}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="(min-width: 1000px) 33vw, (min-width: 900px) 50vw, 100vw"
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="cars-card-car relative z-10 w-full max-w-[250px] transition-transform duration-500 ease-out group-hover:ltr:translate-x-[18px] group-hover:rtl:-translate-x-[18px] group-focus-within:ltr:translate-x-[18px] group-focus-within:rtl:-translate-x-[18px]"
+            >
+              <CarSketch category={car.category} variant="silhouette" />
+            </div>
+          )}
+        </Link>
 
         <span
           aria-hidden="true"
@@ -138,44 +156,58 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
           </Link>
         </h3>
 
-        <ul className="flex flex-wrap items-center border-y border-border text-sm">
-          <li className="flex min-h-11 items-center gap-2 pe-3 text-foreground">
-            <Users aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
-            {t("seats", { count: car.seats })}
-          </li>
-          <li className="flex min-h-11 items-center gap-2 border-s border-border px-3 text-foreground">
-            <Cog aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
-            {tCar(`transmission.${car.transmission}`)}
-          </li>
-          <li className="flex min-h-11 items-center gap-2 border-s border-border px-3 text-foreground">
-            <Fuel aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
-            {tCar(`fuelType.${car.fuelType}`)}
-          </li>
-          {car.year !== null && (
-            <li className="flex min-h-11 items-center border-s border-border ps-3 text-muted-foreground">
-              {car.year}
+        <HorizontalScrollArea
+          className="border-y border-border overflow-auto"
+        >
+          <ul className="flex w-max min-w-full flex-nowrap items-center text-sm">
+            <li className="flex min-h-11 shrink-0 items-center gap-2 pe-3 text-foreground">
+              <Users
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 text-muted-foreground"
+              />
+              {t("seats", { count: car.seats })}
             </li>
-          )}
-        </ul>
 
-        {car.features.length > 0 && (
-          <p className="truncate text-sm text-muted-foreground">
-            {car.features.slice(0, 3).map((feature) => tCar(FEATURE_LABELS[feature])).join(" · ")}
-          </p>
-        )}
+            <li className="flex min-h-11 shrink-0 items-center gap-2 border-s border-border px-3 text-foreground">
+              <Cog
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 text-muted-foreground"
+              />
+              {tCar(`transmission.${car.transmission}`)}
+            </li>
+
+            <li className="flex min-h-11 shrink-0 items-center gap-2 border-s border-border px-3 text-foreground">
+              <Fuel
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 text-muted-foreground"
+              />
+              {tCar(`fuelType.${car.fuelType}`)}
+            </li>
+
+            {car.year !== null && (
+              <li className="flex min-h-11 shrink-0 items-center border-s border-border ps-3 text-muted-foreground">
+                {car.year}
+              </li>
+            )}
+          </ul>
+        </HorizontalScrollArea>
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-2">
           <div>
-            <p className="text-2xl font-medium leading-none tracking-tight">
-              <Money amount={car.pricePerDay} />
-            </p>
-            <p className="mt-1.5 text-sm text-muted-foreground">{t("perDay")}</p>
+            <div className="flex items-baseline gap-2">
+              <p className="text-2xl font-medium leading-none tracking-tight">
+                <Money amount={car.pricePerDay} />
+              </p>
+              <span className="text-sm text-muted-foreground">
+                {t("perDay")}
+              </span>
+            </div>
+
             {rentalDays > 0 && (
               <p className="mt-1 text-xs text-muted-foreground">
-                {t.rich("totalForDays", {
-                  total: () => <Money amount={rentalTotal} />,
-                  days: rentalDays,
-                })}
+                {totalForDaysText.slice(0, totalAmountIndex)}
+                <Money amount={rentalTotal} />
+                {totalForDaysText.slice(totalAmountIndex + TOTAL_AMOUNT_MARKER.length)}
               </p>
             )}
           </div>
@@ -189,7 +221,7 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
                   ui_location: "vehicle_list",
                 })
               }
-              className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none"
+              className="inline-flex min-h-11 items-center justify-center rounded-sm bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none"
             >
               {t("request")}
             </Link>
