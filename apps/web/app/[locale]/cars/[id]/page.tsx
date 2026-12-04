@@ -40,6 +40,12 @@ export async function generateMetadata({ params }: CarDetailsPageProps): Promise
     fuelType: car.fuelType.toLowerCase(),
     seats: car.seats,
   });
+  const openGraphPhoto = (car.images ?? [])
+    .filter(
+      (image) =>
+        (image.kind ?? "PHOTO") === "PHOTO" && !(image.isIllustrative ?? false),
+    )
+    .sort((a, b) => a.position - b.position)[0];
 
   return {
     title,
@@ -51,7 +57,7 @@ export async function generateMetadata({ params }: CarDetailsPageProps): Promise
       title,
       description,
       url: alternates.canonical,
-      images: [{ url: `${SITE_URL}/og-image.jpg` }],
+      images: [{ url: openGraphPhoto?.url ?? `${SITE_URL}/og-image.jpg` }],
     },
   };
 }
@@ -62,13 +68,25 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
   const t = await getTranslations("carDetails");
   const tCard = await getTranslations("carCard");
   const locale = await getLocale();
+  const tCarsV2 = await getTranslations({ locale, namespace: "carsV2" });
 
   const car = await getCarById(id);
   if (!car) notFound();
 
   const images = car.images ?? [];
+  const photoImages = images
+    .filter((image) => (image.kind ?? "PHOTO") === "PHOTO")
+    .sort((a, b) => a.position - b.position);
+  const cutoutImages = images
+    .filter((image) => image.kind === "CUTOUT")
+    .sort((a, b) => a.position - b.position);
+  const galleryImages = photoImages.length > 0 ? photoImages : cutoutImages.slice(0, 1);
+  const hasRealPhotos = photoImages.some(
+    (image) => !(image.isIllustrative ?? false),
+  );
+  const showingCutoutFallback = photoImages.length === 0 && galleryImages.length > 0;
 
-   const fuelLabel: Record<PublicCarDto["fuelType"], string> = {
+  const fuelLabel: Record<PublicCarDto["fuelType"], string> = {
     PETROL: "petrol",
     DIESEL: "diesel",
     HYBRID: "hybrid",
@@ -100,7 +118,14 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
         />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
           <div>
-            <CarGallery images={images} alt={`${car.brand} ${car.model}`} />
+            {(hasRealPhotos || showingCutoutFallback) && (
+              <p className="mb-3 text-sm text-muted-foreground">
+                {showingCutoutFallback
+                  ? tCarsV2("card.illustrative")
+                  : tCarsV2("detail.realPhotos")}
+              </p>
+            )}
+            <CarGallery images={galleryImages} alt={`${car.brand} ${car.model}`} />
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">

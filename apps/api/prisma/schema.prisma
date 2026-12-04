@@ -64,13 +64,15 @@ model Car {
 }
 
 model CarImage {
-  id        String   @id @default(cuid())
-  carId     String
-  url       String
-  publicId  String
-  position  Int      @default(0)
-  createdAt DateTime @default(now())
-  car       Car      @relation(fields: [carId], references: [id], onDelete: Cascade)
+  id             String       @id @default(cuid())
+  carId          String
+  url            String
+  publicId       String
+  position       Int          @default(0)
+  kind           CarImageKind @default(PHOTO)
+  isIllustrative Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  car            Car          @relation(fields: [carId], references: [id], onDelete: Cascade)
 
   @@index([carId, position])
 }
@@ -175,3 +177,7 @@ enum CarFeature {
   AUTOMATIC_CLIMATE_CONTROL
 }
 
+enum CarImageKind {
+  PHOTO
+  CUTOUT
+}

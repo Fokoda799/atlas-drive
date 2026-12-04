@@ -1,0 +1,5 @@
+CREATE TYPE "CarImageKind" AS ENUM ('PHOTO', 'CUTOUT');
+
+ALTER TABLE "CarImage"
+ADD COLUMN "kind" "CarImageKind" NOT NULL DEFAULT 'PHOTO',
+ADD COLUMN "isIllustrative" BOOLEAN NOT NULL DEFAULT false;

@@ -1,5 +1,5 @@
 import { apiFetch } from "@/lib/api/api-fetch";
-import { ReservationCarImage } from "@/lib/types";
+import { CarImageKind, ReservationCarImage } from "@/lib/types";
 
 export interface UploadSignature {
   signature: string;
@@ -13,6 +13,14 @@ export interface CreateCarImagePayload {
   url: string;
   publicId: string;
   position?: number;
+  kind?: CarImageKind;
+  isIllustrative?: boolean;
+}
+
+export interface UpdateCarImagePayload {
+  position: number;
+  kind?: CarImageKind;
+  isIllustrative?: boolean;
 }
 
 export async function getImageUploadSignature(carId: string): Promise<UploadSignature> {
@@ -28,10 +36,14 @@ export async function createCarImage(carId: string, payload: CreateCarImagePaylo
   return response.data;
 }
 
-export async function updateCarImage(carId: string, imageId: string, position: number): Promise<ReservationCarImage> {
+export async function updateCarImage(
+  carId: string,
+  imageId: string,
+  payload: UpdateCarImagePayload,
+): Promise<ReservationCarImage> {
   const response = await apiFetch<ReservationCarImage>(`/cars/${carId}/images/${imageId}`, {
     method: "PATCH",
-    body: JSON.stringify({ position }),
+    body: JSON.stringify(payload),
   });
   return response.data;
 }

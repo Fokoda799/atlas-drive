@@ -3,11 +3,17 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { ChevronLeft, ChevronRight, Car as CarIcon, Expand, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Car as CarIcon, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { CarImageKind } from "@/lib/types";
 
 interface CarGalleryProps {
-  images: { id: string; url: string; position: number }[];
+  images: {
+    id: string;
+    url: string;
+    position: number;
+    kind?: CarImageKind;
+  }[];
   alt: string;
 }
 
@@ -72,10 +78,16 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
   }
 
   const active = images[activeIndex];
+  const activeIsCutout = (active.kind ?? "PHOTO") === "CUTOUT";
 
   return (
     <div>
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-muted">
+      <div
+        className={cn(
+          "relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border",
+          activeIsCutout ? "bg-surface" : "bg-muted",
+        )}
+      >
         {/* All images stay mounted and stacked; only opacity changes,
             so switching crossfades instead of flashing on remount. */}
         {images.map((image, index) => (
@@ -86,7 +98,10 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
             fill
             priority={index === 0}
             className={cn(
-              "cursor-zoom-in object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none",
+              "cursor-zoom-in transition-opacity duration-500 ease-out motion-reduce:transition-none",
+              (image.kind ?? "PHOTO") === "CUTOUT"
+                ? "object-contain"
+                : "object-cover",
               index === activeIndex ? "opacity-100" : "pointer-events-none opacity-0"
             )}
             sizes="(min-width: 1024px) 55vw, 100vw"
@@ -148,7 +163,17 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
                   : "border-transparent opacity-70 hover:opacity-100"
               )}
             >
-              <Image src={image.url} alt="" fill className="object-cover" sizes="80px" />
+              <Image
+                src={image.url}
+                alt=""
+                fill
+                className={cn(
+                  (image.kind ?? "PHOTO") === "CUTOUT"
+                    ? "bg-surface object-contain"
+                    : "object-cover",
+                )}
+                sizes="80px"
+              />
             </button>
           ))}
         </div>

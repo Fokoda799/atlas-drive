@@ -1187,7 +1187,11 @@
       "availableFrom": "Available from {date}",
       "request": "Request this car",
       "details": "View details",
-      "seats": "{count, plural, one {# seat} other {# seats}}"
+      "seats": "{count, plural, one {# seat} other {# seats}}",
+      "illustrative": "Illustrative image, similar vehicle"
+    },
+    "detail": {
+      "realPhotos": "Photos of the actual car"
     },
     "help": {
       "title": "Can't see the right car?",

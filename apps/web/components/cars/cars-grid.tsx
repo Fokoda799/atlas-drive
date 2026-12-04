@@ -43,6 +43,7 @@ export function CarsGrid({ cars, pickupAt, returnAt, pickupCity, delivery }: Car
             returnAt={returnAt}
             pickupCity={pickupCity}
             delivery={delivery}
+            priority={index < 3}
           />
         </li>,
         ...(index + 1 === helpAfter ? [<HelpCell key="help" />] : []),

@@ -259,7 +259,11 @@ export interface ReservationCarImage {
   url: string;
   publicId: string; // was missing — the backend already returns this
   position: number;
+  kind?: CarImageKind;
+  isIllustrative?: boolean;
 }
+
+export type CarImageKind = "PHOTO" | "CUTOUT";
 
 export interface CreateCarVariant {
   registrationNumber: string;

@@ -1,4 +1,10 @@
-import { CarCategory, CarFeature, FuelType, Transmission } from "@prisma/client";
+import {
+  CarCategory,
+  CarFeature,
+  CarImageKind,
+  FuelType,
+  Transmission,
+} from '@prisma/client';
 
 export class PublicCarDto {
   id!: string;
@@ -21,6 +27,8 @@ export class PublicCarDto {
     id: string;
     url: string;
     position: number;
+    kind: CarImageKind;
+    isIllustrative: boolean;
   }[];
 
   availability?: {

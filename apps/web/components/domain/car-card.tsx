@@ -21,9 +21,9 @@ interface CarCardProps {
   returnAt?: string | null;
   pickupCity?: string | null;
   delivery?: DeliveryType;
+  priority?: boolean;
 }
 
-const SHOW_CAR_PHOTO = false;
 const TOTAL_AMOUNT_MARKER = "__TOTAL_AMOUNT__";
 const BUSINESS_TIME_ZONE = "Africa/Casablanca";
 
@@ -43,7 +43,14 @@ const FEATURE_LABELS: Record<CarFeature, string> = {
   AUTOMATIC_CLIMATE_CONTROL: "features.AUTOMATIC_CLIMATE_CONTROL",
 };
 
-export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCardProps) {
+export function CarCard({
+  car,
+  pickupAt,
+  returnAt,
+  pickupCity,
+  delivery,
+  priority = false,
+}: CarCardProps) {
   const t = useTranslations("carsV2.card");
   const tCar = useTranslations("carCard");
   const tHero = useTranslations("hero");
@@ -67,6 +74,9 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
     `/cars/${car.id}${detailsQuery ? `?${detailsQuery}` : ""}`,
   );
   const available = !car.availability || car.availability.available;
+  const cutoutImage = car.images?.find(
+    (image) => (image.kind ?? "PHOTO") === "CUTOUT",
+  );
   const rentalDays = pickupAt && returnAt ? calculateRentalDays(pickupAt, returnAt) : 0;
   const rentalTotal = rentalDays * Number(car.pricePerDay);
   const totalForDaysText = t("totalForDays", {
@@ -79,17 +89,23 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
   }
 
   return (
-    <article className="group flex h-full min-w-0 flex-col bg-background transition-colors hover:bg-surface">
+    <article className="cars-card group relative flex h-full min-w-0 flex-col bg-background transition-colors hover:bg-surface">
       <div className="relative flex h-[168px] items-end overflow-hidden px-5 text-foreground sm:h-44 sm:px-7">
         <p className="absolute start-5 top-4 text-sm text-muted-foreground sm:start-7">
           {tHero(`carCategories.${car.category}`)}
         </p>
 
+        {cutoutImage?.isIllustrative && (
+          <p className="absolute start-5 top-9 max-w-[55%] text-xs text-muted-foreground sm:start-7">
+            {t("illustrative")}
+          </p>
+        )}
+
         {car.availability && (
           <p
             className={`absolute end-4 top-4 inline-flex min-h-9 max-w-[65%] items-center gap-1.5 rounded-full border px-2.5 text-xs leading-tight sm:end-6 ${
               car.availability.available
-                ? "border-border bg-green-700/10 text-green-500"
+                ? "border-border cars-availability-available"
                 : "border-border bg-muted text-muted-foreground"
             }`}
           >
@@ -119,38 +135,46 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
           </p>
         )}
 
-        <Link
-          href={detailsHref}
-        >
-          {SHOW_CAR_PHOTO && car.images?.[0]?.url ? (
-            <Image
-              src={car.images[0].url}
-              alt=""
-              fill
-              className="object-cover"
-              sizes="(min-width: 1000px) 33vw, (min-width: 900px) 50vw, 100vw"
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="cars-card-car relative z-10 w-full max-w-[250px] transition-transform duration-500 ease-out group-hover:ltr:translate-x-[18px] group-hover:rtl:-translate-x-[18px] group-focus-within:ltr:translate-x-[18px] group-focus-within:rtl:-translate-x-[18px]"
-            >
-              <CarSketch category={car.category} variant="silhouette" />
-            </div>
-          )}
-        </Link>
-
         <span
           aria-hidden="true"
-          className="cars-road pointer-events-none absolute inset-x-0 bottom-1 h-1"
+          className="cars-road pointer-events-none absolute inset-x-0 bottom-1 z-0 h-1"
         />
+
+        <div
+          dir="ltr"
+          className="absolute inset-x-0 bottom-1 z-10 h-24 sm:h-[104px]"
+        >
+          <div
+            className={`cars-card-car relative h-full ${
+              cutoutImage
+                ? "w-[calc(100%-90px)] max-w-[260px]"
+                : "w-full max-w-[250px]"
+            }`}
+          >
+            {cutoutImage ? (
+              <Image
+                src={cutoutImage.url}
+                alt=""
+                fill
+                priority={priority}
+                quality={80}
+                sizes="260px"
+                className="object-contain object-left-bottom"
+              />
+            ) : (
+              <div aria-hidden="true">
+                <CarSketch category={car.category} variant="silhouette" />
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-4 sm:px-7">
         <h3 className="text-xl font-semibold leading-tight tracking-tight sm:text-2xl">
           <Link
             href={detailsHref}
-            className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="rounded-sm after:absolute after:inset-0 after:z-20 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {car.brand} <span className="font-light">{car.model}</span>
           </Link>
@@ -215,23 +239,23 @@ export function CarCard({ car, pickupAt, returnAt, pickupCity, delivery }: CarCa
           {available ? (
             <Link
               href={getLocalePathname(locale, `/cars/reserve?${reserveParams.toString()}`)}
+              className="relative z-30 inline-flex min-h-11 items-center justify-center rounded-sm bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none"
               onClick={() =>
                 analytics.beginReservation({
                   vehicle: publicCarToAnalyticsItem(car),
                   ui_location: "vehicle_list",
                 })
               }
-              className="inline-flex min-h-11 items-center justify-center rounded-sm bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none"
             >
               {t("request")}
             </Link>
           ) : (
-            <Link
-              href={detailsHref}
-              className="inline-flex min-h-11 items-center justify-center rounded-md border border-foreground px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none"
+            <span
+              aria-hidden="true"
+              className="pointer-events-none relative z-30 inline-flex min-h-11 items-center justify-center rounded-md border border-foreground px-4 text-sm font-medium text-foreground"
             >
               {t("details")}
-            </Link>
+            </span>
           )}
         </div>
       </div>

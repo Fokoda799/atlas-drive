@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Upload, X, GripVertical, Star, Images, Crop, Eye } from "lucide-react";
-import { CreateCarPayload, ReservationCarImage } from "@/lib/types";
+import { CarImageKind, CreateCarPayload, ReservationCarImage } from "@/lib/types";
 import { getImageUploadSignature, uploadToCloudinary, createCarImage, updateCarImage, deleteCarImage } from "@/lib/api/car-images";
 import { ConfirmDialog } from "./confirm-dialog";
 import { Alert } from "@/components/ui/alert";
@@ -17,7 +17,12 @@ interface CarImageManagerProps {
   images: ReservationCarImage[];
   onChange: (images: ReservationCarImage[]) => void;
   onFlushed?: (carId: string, finalImages: ReservationCarImage[]) => void;
-  initialReuseImages?: { url: string; publicId: string }[];
+  initialReuseImages?: {
+    url: string;
+    publicId: string;
+    kind?: CarImageKind;
+    isIllustrative?: boolean;
+  }[];
   // Shared-field values from the parent form — used only to render the
   // "Preview card" dialog. Optional so this component still works fine if
   // a caller doesn't need the preview feature at all.
@@ -28,12 +33,21 @@ interface PendingImage {
   key: string;
   previewUrl: string;
   file?: File;
-  existing?: { url: string; publicId: string };
+  kind: CarImageKind;
+  isIllustrative: boolean;
+  existing?: {
+    url: string;
+    publicId: string;
+    kind?: CarImageKind;
+    isIllustrative?: boolean;
+  };
 }
 
 interface CropQueueItem {
   key: string;
   previewUrl: string;
+  kind: CarImageKind;
+  isIllustrative: boolean;
   sourceFile?: File;
   sourceExisting?: { url: string; publicId: string };
 }
@@ -54,12 +68,26 @@ function arrayMove<T>(arr: T[], from: number, to: number): T[] {
   return copy;
 }
 
-function seedPendingFromReuse(reuse?: { url: string; publicId: string }[]): PendingImage[] {
+function seedPendingFromReuse(
+  reuse?: {
+    url: string;
+    publicId: string;
+    kind?: CarImageKind;
+    isIllustrative?: boolean;
+  }[],
+): PendingImage[] {
   if (!reuse || reuse.length === 0) return [];
   return reuse.map((img) => ({
     key: `${Date.now()}_${Math.random().toString(36).slice(2)}`,
     previewUrl: img.url,
-    existing: { url: img.url, publicId: img.publicId },
+    kind: img.kind ?? "PHOTO",
+    isIllustrative: img.isIllustrative ?? false,
+    existing: {
+      url: img.url,
+      publicId: img.publicId,
+      kind: img.kind,
+      isIllustrative: img.isIllustrative,
+    },
   }));
 }
 
@@ -67,6 +95,8 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
   const [pending, setPending] = useState<PendingImage[]>(() => seedPendingFromReuse(initialReuseImages));
   const [order, setOrder] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
+  const [uploadKind, setUploadKind] = useState<CarImageKind>("PHOTO");
+  const [uploadIllustrative, setUploadIllustrative] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
@@ -79,10 +109,11 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
   const inputRef = useRef<HTMLInputElement>(null);
   const itemRefs = useRef<Map<string, HTMLDivElement>>(new Map());
   const flushingRef = useRef(false);
+  const cutoutProcessingRef = useRef(new Set<string>());
   const dragState = useRef<{ key: string; pointerId: number } | null>(null);
 
   const queueItem = cropQueue[0] ?? null;
-  const activeCrop: { source: "queue" | "recrop"; key: string; previewUrl: string } | null = queueItem
+  const activeCrop: { source: "queue" | "recrop"; key: string; previewUrl: string } | null = queueItem?.kind === "PHOTO"
     ? { source: "queue", key: queueItem.key, previewUrl: queueItem.previewUrl }
     : recropTarget
       ? { source: "recrop", key: recropTarget.key, previewUrl: recropTarget.previewUrl }
@@ -119,11 +150,23 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
         try {
           let image: ReservationCarImage;
           if (item.existing) {
-            image = await createCarImage(carId, { url: item.existing.url, publicId: item.existing.publicId, position: images.length + uploaded.length });
+            image = await createCarImage(carId, {
+              url: item.existing.url,
+              publicId: item.existing.publicId,
+              position: images.length + uploaded.length,
+              kind: item.kind,
+              isIllustrative: item.isIllustrative,
+            });
           } else if (item.file) {
             const signature = await getImageUploadSignature(carId);
             const result = await uploadToCloudinary(item.file, signature);
-            image = await createCarImage(carId, { url: result.url, publicId: result.publicId, position: images.length + uploaded.length });
+            image = await createCarImage(carId, {
+              url: result.url,
+              publicId: result.publicId,
+              position: images.length + uploaded.length,
+              kind: item.kind,
+              isIllustrative: item.isIllustrative,
+            });
             URL.revokeObjectURL(item.previewUrl);
           } else {
             continue;
@@ -147,12 +190,59 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
     })();
   }, [carId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  async function commitImage(input: { file: File } | { existing: { url: string; publicId: string } }, key: string) {
+  useEffect(() => {
+    if (!queueItem || queueItem.kind !== "CUTOUT") return;
+    const item = queueItem;
+    if (cutoutProcessingRef.current.has(item.key)) return;
+    cutoutProcessingRef.current.add(item.key);
+
+    void (async () => {
+      try {
+        if (item.sourceFile) {
+          await commitImage(
+            { file: item.sourceFile },
+            item.key,
+            item.kind,
+            item.isIllustrative,
+          );
+        } else if (item.sourceExisting) {
+          await commitImage(
+            { existing: item.sourceExisting },
+            item.key,
+            item.kind,
+            item.isIllustrative,
+          );
+        }
+      } finally {
+        cutoutProcessingRef.current.delete(item.key);
+        if (item.sourceFile) URL.revokeObjectURL(item.previewUrl);
+        setCropQueue((prev) => prev.filter((queued) => queued.key !== item.key));
+      }
+    })();
+  // Process each queued cutout once; `commitImage` is intentionally captured at dequeue time.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queueItem?.key, queueItem?.kind]);
+
+  async function commitImage(
+    input: { file: File } | { existing: { url: string; publicId: string } },
+    key: string,
+    kind: CarImageKind,
+    isIllustrative: boolean,
+  ) {
     if (!carId) {
       const previewUrl = "file" in input ? URL.createObjectURL(input.file) : input.existing.url;
       setPending((prev) => [
         ...prev,
-        { key, previewUrl, file: "file" in input ? input.file : undefined, existing: "existing" in input ? input.existing : undefined },
+        {
+          key,
+          previewUrl,
+          file: "file" in input ? input.file : undefined,
+          kind,
+          isIllustrative,
+          existing: "existing" in input
+            ? { ...input.existing, kind, isIllustrative }
+            : undefined,
+        },
       ]);
       return;
     }
@@ -164,9 +254,21 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
       if ("file" in input) {
         const signature = await getImageUploadSignature(carId);
         const uploaded = await uploadToCloudinary(input.file, signature);
-        image = await createCarImage(carId, { url: uploaded.url, publicId: uploaded.publicId, position: images.length });
+        image = await createCarImage(carId, {
+          url: uploaded.url,
+          publicId: uploaded.publicId,
+          position: images.length,
+          kind,
+          isIllustrative,
+        });
       } else {
-        image = await createCarImage(carId, { url: input.existing.url, publicId: input.existing.publicId, position: images.length });
+        image = await createCarImage(carId, {
+          url: input.existing.url,
+          publicId: input.existing.publicId,
+          position: images.length,
+          kind,
+          isIllustrative,
+        });
       }
       onChange([...images, image]);
     } catch {
@@ -178,9 +280,25 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
 
   function handleFiles(files: FileList | null) {
     if (!files || files.length === 0) return;
-    const items: CropQueueItem[] = Array.from(files).map((file) => ({
+    const selected = Array.from(files);
+    const sourceFiles =
+      uploadKind === "CUTOUT"
+        ? selected.filter((file) =>
+            ["image/png", "image/webp"].includes(file.type),
+          )
+        : selected;
+    if (sourceFiles.length !== selected.length) {
+      setError("Cutouts must be PNG or WebP files so transparency is preserved.");
+    } else {
+      setError(null);
+    }
+    if (sourceFiles.length === 0) return;
+
+    const items: CropQueueItem[] = sourceFiles.map((file) => ({
       key: `${Date.now()}_${Math.random().toString(36).slice(2)}`,
       previewUrl: URL.createObjectURL(file),
+      kind: uploadKind,
+      isIllustrative: uploadIllustrative,
       sourceFile: file,
     }));
     setCropQueue((prev) => [...prev, ...items]);
@@ -190,6 +308,8 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
     const items: CropQueueItem[] = chosen.map((img) => ({
       key: `${Date.now()}_${Math.random().toString(36).slice(2)}`,
       previewUrl: img.url,
+      kind: uploadKind,
+      isIllustrative: uploadIllustrative,
       sourceExisting: { url: img.url, publicId: img.publicId },
     }));
     setCropQueue((prev) => [...prev, ...items]);
@@ -197,7 +317,7 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
 
   function handleReCrop(pendingKey: string) {
     const item = pending.find((p) => p.key === pendingKey);
-    if (!item) return;
+    if (!item || item.kind === "CUTOUT") return;
     setRecropTarget({ key: item.key, previewUrl: item.previewUrl });
   }
 
@@ -206,7 +326,13 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
 
     if (activeCrop.source === "queue") {
       const item = cropQueue[0];
-      commitImage({ file }, activeCrop.key);
+      if (!item) return;
+      void commitImage(
+        { file },
+        activeCrop.key,
+        item.kind,
+        item.isIllustrative,
+      );
       if (item?.sourceFile) URL.revokeObjectURL(item.previewUrl);
       setCropQueue((prev) => prev.slice(1));
     } else {
@@ -217,7 +343,13 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
         prev.map((p) => {
           if (p.key !== activeCrop.key) return p;
           if (p.file) URL.revokeObjectURL(p.previewUrl);
-          return { key: p.key, previewUrl: URL.createObjectURL(file), file };
+          return {
+            key: p.key,
+            previewUrl: URL.createObjectURL(file),
+            file,
+            kind: p.kind,
+            isIllustrative: p.isIllustrative,
+          };
         }),
       );
       setRecropTarget(null);
@@ -227,8 +359,22 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
   function handleCropSkip() {
     const item = cropQueue[0];
     if (!item) return;
-    if (item.sourceFile) commitImage({ file: item.sourceFile }, item.key);
-    else if (item.sourceExisting) commitImage({ existing: item.sourceExisting }, item.key);
+    if (item.sourceFile) {
+      void commitImage(
+        { file: item.sourceFile },
+        item.key,
+        item.kind,
+        item.isIllustrative,
+      );
+      URL.revokeObjectURL(item.previewUrl);
+    } else if (item.sourceExisting) {
+      void commitImage(
+        { existing: item.sourceExisting },
+        item.key,
+        item.kind,
+        item.isIllustrative,
+      );
+    }
     setCropQueue((prev) => prev.slice(1));
   }
 
@@ -267,6 +413,65 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
     }
   }
 
+  async function handleMetadataChange(
+    slot: Slot,
+    changes: { kind?: CarImageKind; isIllustrative?: boolean },
+  ) {
+    if (
+      slot.kind === "pending" &&
+      changes.kind === "CUTOUT" &&
+      slot.pending.file &&
+      !["image/png", "image/webp"].includes(slot.pending.file.type)
+    ) {
+      setError("Cutouts must use an original PNG or WebP file. Re-upload it as a cutout to preserve transparency.");
+      return;
+    }
+
+    const currentKind =
+      slot.kind === "uploaded" ? slot.image.kind ?? "PHOTO" : slot.pending.kind;
+    const currentIllustrative =
+      slot.kind === "uploaded"
+        ? slot.image.isIllustrative ?? false
+        : slot.pending.isIllustrative;
+    const kind = changes.kind ?? currentKind;
+    const isIllustrative =
+      changes.isIllustrative ?? currentIllustrative;
+
+    if (slot.kind === "pending") {
+      setPending((prev) =>
+        prev.map((item) =>
+          item.key === slot.pending.key
+            ? {
+                ...item,
+                kind,
+                isIllustrative,
+                existing: item.existing
+                  ? { ...item.existing, kind, isIllustrative }
+                  : undefined,
+              }
+            : item,
+        ),
+      );
+      return;
+    }
+
+    if (!carId) return;
+    setUploading(true);
+    setError(null);
+    try {
+      const updated = await updateCarImage(carId, slot.image.id, {
+        position: slot.image.position,
+        kind,
+        isIllustrative,
+      });
+      onChange(images.map((image) => (image.id === updated.id ? updated : image)));
+    } catch {
+      setError("Couldn't save image details. Please try again.");
+    } finally {
+      setUploading(false);
+    }
+  }
+
   async function persistOrderIfNeeded(nextOrder: string[]) {
     if (!carId) return;
 
@@ -282,7 +487,9 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
 
     try {
       for (const update of updates) {
-        await updateCarImage(carId, update.imageId, update.position);
+        await updateCarImage(carId, update.imageId, {
+          position: update.position,
+        });
       }
       onChange(images.map((img) => (updates.find((u) => u.imageId === img.id) ? { ...img, position: updates.find((u) => u.imageId === img.id)!.position } : img)));
     } catch {
@@ -338,9 +545,21 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
     })
     .filter((s): s is Slot => s !== null);
 
-  // Whatever's first in `slots` is the primary photo — same image the real
-  // CarCard would show, staged or already uploaded.
-  const primaryImageUrl = slots.length > 0 ? (slots[0].kind === "uploaded" ? slots[0].image.url : slots[0].pending.previewUrl) : null;
+  const previewSlot =
+    slots.find((slot) =>
+      slot.kind === "uploaded"
+        ? (slot.image.kind ?? "PHOTO") === "CUTOUT"
+        : slot.pending.kind === "CUTOUT",
+    ) ?? slots[0];
+  const primaryImageUrl = previewSlot
+    ? previewSlot.kind === "uploaded"
+      ? previewSlot.image.url
+      : previewSlot.pending.previewUrl
+    : null;
+  const primaryImageKind =
+    previewSlot?.kind === "uploaded"
+      ? previewSlot.image.kind ?? "PHOTO"
+      : previewSlot?.pending.kind;
 
   return (
     <div className="space-y-4">
@@ -351,6 +570,31 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
           Images are staged locally and will upload automatically once the car is saved.
         </p>
       )}
+
+      <div className="flex flex-wrap items-end gap-4 rounded-lg border border-border p-3">
+        <label className="flex flex-col gap-1 text-xs font-medium text-foreground">
+          Type for new images
+          <select
+            value={uploadKind}
+            onChange={(event) =>
+              setUploadKind(event.target.value === "CUTOUT" ? "CUTOUT" : "PHOTO")
+            }
+            className="h-9 rounded-md border border-border bg-background px-2 text-sm"
+          >
+            <option value="PHOTO">Photo</option>
+            <option value="CUTOUT">Image de carte détourée</option>
+          </select>
+        </label>
+        <label className="flex min-h-9 items-center gap-2 text-xs text-foreground">
+          <input
+            type="checkbox"
+            checked={uploadIllustrative}
+            onChange={(event) => setUploadIllustrative(event.target.checked)}
+            className="h-4 w-4 rounded border-border accent-[var(--color-primary)]"
+          />
+          Image illustrative (non contractuelle)
+        </label>
+      </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div
@@ -367,7 +611,7 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
         >
           <Upload aria-hidden="true" className="h-7 w-7 text-muted-foreground" />
           <p className="text-sm font-medium text-foreground">{uploading ? "Uploading..." : "Drag images, or click to upload"}</p>
-          <p className="text-xs text-muted-foreground">JPG or PNG</p>
+          <p className="text-xs text-muted-foreground">JPG, PNG, or WebP</p>
           <input ref={inputRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => handleFiles(e.target.files)} />
         </div>
 
@@ -398,59 +642,122 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {slots.map((slot, index) => {
               const url = slot.kind === "uploaded" ? slot.image.url : slot.pending.previewUrl;
+              const kind =
+                slot.kind === "uploaded"
+                  ? slot.image.kind ?? "PHOTO"
+                  : slot.pending.kind;
+              const isIllustrative =
+                slot.kind === "uploaded"
+                  ? slot.image.isIllustrative ?? false
+                  : slot.pending.isIllustrative;
               return (
-                <div
-                  key={slot.key}
-                  ref={(el) => {
-                    if (el) itemRefs.current.set(slot.key, el);
-                    else itemRefs.current.delete(slot.key);
-                  }}
-                  onPointerDown={(e) => handlePointerDown(e, slot.key)}
-                  onPointerMove={handlePointerMove}
-                  onPointerUp={handlePointerUp}
-                  className="group relative aspect-[4/3] touch-none select-none overflow-hidden rounded-lg border border-border bg-muted"
-                >
-                  <Image src={url} alt="" fill className="pointer-events-none object-cover" sizes="150px" />
+                <div key={slot.key} className="min-w-0 space-y-2">
+                  <div
+                    ref={(el) => {
+                      if (el) itemRefs.current.set(slot.key, el);
+                      else itemRefs.current.delete(slot.key);
+                    }}
+                    onPointerDown={(e) => handlePointerDown(e, slot.key)}
+                    onPointerMove={handlePointerMove}
+                    onPointerUp={handlePointerUp}
+                    className={`group relative aspect-[4/3] touch-none select-none overflow-hidden rounded-lg border border-border ${
+                      kind === "CUTOUT" ? "bg-surface" : "bg-muted"
+                    }`}
+                  >
+                    <Image
+                      src={url}
+                      alt=""
+                      fill
+                      className={`pointer-events-none ${
+                        kind === "CUTOUT" ? "object-contain" : "object-cover"
+                      }`}
+                      sizes="150px"
+                    />
 
-                  {slot.kind === "pending" && (
-                    <span className="absolute end-1.5 top-1.5 rounded-full bg-secondary/80 px-2 py-0.5 text-[10px] font-medium text-secondary-foreground">
-                      {slot.pending.existing ? "Reused" : "Pending"}
+                    {slot.kind === "pending" && (
+                      <span className="absolute end-1.5 top-1.5 rounded-full bg-secondary/80 px-2 py-0.5 text-[10px] font-medium text-secondary-foreground">
+                        {slot.pending.existing ? "Reused" : "Pending"}
+                      </span>
+                    )}
+
+                    {index === 0 && (
+                      <span className="absolute start-1.5 top-1.5 flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
+                        <Star aria-hidden="true" className="h-3 w-3" />
+                        Primary
+                      </span>
+                    )}
+
+                    <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-secondary/70 py-1 text-secondary-foreground opacity-0 transition-opacity group-hover:opacity-100">
+                      <GripVertical aria-hidden="true" className="h-3.5 w-3.5" />
+                      <span className="text-xs">Drag to reorder</span>
                     </span>
-                  )}
 
-                  {index === 0 && (
-                    <span className="absolute start-1.5 top-1.5 flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
-                      <Star aria-hidden="true" className="h-3 w-3" />
-                      Primary
-                    </span>
-                  )}
+                    {slot.kind === "pending" && kind === "PHOTO" && (
+                      <button
+                        type="button"
+                        data-no-drag
+                        onClick={() => handleReCrop(slot.pending.key)}
+                        aria-label="Edit crop"
+                        className="absolute end-8 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-secondary/80 text-secondary-foreground opacity-0 transition-opacity hover:bg-primary group-hover:opacity-100"
+                      >
+                        <Crop aria-hidden="true" className="h-3.5 w-3.5" />
+                      </button>
+                    )}
 
-                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-secondary/70 py-1 text-secondary-foreground opacity-0 transition-opacity group-hover:opacity-100">
-                    <GripVertical aria-hidden="true" className="h-3.5 w-3.5" />
-                    <span className="text-xs">Drag to reorder</span>
-                  </span>
-
-                  {slot.kind === "pending" && (
                     <button
                       type="button"
                       data-no-drag
-                      onClick={() => handleReCrop(slot.pending.key)}
-                      aria-label="Edit crop"
-                      className="absolute end-8 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-secondary/80 text-secondary-foreground opacity-0 transition-opacity hover:bg-primary group-hover:opacity-100"
+                      onClick={() => setPendingDelete(slot.key)}
+                      aria-label="Delete image"
+                      className="absolute end-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-secondary/80 text-secondary-foreground opacity-0 transition-opacity hover:bg-destructive group-hover:opacity-100"
                     >
-                      <Crop aria-hidden="true" className="h-3.5 w-3.5" />
+                      <X aria-hidden="true" className="h-3.5 w-3.5" />
                     </button>
-                  )}
+                  </div>
 
-                  <button
-                    type="button"
-                    data-no-drag
-                    onClick={() => setPendingDelete(slot.key)}
-                    aria-label="Delete image"
-                    className="absolute end-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-secondary/80 text-secondary-foreground opacity-0 transition-opacity hover:bg-destructive group-hover:opacity-100"
-                  >
-                    <X aria-hidden="true" className="h-3.5 w-3.5" />
-                  </button>
+                  <div className="flex flex-wrap gap-1">
+                    <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                      {kind === "CUTOUT" ? "Image de carte détourée" : "Photo"}
+                    </span>
+                    {isIllustrative && (
+                      <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                        Illustrative
+                      </span>
+                    )}
+                  </div>
+
+                  <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+                    Type
+                    <select
+                      value={kind}
+                      disabled={uploading}
+                      onChange={(event) =>
+                        void handleMetadataChange(slot, {
+                          kind:
+                            event.target.value === "CUTOUT" ? "CUTOUT" : "PHOTO",
+                        })
+                      }
+                      className="h-8 min-w-0 rounded-md border border-border bg-background px-2 text-xs text-foreground"
+                    >
+                      <option value="PHOTO">Photo</option>
+                      <option value="CUTOUT">Image de carte détourée</option>
+                    </select>
+                  </label>
+
+                  <label className="flex items-start gap-2 text-[11px] leading-tight text-muted-foreground">
+                    <input
+                      type="checkbox"
+                      checked={isIllustrative}
+                      disabled={uploading}
+                      onChange={(event) =>
+                        void handleMetadataChange(slot, {
+                          isIllustrative: event.target.checked,
+                        })
+                      }
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-border accent-[var(--color-primary)]"
+                    />
+                    Image illustrative (non contractuelle)
+                  </label>
                 </div>
               );
             })}
@@ -469,7 +776,13 @@ export function CarImageManager({ carId, images, onChange, onFlushed, initialReu
         onCancel={handleCropCancel}
       />
 
-      <CarCardPreviewDialog open={previewOpen} onClose={() => setPreviewOpen(false)} imageUrl={primaryImageUrl} values={previewValues ?? {}} />
+      <CarCardPreviewDialog
+        open={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        imageUrl={primaryImageUrl}
+        imageKind={primaryImageKind}
+        values={previewValues ?? {}}
+      />
 
       <ConfirmDialog
         open={pendingDelete !== null}

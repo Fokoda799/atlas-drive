@@ -1168,7 +1168,11 @@
       "availableFrom": "Disponible dès le {date}",
       "request": "Demander cette voiture",
       "details": "Voir les détails",
-      "seats": "{count, plural, one {# place} other {# places}}"
+      "seats": "{count, plural, one {# place} other {# places}}",
+      "illustrative": "Image non contractuelle, véhicule similaire"
+    },
+    "detail": {
+      "realPhotos": "Photos de la voiture réelle"
     },
     "help": {
       "title": "Vous ne voyez pas la bonne voiture ?",

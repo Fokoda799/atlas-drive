@@ -8,23 +8,22 @@ import { ErrorState } from "@/components/admin/error-state";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { CarImageManager } from "@/components/admin/car-image-manager";
 import { useAuth } from "@/context/auth-context";
-import { getCarById } from "@/lib/api/cars";
-import { deleteCar } from "@/lib/api/cars";
-import { PublicCarDto } from "@/lib/types";
+import { deleteCar, getAdminCarById } from "@/lib/api/cars";
+import { AdminCarDto } from "@/lib/types";
 import { useRouter } from "next/navigation";
 
 export default function AdminCarDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { user } = useAuth();
   const router = useRouter();
-  const [car, setCar] = useState<PublicCarDto | null>(null);
+  const [car, setCar] = useState<AdminCarDto | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   async function load() {
     setStatus("loading");
     try {
-      const result = await getCarById(id);
+      const result = await getAdminCarById(id);
       if (!result) {
         setStatus("error");
         return;

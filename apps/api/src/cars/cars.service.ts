@@ -8,7 +8,15 @@ import {
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateCarDto } from './dto/create-car.dto';
 import { CheckCarAvailabilityDto } from './dto/check-car-availability.dto';
-import { CarCategory, CarStatus, FuelType, Prisma, ReservationStatus, Transmission } from '@prisma/client';
+import {
+  CarCategory,
+  CarImageKind,
+  CarStatus,
+  FuelType,
+  Prisma,
+  ReservationStatus,
+  Transmission,
+} from '@prisma/client';
 import { PublicCarDto } from './dto/public-car.dto';
 import { UpdateCarDto } from './dto/update-car.dto';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
@@ -120,13 +128,18 @@ export class CarsService {
 
             images: {
               where: {
-                position: 0,
+                OR: [{ position: 0 }, { kind: CarImageKind.CUTOUT }],
+              },
+              orderBy: {
+                position: 'asc',
               },
               select: {
                 id: true,
                 url: true,
+                position: true,
+                kind: true,
+                isIllustrative: true,
               },
-              take: 1,
             },
 
             ...(rentalPeriod
@@ -565,12 +578,16 @@ export class CarsService {
         url: dto.url,
         publicId: dto.publicId,
         position: dto.position ?? 0,
+        kind: dto.kind ?? CarImageKind.PHOTO,
+        isIllustrative: dto.isIllustrative ?? false,
       },
       select: {
         id: true,
         url: true,
         publicId: true,
         position: true,
+        kind: true,
+        isIllustrative: true,
         createdAt: true,
       },
     });
@@ -629,14 +646,38 @@ export class CarsService {
       });
     }
 
+    const metadata: Prisma.CarImageUpdateInput = {
+      ...(dto.kind !== undefined ? { kind: dto.kind } : {}),
+      ...(dto.isIllustrative !== undefined
+        ? { isIllustrative: dto.isIllustrative }
+        : {}),
+    };
+
     if (image.position === dto.position) {
-      return this.prisma.carImage.findUnique({
+      if (Object.keys(metadata).length === 0) {
+        return this.prisma.carImage.findUnique({
+          where: { id: imageId },
+          select: {
+            id: true,
+            url: true,
+            publicId: true,
+            position: true,
+            kind: true,
+            isIllustrative: true,
+          },
+        });
+      }
+
+      return this.prisma.carImage.update({
         where: { id: imageId },
+        data: metadata,
         select: {
           id: true,
           url: true,
           publicId: true,
           position: true,
+          kind: true,
+          isIllustrative: true,
         },
       });
     }
@@ -679,6 +720,7 @@ export class CarsService {
           id: imageId,
         },
         data: {
+          ...metadata,
           position: dto.position,
         },
         select: {
@@ -686,6 +728,8 @@ export class CarsService {
           url: true,
           publicId: true,
           position: true,
+          kind: true,
+          isIllustrative: true,
         },
       });
     });
@@ -790,6 +834,8 @@ export class CarsService {
               id: image.id,
               url: image.url,
               position: image.position,
+              kind: image.kind,
+              isIllustrative: image.isIllustrative,
             })),
           }
         : {}),
@@ -822,6 +868,9 @@ export class CarsService {
               id: image.id,
               url: image.url,
               position: image.position,
+              publicId: image.publicId,
+              kind: image.kind,
+              isIllustrative: image.isIllustrative,
             })),
           }
         : {}),

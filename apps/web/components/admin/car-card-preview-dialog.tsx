@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import { CalendarDays, Fuel, Cog, Users, CheckCircle2, X } from "lucide-react";
-import { CreateCarPayload } from "@/lib/types";
+import { CarImageKind, CreateCarPayload } from "@/lib/types";
 import { FEATURE_ICONS } from "@/lib/car-features";
 
 interface CarCardPreviewDialogProps {
   open: boolean;
   onClose: () => void;
   imageUrl: string | null;
+  imageKind?: CarImageKind;
   values: Partial<CreateCarPayload>;
 }
 
@@ -22,7 +23,13 @@ function estimatePricePerDay(basePricePerDay?: number, markupRate?: number): num
   return basePricePerDay * (1 + (markupRate ?? 0) / 100);
 }
 
-export function CarCardPreviewDialog({ open, onClose, imageUrl, values }: CarCardPreviewDialogProps) {
+export function CarCardPreviewDialog({
+  open,
+  onClose,
+  imageUrl,
+  imageKind = "PHOTO",
+  values,
+}: CarCardPreviewDialogProps) {
   if (!open) return null;
 
   const features = values.features ?? [];
@@ -42,9 +49,23 @@ export function CarCardPreviewDialog({ open, onClose, imageUrl, values }: CarCar
         {/* Mirrors CarCard's actual markup and classes, so what's framed
             here is genuinely what will show up on the listing page. */}
         <div className="w-full overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
-          <div className="relative aspect-[8/5] overflow-hidden bg-neutral-100">
+          <div
+            className={`relative aspect-[8/5] overflow-hidden ${
+              imageKind === "CUTOUT" ? "bg-surface" : "bg-neutral-100"
+            }`}
+          >
             {imageUrl ? (
-              <Image src={imageUrl} alt="" fill className="object-cover object-bottom" sizes="400px" />
+              <Image
+                src={imageUrl}
+                alt=""
+                fill
+                className={
+                  imageKind === "CUTOUT"
+                    ? "object-contain object-bottom"
+                    : "object-cover object-bottom"
+                }
+                sizes="400px"
+              />
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-neutral-100 text-sm text-neutral-400">No image yet</div>
             )}

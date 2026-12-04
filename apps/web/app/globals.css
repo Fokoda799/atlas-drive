@@ -265,8 +265,71 @@ button {
   background-attachment: fixed;
 }
 
+@keyframes cars-road-scroll {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -26px;
+  }
+}
+
 .cars-card-car {
-  transition: transform 500ms cubic-bezier(0.6, 0.1, 0.2, 1);
+  transition: transform 600ms cubic-bezier(0.6, 0.1, 0.2, 1);
+}
+
+.cars-card-car::after {
+  position: absolute;
+  top: 45%;
+  left: 100%;
+  width: 108px;
+  height: 40px;
+  background: linear-gradient(
+    90deg,
+    rgb(242 140 40 / 0.2) 0%,
+    rgb(242 140 40 / 0.08) 65%,
+    transparent 100%
+  );
+  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.cars-availability-available {
+  background-color: rgb(21 128 61 / 0.1);
+  color: #166534;
+}
+
+:root[data-theme="dark"] .cars-availability-available {
+  background-color: rgb(134 239 172 / 0.1);
+  color: #86efac;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .cars-availability-available {
+    background-color: rgb(134 239 172 / 0.1);
+    color: #86efac;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cars-card:hover .cars-card-car,
+  .cars-card:focus-within .cars-card-car {
+    transform: translateX(22px);
+  }
+
+  .cars-card:hover .cars-road,
+  .cars-card:focus-within .cars-road {
+    animation: cars-road-scroll 700ms linear infinite;
+  }
+
+  .cars-card:hover .cars-card-car::after,
+  .cars-card:focus-within .cars-card-car::after {
+    opacity: 1;
+    transition-delay: 150ms;
+  }
 }
 
 @supports not (background-attachment: fixed) {
@@ -279,6 +342,15 @@ button {
   .cars-card-car {
     transform: none !important;
     transition: none !important;
+  }
+
+  .cars-card-car::after {
+    opacity: 0 !important;
+    transition: none !important;
+  }
+
+  .cars-road {
+    animation: none !important;
   }
 }
 

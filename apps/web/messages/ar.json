@@ -1152,7 +1152,11 @@
       "availableFrom": "متوفرة ابتداءً من {date}",
       "request": "اطلب هذه السيارة",
       "details": "عرض التفاصيل",
-      "seats": "{count, plural, one {# مقعد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}"
+      "seats": "{count, plural, one {# مقعد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}",
+      "illustrative": "صورة توضيحية، سيارة مماثلة"
+    },
+    "detail": {
+      "realPhotos": "صور السيارة الحقيقية"
     },
     "help": {
       "title": "لا ترى السيارة المناسبة؟",

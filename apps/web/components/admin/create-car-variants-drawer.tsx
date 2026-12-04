@@ -5,7 +5,7 @@ import { X, Layers, Upload, Images } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
-import { AdminCarDto, CreateCarPayload, CreateCarVariant, ReservationCarImage } from "@/lib/types";
+import { AdminCarDto, CarImageKind, CreateCarPayload, CreateCarVariant, ReservationCarImage } from "@/lib/types";
 import { bulkCreateCars, MediaLibraryImage } from "@/lib/api/cars";
 import { getImageUploadSignature, uploadToCloudinary, createCarImage } from "@/lib/api/car-images";
 import { MediaLibraryDialog } from "./media-library-dialog";
@@ -65,6 +65,8 @@ type Combo = Partial<Record<VariableFieldKey, string>>;
 interface StagedImage {
   key: string;
   previewUrl: string;
+  kind: CarImageKind;
+  isIllustrative: boolean;
   file?: File; // a fresh upload — needs Cloudinary once, then reused for every car
   existing?: { url: string; publicId: string }; // already in Cloudinary — no upload needed
 }
@@ -97,6 +99,8 @@ export function CreateCarVariantsDrawer({ open, onClose, baseValues, onCreated }
   const [mileages, setMileages] = useState<Record<number, string>>({});
 
   const [pendingImages, setPendingImages] = useState<StagedImage[]>([]);
+  const [imageKind, setImageKind] = useState<CarImageKind>("PHOTO");
+  const [imageIllustrative, setImageIllustrative] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const [imageDragOver, setImageDragOver] = useState(false);
@@ -138,10 +142,26 @@ export function CreateCarVariantsDrawer({ open, onClose, baseValues, onCreated }
 
   function handleImageFiles(files: FileList | null) {
     if (!files || files.length === 0) return;
-    const staged: StagedImage[] = Array.from(files).map((file) => ({
+    const selected = Array.from(files);
+    const sourceFiles =
+      imageKind === "CUTOUT"
+        ? selected.filter((file) =>
+            ["image/png", "image/webp"].includes(file.type),
+          )
+        : selected;
+    if (sourceFiles.length !== selected.length) {
+      setError("Cutouts must be PNG or WebP files so transparency is preserved.");
+    } else {
+      setError(null);
+    }
+    if (sourceFiles.length === 0) return;
+
+    const staged: StagedImage[] = sourceFiles.map((file) => ({
       key: `${Date.now()}_${Math.random().toString(36).slice(2)}`,
       file,
       previewUrl: URL.createObjectURL(file),
+      kind: imageKind,
+      isIllustrative: imageIllustrative,
     }));
     setPendingImages((prev) => [...prev, ...staged]);
   }
@@ -151,6 +171,8 @@ export function CreateCarVariantsDrawer({ open, onClose, baseValues, onCreated }
       key: `${Date.now()}_${Math.random().toString(36).slice(2)}`,
       previewUrl: img.url,
       existing: { url: img.url, publicId: img.publicId },
+      kind: imageKind,
+      isIllustrative: imageIllustrative,
     }));
     setPendingImages((prev) => [...prev, ...staged]);
   }
@@ -163,6 +185,24 @@ export function CreateCarVariantsDrawer({ open, onClose, baseValues, onCreated }
     });
   }
 
+  function handleImageMetadataChange(
+    key: string,
+    changes: { kind?: CarImageKind; isIllustrative?: boolean },
+  ) {
+    setPendingImages((prev) =>
+      prev.map((image) =>
+        image.key === key
+          ? {
+              ...image,
+              kind: changes.kind ?? image.kind,
+              isIllustrative:
+                changes.isIllustrative ?? image.isIllustrative,
+            }
+          : image,
+      ),
+    );
+  }
+
   const registrationValues = combos.map((_, i) => registrations[i]?.trim() ?? "");
   const allRegistrationsFilled = readyForPreview && registrationValues.every((r) => r.length > 0);
   const hasDuplicateRegistrations = new Set(registrationValues).size !== registrationValues.length;
@@ -173,15 +213,38 @@ export function CreateCarVariantsDrawer({ open, onClose, baseValues, onCreated }
   // end up in the batch. `referenceCarId` just needs to be a real car —
   // it's only used to obtain an upload signature, the resulting image
   // isn't tied to that car until createCarImage links it explicitly.
-  async function resolveSharedImages(referenceCarId: string): Promise<{ url: string; publicId: string }[]> {
-    const resolved: { url: string; publicId: string }[] = [];
+  async function resolveSharedImages(
+    referenceCarId: string,
+  ): Promise<
+    {
+      url: string;
+      publicId: string;
+      kind: CarImageKind;
+      isIllustrative: boolean;
+    }[]
+  > {
+    const resolved: {
+      url: string;
+      publicId: string;
+      kind: CarImageKind;
+      isIllustrative: boolean;
+    }[] = [];
     for (const item of pendingImages) {
       if (item.existing) {
-        resolved.push(item.existing);
+        resolved.push({
+          ...item.existing,
+          kind: item.kind,
+          isIllustrative: item.isIllustrative,
+        });
       } else if (item.file) {
         const signature = await getImageUploadSignature(referenceCarId);
         const uploaded = await uploadToCloudinary(item.file, signature);
-        resolved.push({ url: uploaded.url, publicId: uploaded.publicId });
+        resolved.push({
+          url: uploaded.url,
+          publicId: uploaded.publicId,
+          kind: item.kind,
+          isIllustrative: item.isIllustrative,
+        });
         URL.revokeObjectURL(item.previewUrl);
       }
     }
@@ -229,7 +292,13 @@ export function CreateCarVariantsDrawer({ open, onClose, baseValues, onCreated }
             cars.map(async (car) => {
               const attached: ReservationCarImage[] = [];
               for (const [index, img] of sharedImages.entries()) {
-                const created = await createCarImage(car.id, { url: img.url, publicId: img.publicId, position: index });
+                const created = await createCarImage(car.id, {
+                  url: img.url,
+                  publicId: img.publicId,
+                  position: index,
+                  kind: img.kind,
+                  isIllustrative: img.isIllustrative,
+                });
                 attached.push(created);
               }
               return { ...car, images: attached };
@@ -368,6 +437,35 @@ export function CreateCarVariantsDrawer({ open, onClose, baseValues, onCreated }
                 Optional. The same photos will be attached to every car created in this batch.
               </p>
 
+              <div className="flex flex-wrap items-end gap-4 rounded-lg border border-border p-3">
+                <label className="flex flex-col gap-1 text-xs font-medium text-foreground">
+                  Type for new images
+                  <select
+                    value={imageKind}
+                    onChange={(event) =>
+                      setImageKind(
+                        event.target.value === "CUTOUT" ? "CUTOUT" : "PHOTO",
+                      )
+                    }
+                    className="h-9 rounded-md border border-border bg-background px-2 text-sm"
+                  >
+                    <option value="PHOTO">Photo</option>
+                    <option value="CUTOUT">Image de carte détourée</option>
+                  </select>
+                </label>
+                <label className="flex min-h-9 items-center gap-2 text-xs text-foreground">
+                  <input
+                    type="checkbox"
+                    checked={imageIllustrative}
+                    onChange={(event) =>
+                      setImageIllustrative(event.target.checked)
+                    }
+                    className="h-4 w-4 rounded border-border accent-[var(--color-primary)]"
+                  />
+                  Image illustrative (non contractuelle)
+                </label>
+              </div>
+
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div
                   onDragOver={(e) => { e.preventDefault(); setImageDragOver(true); }}
@@ -406,19 +504,72 @@ export function CreateCarVariantsDrawer({ open, onClose, baseValues, onCreated }
               <MediaLibraryDialog open={libraryOpen} onClose={() => setLibraryOpen(false)} onSelect={handleImageLibrarySelect} />
 
               {pendingImages.length > 0 && (
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {pendingImages.map((img) => (
-                    <div key={img.key} className="group relative aspect-square overflow-hidden rounded-md border border-border bg-muted">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- plain preview thumbnail, no need for next/image's optimizations here */}
-                      <img src={img.previewUrl} alt="" className="h-full w-full object-cover" />
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveImage(img.key)}
-                        aria-label="Remove image"
-                        className="absolute end-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-secondary/80 text-secondary-foreground opacity-0 transition-opacity hover:bg-destructive group-hover:opacity-100"
+                    <div key={img.key} className="min-w-0 space-y-2">
+                      <div
+                        className={`group relative aspect-square overflow-hidden rounded-md border border-border ${
+                          img.kind === "CUTOUT" ? "bg-surface" : "bg-muted"
+                        }`}
                       >
-                        <X aria-hidden="true" className="h-3 w-3" />
-                      </button>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- plain preview thumbnail, no need for next/image's optimizations here */}
+                        <img
+                          src={img.previewUrl}
+                          alt=""
+                          className={`h-full w-full ${
+                            img.kind === "CUTOUT" ? "object-contain" : "object-cover"
+                          }`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveImage(img.key)}
+                          aria-label="Remove image"
+                          className="absolute end-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-secondary/80 text-secondary-foreground opacity-0 transition-opacity hover:bg-destructive group-hover:opacity-100"
+                        >
+                          <X aria-hidden="true" className="h-3 w-3" />
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap gap-1">
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                          {img.kind === "CUTOUT" ? "Image de carte détourée" : "Photo"}
+                        </span>
+                        {img.isIllustrative && (
+                          <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                            Illustrative
+                          </span>
+                        )}
+                      </div>
+                      <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+                        Type
+                        <select
+                          value={img.kind}
+                          onChange={(event) =>
+                            handleImageMetadataChange(img.key, {
+                              kind:
+                                event.target.value === "CUTOUT"
+                                  ? "CUTOUT"
+                                  : "PHOTO",
+                            })
+                          }
+                          className="h-8 min-w-0 rounded-md border border-border bg-background px-2 text-xs text-foreground"
+                        >
+                          <option value="PHOTO">Photo</option>
+                          <option value="CUTOUT">Image de carte détourée</option>
+                        </select>
+                      </label>
+                      <label className="flex items-start gap-2 text-[11px] leading-tight text-muted-foreground">
+                        <input
+                          type="checkbox"
+                          checked={img.isIllustrative}
+                          onChange={(event) =>
+                            handleImageMetadataChange(img.key, {
+                              isIllustrative: event.target.checked,
+                            })
+                          }
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-border accent-[var(--color-primary)]"
+                        />
+                        Image illustrative (non contractuelle)
+                      </label>
                     </div>
                   ))}
                 </div>
