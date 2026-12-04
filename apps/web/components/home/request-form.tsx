@@ -6,15 +6,18 @@ import { useLocale, useTranslations } from "next-intl";
 import { TrackedContactLink } from "@/components/analytics/tracked-contact-link";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
+import { CityPicker } from "@/components/location/city-picker";
 import { RentalDateField } from "@/components/home/rental-date-field";
 import { RentalDateTimeModal } from "@/components/home/rental-date-time-modal";
 import { analytics } from "@/lib/analytics";
-import { getDeliveryCity, DELIVERY_CITIES, DeliveryCitySlug, DeliveryType } from "@/lib/locations";
+import { getDeliveryCity, DELIVERY_CITIES } from "@/lib/locations";
+import type { DeliveryCitySlug, DeliveryType } from "@/lib/locations";
 import { CarCategory } from "@/lib/types";
 import { getLocalePathname } from "@/lib/seo/alternates";
 
 interface RequestFormProps {
   selectedCity: DeliveryCitySlug;
+  onCityChange: (city: DeliveryCitySlug) => void;
   initialSearch?: {
     pickupAt?: string;
     returnAt?: string;
@@ -33,7 +36,11 @@ const CAR_CATEGORIES: CarCategory[] = [
   "LUXURY",
 ];
 
-export function RequestForm({ selectedCity, initialSearch }: RequestFormProps) {
+export function RequestForm({
+  selectedCity,
+  onCityChange,
+  initialSearch,
+}: RequestFormProps) {
   const t = useTranslations("hero");
   const locale = useLocale();
   const router = useRouter();
@@ -98,11 +105,10 @@ export function RequestForm({ selectedCity, initialSearch }: RequestFormProps) {
             >
               {t("cityLabel")}
             </label>
-            <input
+            <CityPicker
               id="request-city"
-              type="text"
-              readOnly
-              value={t(city.nameKey)}
+              value={selectedCity}
+              onChange={onCityChange}
               className="h-[52px] w-full rounded-[6px] border-[1.5px] border-border bg-surface px-3 text-base font-semibold text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary"
             />
           </div>

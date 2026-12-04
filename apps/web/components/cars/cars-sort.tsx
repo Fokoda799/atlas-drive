@@ -22,7 +22,7 @@ export function CarsSort({ value, onChange }: CarsSortProps) {
         id="cars-sort"
         value={value}
         onChange={(e) => onChange(e.target.value as SortOption)}
-        className="min-h-12 w-auto rounded-md border border-border bg-surface px-3 text-base shadow-none"
+        className="min-h-12 min-w-55 max-w-58 rounded-md border border-border bg-surface px-3 text-base text-start shadow-none"
       >
         <option value="recommended">{t("recommended")}</option>
         <option value="priceLow">{t("priceLow")}</option>

@@ -284,17 +284,30 @@ export function RouteSelector({
   }, [variant]);
 
   if (variant === "horizontal") {
+    const selectedCityIdx = DELIVERY_CITIES.findIndex(
+      (city) => city.slug === selectedCity,
+    );
+    const markerLeft =
+      selectedCityIdx < 0
+        ? undefined
+        : `${
+            ((isRtl
+              ? DELIVERY_CITIES.length - selectedCityIdx - 0.5
+              : selectedCityIdx + 0.5) /
+              DELIVERY_CITIES.length) *
+            100
+          }%`;
+    const railInset = `${50 / DELIVERY_CITIES.length}%`;
+
     return (
       <fieldset className="min-w-0">
-        <legend className="mb-3 text-sm font-medium text-secondary-foreground">
-          {t("routeTitle")}
-        </legend>
         <div className="relative">
           <div
             aria-hidden="true"
-            className="absolute inset-x-[8.33%] top-5 h-1 bg-[repeating-linear-gradient(to_right,var(--accent)_0_12px,transparent_12px_24px)]"
+            className="absolute top-5 h-1 bg-[repeating-linear-gradient(to_right,var(--accent)_0_12px,transparent_12px_24px)]"
+            style={{ left: railInset, right: railInset }}
           />
-          <div className="relative grid grid-cols-6 gap-1">
+          <div className="relative grid grid-cols-4 gap-1">
             {DELIVERY_CITIES.map((city) => (
               <button
                 key={city.slug}
@@ -310,13 +323,20 @@ export function RouteSelector({
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-background"
                   }`}
-                >
-                  {selectedCity === city.slug && <CarFront aria-hidden="true" size={18} />}
-                </span>
+                />
                 <span className="max-w-full truncate">{t(city.nameKey)}</span>
               </button>
             ))}
           </div>
+          {markerLeft && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 z-20 flex size-10 -translate-x-1/2 items-center justify-center rounded-full border-2 border-primary bg-primary text-primary-foreground shadow-lg transition-[left] duration-500 ease-in-out motion-reduce:transition-none"
+              style={{ left: markerLeft }}
+            >
+              <CarFront aria-hidden="true" size={18} />
+            </span>
+          )}
         </div>
       </fieldset>
     );

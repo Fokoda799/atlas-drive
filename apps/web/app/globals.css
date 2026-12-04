@@ -301,3 +301,42 @@ button {
 }
 
 
+@keyframes dropdown-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropdown-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown-down {
+  animation: dropdown-down 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-dropdown-up {
+  animation: dropdown-up 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dropdown-down,
+  .animate-dropdown-up {
+    animation: none;
+  }
+}
+

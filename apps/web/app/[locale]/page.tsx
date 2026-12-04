@@ -150,8 +150,6 @@ export default async function HomePage({
           <FinalCta />
         </div>
       </main>
-
-      <BackToTop />
     </>
   );
 }

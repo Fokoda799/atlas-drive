@@ -87,11 +87,11 @@ export function Navbar() {
               className={cn(
                 "relative flex min-h-11 items-center text-sm font-medium transition-colors",
                 "after:absolute after:inset-x-0 after:-bottom-1",
-                "after:h-0.5 after:w-full after:origin-center",
-                "after:scale-x-0 after:bg-primary",
+                "after:w-full after:border-b-3 after:border-dashed after:border-primary",
+                "after:scale-x-0 after:origin-center",
                 "after:transition-transform after:duration-200",
                 "hover:after:scale-x-100",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary text-foreground",
+                "text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
               )}
             >
               {link.label}

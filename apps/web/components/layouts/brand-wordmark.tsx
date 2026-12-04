@@ -13,7 +13,7 @@ export function BrandWordmark({
   reverseSymbol = false,
 }: BrandWordmarkProps) {
   return (
-    <span className={cn("inline-flex items-center gap-1", className)}>
+    <span dir="auto" className={cn("inline-flex items-center gap-1", className)}>
       <>
         <Image
           src="/images/kelvo-symbol.png"

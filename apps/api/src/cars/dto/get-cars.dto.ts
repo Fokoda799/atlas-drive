@@ -32,7 +32,7 @@ export class GetCarsDto {
   @IsInt()
   @Min(1)
   @Max(50)
-  limit = 12;
+  limit = 14;
 
   @IsOptional()
   @IsString()

@@ -9,6 +9,7 @@ import {
 } from "@/lib/locations";
 import { RouteSelector } from "./route-selector";
 import { RequestForm } from "./request-form";
+import { useTranslations } from "next-intl";
 
 interface HeroSearchProps {
   initialSearch?: {
@@ -22,6 +23,7 @@ interface HeroSearchProps {
 
 export function HeroSearch({ initialSearch, header }: HeroSearchProps) {
   const initialCity = getDeliveryCity(initialSearch?.pickupCity)?.slug;
+  const routeTitle = useTranslations("hero")("routeTitle");
 
   const [selectedCity, setSelectedCity] = useState<DeliveryCitySlug>(
     initialCity ?? DELIVERY_CITIES[2].slug,
@@ -46,6 +48,9 @@ export function HeroSearch({ initialSearch, header }: HeroSearchProps) {
         {header}
 
         <div className="lg:hidden [&>aside]:rounded-[20px] [&>aside>fieldset>div>div.absolute.z-20]:size-9 [&_label.group]:size-11 [&_label.group>input]:size-11">
+          <legend className="mb-3 text-sm font-medium text-secondary-foreground">
+            {routeTitle}
+          </legend>
           <RouteSelector
             selectedCity={selectedCity}
             onSelectCity={setSelectedCity}
@@ -56,6 +61,7 @@ export function HeroSearch({ initialSearch, header }: HeroSearchProps) {
         <div ref={formRef} id="rental-form" className="scroll-mt-24">
           <RequestForm
             selectedCity={selectedCity}
+            onCityChange={setSelectedCity}
             initialSearch={initialSearch}
           />
         </div>

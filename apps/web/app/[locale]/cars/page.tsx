@@ -72,7 +72,7 @@ export default async function Page({ params, searchParams }: CarsRouteProps) {
     <>
       <SimpleNavbar />
       <main>
-        <div className="mx-auto max-w-[1200px] px-5 pt-20 sm:px-10">
+        <div className="mx-auto max-w-325 px-5 pt-20 sm:px-10">
           <LocationBreadcrumbs
             items={[
               { label: breadcrumbT("home"), href: getLocalePathname(locale, "/") },
@@ -103,9 +103,10 @@ export default async function Page({ params, searchParams }: CarsRouteProps) {
             __html: JSON.stringify(itemListJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <FinalCta />
+        <div id="final-cta">
+          <FinalCta />
+        </div>
       </main>
-      <SimpleFooter />
     </>
   );
 }

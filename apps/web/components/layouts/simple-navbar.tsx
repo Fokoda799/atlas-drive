@@ -22,17 +22,6 @@ export async function SimpleNavbar() {
         </Link>
 
         <div className="flex items-center gap-3">
-          <TrackedContactLink
-            href="https://wa.me/212673524015"
-            kind="whatsapp"
-            uiLocation="navbar"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t("whatsapp")}
-            className="hidden min-h-11 items-center rounded-md border border-border px-3 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex"
-          >
-            {t("whatsapp")}
-          </TrackedContactLink>
           <ThemeToggle />
           <LanguageSwitcher />
         </div>

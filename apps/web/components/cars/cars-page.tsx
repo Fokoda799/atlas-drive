@@ -165,7 +165,7 @@ export function CarsPage({
   ].join("|");
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 pb-12 pt-6 sm:px-10">
+    <div className="mx-auto max-w-325 px-5 pb-12 pt-6 sm:px-10">
       <header className="pb-5">
         <h1 className="text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-tight tracking-tight text-foreground">
           {t("title")}.
@@ -184,19 +184,22 @@ export function CarsPage({
       </div>
 
       <section aria-label={tHero("carTypeLabel")} className="pb-5">
-        <div className="flex snap-x overflow-x-auto border-s border-t border-border">
+        <div className="grid w-full grid-flow-col auto-cols-[minmax(8rem,1fr)] snap-x snap-mandatory overflow-x-auto overscroll-x-contain border-s border-t border-border">
           <CategoryTile
             label={tFilters("allCategories")}
             selected={!filters.category}
             onClick={() => updateParams({ category: null })}
           />
+
           {filterOptions.categories.map((category) => (
             <CategoryTile
               key={category}
               label={tHero(`carCategories.${category}`)}
               selected={filters.category === category}
               onClick={() =>
-                updateParams({ category: filters.category === category ? null : category })
+                updateParams({
+                  category: filters.category === category ? null : category,
+                })
               }
             />
           ))}
@@ -280,11 +283,13 @@ export function CarsPage({
         )}
       </section>
 
-      <CarsPagination
-        currentPage={meta.page}
-        totalPages={meta.totalPages}
-        onChange={(page) => updateParams({ page: page > 1 ? page.toString() : null })}
-      />
+      {meta.total > meta.limit && meta.totalPages > 1 && (
+        <CarsPagination
+          currentPage={meta.page}
+          totalPages={meta.totalPages}
+          onChange={(page) => updateParams({ page: page > 1 ? page.toString() : null })}
+        />
+      )}
 
       <section className="max-w-[62ch] pt-14 sm:pt-20">
         <h2 className="mb-4 text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl">

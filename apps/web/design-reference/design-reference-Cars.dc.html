@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Kelvo Cars, nos voitures</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.page{font-family:'Readex Pro',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100%}
+.page *{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:-0.02em}
+.brand img{width:40px;height:auto;display:block}
+.brand b{font-weight:600}.brand span{font-weight:300}
+.tools{display:flex;align-items:center;gap:6px}
+.lang{color:var(--muted);text-decoration:none;font-size:15px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}
+.lang:hover{color:var(--ink)}
+.lang.on{color:var(--ink);font-weight:600}
+.iconbtn{width:44px;height:44px;border-radius:6px;border:1.5px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.crumbs{font-size:15px;color:var(--muted);padding:0}
+.crumbs a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs span{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font:inherit;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer;border:1.5px solid transparent;gap:8px}
+.btn.primary{background:var(--accent);color:var(--onaccent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn[disabled]{background:transparent;color:var(--muted);border-color:var(--line);cursor:not-allowed}
+.btn:focus-visible,.stop:focus-visible,.iconbtn:focus-visible,.lang:focus-visible,.tile:focus-visible,.seg button:focus-visible,.chip:focus-visible,.link:focus-visible,.fbtn:focus-visible,.pg:focus-visible,select:focus-visible,input:focus-visible,.cell a:focus-visible,.crumbs a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1{margin:0;font-size:clamp(36px,4.6vw,64px);font-weight:600;letter-spacing:-0.04em;line-height:1.04}
+.lead{margin:20px 0 0;font-size:19px;color:var(--muted);max-width:52ch}
+.intro{padding:4px 0 20px}
+.intro h1{font-size:clamp(32px,3.4vw,44px)}
+
+.trip{background:var(--panel);color:var(--panelink);border-radius:16px;padding:0;border:1px solid var(--line)}
+.slim{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 10px 10px 24px;min-height:64px}
+.trip .slim-t{margin:0;font-size:16px;font-weight:400;color:var(--panelmuted);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.slim-t b{color:var(--panelink);font-weight:500;font-size:18px;letter-spacing:-0.01em}
+.slim-b{min-height:44px;padding:0 20px;border-radius:6px;border:1.5px solid var(--panelink);background:transparent;color:var(--panelink);font:inherit;font-size:15px;font-weight:500;cursor:pointer;flex:none}
+.slim-b:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.trip-body{display:none;padding:24px 32px 26px;border-top:1px solid #1D2838}
+.trip.open .trip-body{display:block}
+.trip-top{display:flex;justify-content:flex-start;align-items:flex-start;gap:32px;flex-wrap:wrap}
+.trip h2{margin:0;font-size:17px;font-weight:500;color:var(--panelmuted)}
+.trip-sum{margin:4px 0 0;font-size:22px;font-weight:500;letter-spacing:-0.02em;max-width:34ch}
+.trip-fields{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.tf{display:flex;flex-direction:column;gap:6px}
+.tf label{font-size:14px;color:var(--panelmuted)}
+.tf input{height:48px;width:168px;border:1.5px solid #2E3B4F;background:transparent;color:var(--panelink);border-radius:6px;padding:0 14px;font:inherit;font-size:16px}
+.dseg{display:flex;border:1.5px solid #2E3B4F;border-radius:6px;overflow:hidden;height:48px}
+.dseg button{background:transparent;color:var(--panelink);border:0;font:inherit;font-size:16px;padding:0 16px;cursor:pointer;min-width:112px}
+.dseg button[aria-pressed="true"]{background:var(--accent);color:var(--onaccent);font-weight:500}
+.dseg button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.hroute{position:relative;margin-top:28px}
+.hrail{position:absolute;left:calc(100% / 12);right:calc(100% / 12);top:16px;height:4px;background:repeating-linear-gradient(to right,var(--accent) 0 12px,transparent 12px 24px);transform-origin:left;animation:drawx 1.2s cubic-bezier(.6,.1,.2,1) both}
+.hmarker{position:absolute;top:0;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:flex;align-items:center;justify-content:center;transition:left .55s cubic-bezier(.6,.1,.2,1);z-index:2}
+.hstops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:46px 4px 6px;background:transparent;border:0;color:inherit;font:inherit;font-size:17px;cursor:pointer;letter-spacing:-0.01em;min-height:44px}
+.stop i{position:absolute;left:50%;top:12px;margin-left:-6px;width:12px;height:12px;border-radius:50%;border:2px solid var(--panelmuted);background:var(--panel)}
+.stop em{font-style:normal;font-size:13px;color:var(--panelmuted);min-height:20px}
+.mselect{display:none}
+.trip-note{margin:18px 0 0;font-size:14px;color:var(--panelmuted)}
+@keyframes drawx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.hrail{animation:none}.hmarker{transition:none}.art svg{transition:none!important}}
+
+.filters{padding:20px 0 0}
+.tiles{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tile{flex:1 1 120px;display:flex;flex-direction:row;align-items:baseline;gap:8px;padding:14px 16px 12px;background:transparent;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:17px;font-weight:500;letter-spacing:-0.01em;cursor:pointer;text-align:left;min-height:52px;position:relative}
+.tile small{font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
+.tile:hover{background:var(--surface)}
+.tile[aria-pressed="true"]{background:var(--surface)}
+.tile[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:repeating-linear-gradient(to right,var(--accent) 0 12px,transparent 12px 20px)}
+.fx{display:none;grid-template-columns:1fr 1fr 1.3fr 1.4fr;gap:24px 40px;padding:24px 0 12px;border-top:1px solid var(--line)}
+.fx.open{display:grid}
+.fg{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fg>label,.fg>span.lbl{font-size:14px;color:var(--muted)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{flex:1 1 0;min-height:44px;background:transparent;border:0;border-right:1px solid var(--line);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;padding:0 8px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:500}
+.seg button:focus-visible{outline-offset:-3px}
+.range{display:flex;flex-direction:column;gap:6px}
+.range input[type=range]{width:100%;accent-color:var(--accent);height:44px;margin:0}
+.range output{font-size:17px;font-weight:500}
+.fbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}
+.count{font-size:19px;font-weight:500;letter-spacing:-0.01em}
+.sortbox{display:flex;align-items:center;gap:10px}
+.sortbox label{font-size:15px;color:var(--muted)}
+.sortbox select{height:48px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:0 12px;font:inherit;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 0 16px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.link{background:transparent;border:0;color:var(--ink);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 8px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.cell{position:relative;display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.cell:hover{background:var(--surface)}
+.art{position:relative;height:176px;display:flex;align-items:flex-end;padding:0 0 0 28px;color:var(--ink);overflow:hidden}
+.art svg{width:236px;height:auto;display:block;transition:transform .6s cubic-bezier(.6,.1,.2,1)}
+.cell:hover .art svg,.cell:focus-within .art svg{transform:translateX(18px)}
+.road{position:absolute;left:0;right:0;bottom:6px;height:4px;background-image:repeating-linear-gradient(to right,var(--accent) 0 14px,transparent 14px 26px);background-size:26px 4px;background-attachment:fixed}
+.cat{position:absolute;top:20px;left:28px;font-size:15px;color:var(--muted)}
+.dots{position:absolute;top:18px;right:24px;display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+.dots.no{color:var(--muted)}
+.body{display:flex;flex-direction:column;gap:14px;padding:22px 28px 28px;flex:1 1 auto}
+.body h3{margin:0;font-size:24px;font-weight:600;letter-spacing:-0.025em;line-height:1.15}
+.body h3 span{font-weight:300}
+.specs{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs li{display:flex;align-items:center;gap:7px;padding:10px 14px 10px 0;margin-right:14px;font-size:15px;color:var(--ink)}
+.specs li+li{border-left:1px solid var(--line);padding-left:14px}
+.specs svg{color:var(--muted);flex:none}
+.feat{margin:0;font-size:15px;color:var(--muted);max-width:40ch}
+.buy{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.price{font-size:32px;font-weight:500;letter-spacing:-0.03em;line-height:1}
+.price small{display:block;margin-top:6px;font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0;line-height:1.35}
+.help{background:var(--panel);color:var(--panelink);justify-content:space-between;padding:32px 28px 28px;gap:24px}
+.help:hover{background:var(--panel)}
+.help h3{margin:0;font-size:26px;font-weight:600;letter-spacing:-0.03em;line-height:1.12;max-width:15ch}
+.help p{margin:12px 0 0;color:var(--panelmuted);font-size:16px;max-width:30ch}
+.help .btn.ghost{color:var(--panelink);border-color:var(--panelink)}
+.empty{border:1.5px dashed var(--line);padding:56px 28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.empty h3{margin:0;font-size:28px;font-weight:600;letter-spacing:-0.03em}
+.empty p{margin:0;color:var(--muted);max-width:50ch;font-size:17px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0 0;flex-wrap:wrap}
+.pager span{color:var(--muted);font-size:16px}
+.pg{min-height:48px;padding:0 20px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.pg[disabled]{border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.sec{padding:88px 0 0}
+.seo{padding:72px 0 0;max-width:62ch}
+.seo h2{margin:0 0 16px;font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:-0.03em;line-height:1.1}
+.seo p{margin:0 0 14px;color:var(--muted);font-size:17px}
+.cta{background:var(--panel);color:var(--panelink);border-top:1px solid var(--line);margin-top:96px}
+.cta .wrap{display:flex;gap:40px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:72px;padding-bottom:72px}
+.cta h2{margin:0;font-size:clamp(30px,4vw,56px);font-weight:600;letter-spacing:-0.04em;line-height:1.05;max-width:14ch}
+.cta .btn.ghost{color:var(--panelink);border-color:var(--panelink)}
+.foot{padding:64px 0 40px;color:var(--muted);font-size:15px}
+.fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.fcols h4{margin:0 0 14px 0;font-size:15px;font-weight:600;color:var(--ink)}
+.fcols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.fcols a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+.fcols a:hover{color:var(--ink);text-decoration:underline}
+.fcols a:focus-visible,.soc a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.foot p{margin:12px 0 0 0;max-width:36ch}
+.soc{display:flex;gap:8px;margin-top:20px}
+.soc a{width:44px;height:44px;border-radius:6px;border:1.5px solid var(--line);color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.fbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+@media (max-width:1000px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fx{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+.wrap{padding:0 20px}
+.crumbs{display:none}
+.intro{padding:12px 0 16px}
+.slim{padding:8px 8px 8px 16px}
+.trip-body{padding:16px 16px 20px}
+.hroute{display:none}
+.mselect{display:flex;flex-direction:column;gap:6px;margin-top:20px}
+.mselect label{font-size:14px;color:var(--panelmuted)}
+.mselect select{height:52px;border:1.5px solid #2E3B4F;background:transparent;color:var(--panelink);border-radius:6px;padding:0 14px;font:inherit;font-size:16px}
+.mselect select option{color:#0B1220}
+.trip-fields{width:100%;margin-top:4px}
+.tf{flex:1 1 140px}
+.tf input{width:100%}
+.dseg{width:100%}
+.dseg button{flex:1 1 0;min-width:0}
+.filters{padding-top:16px}
+.fx{grid-template-columns:1fr;padding:20px 0 4px}
+.tiles{flex-wrap:nowrap;overflow-x:auto;border-right:1px solid var(--line)}
+.tile{flex:0 0 150px}
+.bar2{padding:16px 0}
+.grid{grid-template-columns:1fr}
+.art{height:168px;padding-left:20px}
+.cat{left:20px}
+.dots{right:20px}
+.body{padding:20px 20px 24px}
+.help{padding:28px 20px 24px}
+.sec{padding-top:56px}
+.cta{margin-top:64px}
+.cta .wrap{padding-top:56px;padding-bottom:56px}
+.fcols{grid-template-columns:1fr 1fr;gap:32px}
+.fcols .fbrand{grid-column:1 / -1}
+}
+</style>
+</helmet>
+<div class="page" style="--paper:{{c.paper}};--surface:{{c.surface}};--ink:{{c.ink}};--muted:{{c.muted}};--line:{{c.line}};--panel:{{c.panel}};--panelink:{{c.panelink}};--panelmuted:{{c.panelmuted}};--accent:#F28C28;--onaccent:#0B1220">
+
+<header class="wrap">
+<div class="bar">
+<div class="brand"><img src="{{logoSrc}}" alt="" width="40"><div><b>Kelvo</b><span>Cars</span></div></div>
+<div class="tools">
+<a class="lang on" href="#" aria-current="true">FR</a>
+<a class="lang" href="#">EN</a>
+<a class="lang" href="#">AR</a>
+<button class="iconbtn" type="button" aria-label="Changer de thème" onClick="{{toggleTheme}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg>
+</button>
+</div>
+</div>
+</header>
+
+<main>
+<div class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="#">Accueil</a> / <span aria-current="page">Nos voitures</span></nav>
+
+<section class="intro">
+<h1>Nos voitures.</h1>
+</section>
+
+<section class="trip {{tripClass}}" aria-labelledby="trip-title">
+<div class="slim">
+<h2 id="trip-title" class="slim-t">Livraison<b>{{summary}}</b></h2>
+<button class="slim-b" type="button" aria-expanded="{{tripOpenAria}}" onClick="{{toggleTrip}}">{{tripBtn}}</button>
+</div>
+<div class="trip-body">
+<div class="trip-top">
+<div class="trip-fields">
+<div class="tf">
+<span style="font-size:14px;color:var(--panelmuted)" id="lieu-l">Lieu de livraison</span>
+<div class="dseg" role="group" aria-labelledby="lieu-l">
+<button type="button" aria-pressed="{{airportOn}}" onClick="{{pickAirport}}">Aéroport</button>
+<button type="button" aria-pressed="{{addressOn}}" onClick="{{pickAddress}}">Adresse</button>
+</div>
+</div>
+<div class="tf"><label for="d1">Début</label><input id="d1" type="text" readonly value="12 déc. 2026"></div>
+<div class="tf"><label for="d2">Fin</label><input id="d2" type="text" readonly value="15 déc. 2026"></div>
+</div>
+</div>
+
+<div class="mselect">
+<label for="mcity">Ville de livraison</label>
+<select id="mcity" onChange="{{pickCitySelect}}">
+<sc-for list="{{cityOptions}}" as="o" hint-placeholder-count="6">
+<option value="{{o.value}}" selected="{{o.selected}}">{{o.name}}</option>
+</sc-for>
+</select>
+</div>
+
+<div class="hroute">
+<div class="hrail" aria-hidden="true"></div>
+<div class="hmarker" style="left:{{markerLeft}}%" aria-hidden="true">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v-3l2-5h14l2 5v3"></path><path d="M3 15h18"></path><circle cx="7.5" cy="16.5" r="1.5"></circle><circle cx="16.5" cy="16.5" r="1.5"></circle></svg>
+</div>
+<div class="hstops">
+<sc-for list="{{stops}}" as="stop" hint-placeholder-count="6">
+<button class="stop" type="button" aria-pressed="{{stop.selected}}" onClick="{{stop.pick}}" style="font-weight:{{stop.weight}}">
+<i></i>
+<span>{{stop.name}}</span>
+<em>{{stop.hint}}</em>
+</button>
+</sc-for>
+</div>
+</div>
+<p class="trip-note">Livraison payante, tarif selon la zone, annoncé à la confirmation. La ville et les dates sont reprises dans votre demande.</p>
+</div>
+</section>
+
+<section class="filters" aria-label="Filtres">
+<div class="tiles" role="group" aria-label="Type de voiture">
+<sc-for list="{{tiles}}" as="tl" hint-placeholder-count="7">
+<button class="tile" type="button" aria-pressed="{{tl.selected}}" onClick="{{tl.pick}}">{{tl.label}}<small>{{tl.count}}</small></button>
+</sc-for>
+</div>
+
+<div class="bar2">
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+<button class="fbtn" type="button" aria-expanded="{{fxOpenAria}}" onClick="{{toggleFx}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path></svg>
+Filtrer{{filterBadge}}
+</button>
+<p class="count" aria-live="polite" style="margin:0">{{countText}}</p>
+</div>
+<div class="sortbox">
+<label for="sort">Trier par</label>
+<select id="sort" onChange="{{pickSort}}">
+<sc-for list="{{sortOptions}}" as="s" hint-placeholder-count="4">
+<option value="{{s.value}}" selected="{{s.selected}}">{{s.label}}</option>
+</sc-for>
+</select>
+</div>
+</div>
+
+<div class="fx {{fxClass}}">
+<div class="fg"><span class="lbl" id="l-trans">Boîte</span>
+<div class="seg" role="group" aria-labelledby="l-trans">
+<sc-for list="{{transOpts}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.selected}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
+</div></div>
+<div class="fg"><span class="lbl" id="l-seats">Places</span>
+<div class="seg" role="group" aria-labelledby="l-seats">
+<sc-for list="{{seatOpts}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.selected}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
+</div></div>
+<div class="fg"><span class="lbl" id="l-fuel">Carburant</span>
+<div class="seg" role="group" aria-labelledby="l-fuel">
+<sc-for list="{{fuelOpts}}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{o.selected}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
+</div></div>
+<div class="fg range"><label for="budget">Budget par jour</label>
+<input id="budget" type="range" min="300" max="1200" step="50" value="{{maxPrice}}" onChange="{{pickBudget}}">
+<output for="budget">{{budgetText}}</output></div>
+</div>
+
+<sc-if value="{{hasChips}}" hint-placeholder-val="{{ true }}">
+<div class="chips">
+<sc-for list="{{chips}}" as="ch" hint-placeholder-count="2">
+<button class="chip" type="button" onClick="{{ch.remove}}" aria-label="Retirer le filtre {{ch.label}}">{{ch.label}}
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</sc-for>
+<button class="link" type="button" onClick="{{clearAll}}">Tout effacer</button>
+</div>
+</sc-if>
+</section>
+
+<section aria-label="Liste des voitures" style="padding-top:8px">
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="empty">
+<h3>Aucune voiture ne correspond.</h3>
+<p>Élargissez le budget ou changez de catégorie. Vous pouvez aussi nous écrire ce qu'il vous faut : nous répondons tous les jours de 8h à 22h, heure du Maroc.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<button class="btn primary" type="button" onClick="{{clearAll}}">Effacer les filtres</button>
+<a class="btn ghost" href="#">Écrire sur WhatsApp</a>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasCars}}" hint-placeholder-val="{{ true }}">
+<ul class="grid" style="list-style:none;margin:0;padding:0">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+<li style="display:contents">
+<sc-if value="{{it.isHelp}}" hint-placeholder-val="{{ false }}">
+<div class="cell help">
+<div>
+<h3>Vous ne voyez pas la bonne voiture ?</h3>
+<p>Dites-nous la ville, les dates et le nombre de personnes. Une personne vous répond par téléphone ou WhatsApp, de 8h à 22h.</p>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn primary" href="#">Écrire sur WhatsApp</a></div>
+</div>
+</sc-if>
+<sc-if value="{{it.isCar}}" hint-placeholder-val="{{ true }}">
+<article class="cell">
+<div class="art">
+<span class="cat">{{it.catLabel}}</span>
+<span class="dots {{it.dotsClass}}">
+<sc-if value="{{it.avail}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Disponible</sc-if>
+<sc-if value="{{it.unavail}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{it.availText}}</sc-if>
+</span>
+<sc-if value="{{it.isEconomy}}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 320 122" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{{it.name}}, silhouette économique"><path d="M24 88V72Q24 62 36 60L74 54L104 30Q108 26 114 26H196Q204 26 210 32L232 54L284 60Q298 62 298 76V88"></path><path d="M24 88H56M108 88H212M264 88H298"></path><circle cx="82" cy="90" r="19"></circle><circle cx="82" cy="90" r="6"></circle><circle cx="238" cy="90" r="19"></circle><circle cx="238" cy="90" r="6"></circle><path d="M110 34L92 54H150V34Z"></path><path d="M158 34V54H220L200 34Z"></path></svg>
+</sc-if>
+<sc-if value="{{it.isCompact}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 320 122" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{{it.name}}, silhouette compacte"><path d="M16 88V74Q16 64 28 62L80 56L112 34Q116 30 122 30H178Q188 30 194 36L214 54L252 58L292 64Q304 66 304 78V88"></path><path d="M16 88H54M106 88H218M270 88H304"></path><circle cx="80" cy="90" r="19"></circle><circle cx="80" cy="90" r="6"></circle><circle cx="244" cy="90" r="19"></circle><circle cx="244" cy="90" r="6"></circle><path d="M118 38L98 56H150V38Z"></path><path d="M158 38V56H206L188 38Z"></path></svg>
+</sc-if>
+<sc-if value="{{it.isSedan}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 320 122" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{{it.name}}, silhouette berline"><path d="M14 88V76Q14 66 26 64L70 58L110 36Q116 32 124 32H176Q186 32 192 38L212 56H262L294 62Q306 64 306 78V88"></path><path d="M14 88H52M108 88H220M276 88H306"></path><circle cx="80" cy="90" r="19"></circle><circle cx="80" cy="90" r="6"></circle><circle cx="248" cy="90" r="19"></circle><circle cx="248" cy="90" r="6"></circle><path d="M118 40L98 58H148V40Z"></path><path d="M156 40V58H204L186 40Z"></path></svg>
+</sc-if>
+<sc-if value="{{it.isSuv}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 320 122" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{{it.name}}, silhouette SUV"><path d="M18 90V68Q18 58 30 56L66 52L90 24Q94 20 100 20H214Q222 20 228 26L248 52L286 58Q302 60 302 74V90"></path><path d="M18 90H54M110 90H212M268 90H302"></path><circle cx="82" cy="92" r="21"></circle><circle cx="82" cy="92" r="7"></circle><circle cx="240" cy="92" r="21"></circle><circle cx="240" cy="92" r="7"></circle><path d="M98 28L80 52H150V28Z"></path><path d="M158 28V52H232L214 28Z"></path></svg>
+</sc-if>
+<sc-if value="{{it.isFamily}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 320 122" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{{it.name}}, silhouette familiale"><path d="M14 90V62Q14 52 26 50L58 46L84 22Q88 18 94 18H240Q252 18 258 28L278 52L296 58Q308 60 308 74V90"></path><path d="M14 90H50M106 90H218M274 90H308"></path><circle cx="78" cy="92" r="21"></circle><circle cx="78" cy="92" r="7"></circle><circle cx="246" cy="92" r="21"></circle><circle cx="246" cy="92" r="7"></circle><path d="M90 26L76 48H128V26Z"></path><path d="M136 26V48H186V26Z"></path><path d="M194 26V48H252L238 26Z"></path></svg>
+</sc-if>
+<sc-if value="{{it.isLuxury}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 320 122" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{{it.name}}, silhouette luxe"><path d="M12 88V78Q12 68 26 66L84 58L134 34Q142 30 152 30H184Q196 30 204 36L234 58L286 64Q308 68 308 80V88"></path><path d="M12 88H52M108 88H222M278 88H308"></path><circle cx="80" cy="90" r="20"></circle><circle cx="80" cy="90" r="6"></circle><circle cx="248" cy="90" r="20"></circle><circle cx="248" cy="90" r="6"></circle><path d="M138 38L104 58H156V36Z"></path><path d="M164 36V58H226L196 38Z"></path></svg>
+</sc-if>
+<span class="road" aria-hidden="true"></span>
+</div>
+<div class="body">
+<h3>{{it.brand}} <span>{{it.model}}</span></h3>
+<ul class="specs">
+<li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .6 3.5 2.4 3.5 5.5"></path></svg>{{it.seatsText}}</li>
+<li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path></svg>{{it.transText}}</li>
+<li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"></path><path d="M3 21h14M15 10h2.5a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9l-3-3"></path><path d="M8 8h4"></path></svg>{{it.fuelText}}</li>
+<li>{{it.year}}</li>
+</ul>
+<p class="feat">{{it.features}}</p>
+<div class="buy">
+<div class="price">{{it.priceText}} MAD<small>par jour<br>{{it.totalText}}</small></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-if value="{{it.avail}}" hint-placeholder-val="{{ true }}"><a class="btn primary" href="#">Demander cette voiture</a></sc-if>
+<sc-if value="{{it.unavail}}" hint-placeholder-val="{{ false }}"><a class="btn ghost" href="#">Voir les détails</a></sc-if>
+</div>
+</div>
+</div>
+</article>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+
+<div class="pager">
+<button class="pg" type="button" disabled>Précédent</button>
+<span>Page 1 sur 2</span>
+<button class="pg" type="button">Suivant</button>
+</div>
+</sc-if>
+</section>
+
+<section class="seo">
+<h2>Choisir sa voiture.</h2>
+<p>Les prix affichés sont par jour, en espèces à la livraison. Le tarif de livraison dépend de la zone et vous est annoncé avant la confirmation.</p>
+<p>Pour la ville et les trajets courts, une voiture économique suffit. Pour les bagages et les routes de montagne, choisissez un SUV. Pour six ou sept personnes, prenez une familiale.</p>
+<p>Conducteur de 18 ans minimum, permis de plus de 2 ans, contrat signé à la remise.</p>
+</section>
+</div>
+
+<section class="cta">
+<div class="wrap">
+<h2>Dites-nous où et quand.</h2>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn primary" href="#">Envoyer ma demande</a>
+<a class="btn ghost" href="#">Écrire sur WhatsApp</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap">
+<div class="fcols">
+<div class="fbrand">
+<div class="brand" style="color:var(--ink)"><img src="{{logoSrc}}" alt="" width="32"><div><b>Kelvo</b><span>Cars</span></div></div>
+<p>Location de voiture au Maroc, avec livraison de Tanger à Marrakech. Réponse tous les jours de 8h à 22h, heure du Maroc.</p>
+<div class="soc">
+<a href="#" aria-label="Kelvo Cars sur Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"></circle></svg></a>
+<a href="#" aria-label="Kelvo Cars sur Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z"></path></svg></a>
+<a href="#" aria-label="Kelvo Cars sur TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.5 3 2.5 4.5 5 4.5"></path></svg></a>
+<a href="#" aria-label="Kelvo Cars sur YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="4"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg></a>
+<a href="#" aria-label="Écrire à Kelvo Cars sur WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .7c-.8-.4-1.5-1.1-1.9-1.9l.7-1-1-2z"></path></svg></a>
+</div>
+</div>
+<div>
+<h4>Villes</h4>
+<ul>
+<li><a href="#">Casablanca</a></li>
+<li><a href="#">Rabat</a></li>
+<li><a href="#">Marrakech</a></li>
+<li><a href="#">Tanger</a></li>
+<li><a href="#">Berrechid</a></li>
+<li><a href="#">El Jadida</a></li>
+</ul>
+</div>
+<div>
+<h4>Kelvo Cars</h4>
+<ul>
+<li><a href="#">Nos voitures</a></li>
+<li><a href="#">Conditions de location</a></li>
+<li><a href="#">Questions fréquentes</a></li>
+<li><a href="#">À propos</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4>Informations légales</h4>
+<ul>
+<li><a href="#">Conditions d'utilisation</a></li>
+<li><a href="#">Politique de confidentialité</a></li>
+<li><a href="#">Politique d'annulation</a></li>
+<li><a href="#">Mentions légales</a></li>
+</ul>
+</div>
+</div>
+<div class="fbar">
+<span>© 2026 Kelvo Cars</span>
+<span>Français · English · العربية</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { city: 2, delivery: 'airport', cat: 'ALL', trans: 'ALL', seats: 0, fuel: 'ALL', maxPrice: 1200, sort: 'recommended', fxOpen: false, tripOpen: false, theme: null };
+  }
+  renderVals() {
+    const S = this.state;
+    const theme = S.theme || this.props.theme || 'light';
+    const light = { paper: '#EEF0F2', surface: '#FFFFFF', ink: '#0B1220', muted: '#566170', line: '#CDD3DA', panel: '#0B1220', panelink: '#F2F4F6', panelmuted: '#9AA5B3' };
+    const dark = { paper: '#0A0F16', surface: '#121926', ink: '#F2F4F6', muted: '#9AA5B3', line: '#243041', panel: '#05080D', panelink: '#F2F4F6', panelmuted: '#9AA5B3' };
+
+    const names = ['Tanger', 'Rabat', 'Casablanca', 'Berrechid', 'El Jadida', 'Marrakech'];
+    const airports = ['Aéroport Ibn Battouta', 'Aéroport Rabat-Salé', 'Aéroport Mohammed V', '', '', 'Aéroport Ménara'];
+    const days = 3;
+    const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+    const catLabels = { ECONOMY: 'Économique', COMPACT: 'Compacte', SEDAN: 'Berline', SUV: 'SUV', FAMILY: 'Familiale', LUXURY: 'Luxe' };
+    const transLabels = { MANUAL: 'Manuelle', AUTOMATIC: 'Automatique' };
+    const fuelLabels = { PETROL: 'Essence', DIESEL: 'Diesel', HYBRID: 'Hybride' };
+
+    const cars = [
+      { brand: 'Dacia', model: 'Logan', year: 2023, cat: 'ECONOMY', trans: 'MANUAL', fuel: 'DIESEL', seats: 5, price: 350, features: 'Climatisation, Bluetooth, USB', avail: true },
+      { brand: 'Renault', model: 'Clio 5', year: 2023, cat: 'ECONOMY', trans: 'MANUAL', fuel: 'PETROL', seats: 5, price: 380, features: 'Climatisation, Bluetooth, Apple CarPlay', avail: true },
+      { brand: 'Peugeot', model: '208', year: 2022, cat: 'COMPACT', trans: 'MANUAL', fuel: 'DIESEL', seats: 5, price: 420, features: 'Climatisation, Caméra de recul, GPS', avail: true },
+      { brand: 'Hyundai', model: 'Accent', year: 2023, cat: 'SEDAN', trans: 'AUTOMATIC', fuel: 'PETROL', seats: 5, price: 480, features: 'Climatisation, Régulateur, Bluetooth', avail: true },
+      { brand: 'Dacia', model: 'Duster', year: 2023, cat: 'SUV', trans: 'MANUAL', fuel: 'DIESEL', seats: 5, price: 550, features: 'Climatisation, Capteurs de stationnement, GPS', avail: true },
+      { brand: 'Kia', model: 'Sportage', year: 2022, cat: 'SUV', trans: 'AUTOMATIC', fuel: 'DIESEL', seats: 5, price: 700, features: 'Climatisation automatique, Caméra de recul, Android Auto', avail: true },
+      { brand: 'Hyundai', model: 'Tucson', year: 2023, cat: 'SUV', trans: 'AUTOMATIC', fuel: 'HYBRID', seats: 5, price: 780, features: 'Climatisation automatique, Régulateur, Apple CarPlay', avail: false, from: '18 déc.' },
+      { brand: 'Volkswagen', model: 'Golf 8', year: 2023, cat: 'COMPACT', trans: 'AUTOMATIC', fuel: 'PETROL', seats: 5, price: 520, features: 'Climatisation, Bluetooth, Start & Stop', avail: true },
+      { brand: 'Dacia', model: 'Lodgy', year: 2021, cat: 'FAMILY', trans: 'MANUAL', fuel: 'DIESEL', seats: 7, price: 600, features: 'Climatisation, Bluetooth, 7 places', avail: true },
+      { brand: 'Peugeot', model: '5008', year: 2022, cat: 'FAMILY', trans: 'AUTOMATIC', fuel: 'DIESEL', seats: 7, price: 850, features: 'Climatisation automatique, Caméra de recul, GPS', avail: true },
+      { brand: 'Mercedes', model: 'Classe C', year: 2022, cat: 'LUXURY', trans: 'AUTOMATIC', fuel: 'DIESEL', seats: 5, price: 1100, features: 'Climatisation automatique, Ouverture sans clé, GPS', avail: true }
+    ];
+
+    const passes = (c, skip) => (skip === 'cat' || S.cat === 'ALL' || c.cat === S.cat)
+      && (S.trans === 'ALL' || c.trans === S.trans)
+      && (S.seats === 0 || c.seats >= S.seats)
+      && (S.fuel === 'ALL' || c.fuel === S.fuel)
+      && c.price <= S.maxPrice;
+
+    let list = cars.filter((c) => passes(c));
+    if (S.sort === 'priceLow') list = list.slice().sort((a, b) => a.price - b.price);
+    if (S.sort === 'priceHigh') list = list.slice().sort((a, b) => b.price - a.price);
+    if (S.sort === 'newest') list = list.slice().sort((a, b) => b.year - a.year);
+
+    const items = list.map((c) => ({
+      isCar: true, isHelp: false,
+      brand: c.brand, model: c.model, name: c.brand + ' ' + c.model, year: String(c.year),
+      catLabel: catLabels[c.cat],
+      isEconomy: c.cat === 'ECONOMY', isCompact: c.cat === 'COMPACT', isSedan: c.cat === 'SEDAN',
+      isSuv: c.cat === 'SUV', isFamily: c.cat === 'FAMILY', isLuxury: c.cat === 'LUXURY',
+      seatsText: c.seats + ' places', transText: transLabels[c.trans], fuelText: fuelLabels[c.fuel],
+      features: c.features,
+      priceText: fmt(c.price),
+      totalText: c.avail ? fmt(c.price * days) + ' MAD pour ' + days + ' jours, livraison en plus' : 'Prix par jour, hors livraison',
+      avail: c.avail, unavail: !c.avail, availText: 'Disponible dès le ' + (c.from || ''),
+      dotsClass: c.avail ? '' : 'no'
+    }));
+    if (items.length >= 5) items.splice(5, 0, { isHelp: true, isCar: false });
+    else if (items.length > 0) items.push({ isHelp: true, isCar: false });
+
+    const n = list.length;
+    const countText = n === 0 ? 'Aucune voiture disponible' : (n === 1 ? '1 voiture disponible' : n + ' voitures disponibles');
+
+    const order = ['ECONOMY', 'COMPACT', 'SEDAN', 'SUV', 'FAMILY', 'LUXURY'];
+    const tiles = [{ label: 'Toutes', count: '(' + cars.filter((c) => passes(c, 'cat')).length + ')', selected: S.cat === 'ALL', pick: () => this.setState({ cat: 'ALL' }) }]
+      .concat(order.map((k) => {
+        const cnt = cars.filter((c) => c.cat === k && passes(c, 'cat')).length;
+        return { label: catLabels[k], count: '(' + cnt + ')', selected: S.cat === k, pick: () => this.setState({ cat: k }) };
+      }));
+
+    const mk = (arr, key, current) => arr.map((o) => ({ label: o[1], selected: current === o[0], pick: () => this.setState({ [key]: o[0] }) }));
+    const transOpts = mk([['ALL', 'Toutes'], ['AUTOMATIC', 'Auto'], ['MANUAL', 'Manuelle']], 'trans', S.trans);
+    const seatOpts = mk([[0, 'Toutes'], [5, '5 et +'], [7, '7 et +']], 'seats', S.seats);
+    const fuelOpts = mk([['ALL', 'Tous'], ['PETROL', 'Essence'], ['DIESEL', 'Diesel'], ['HYBRID', 'Hybride']], 'fuel', S.fuel);
+
+    const chips = [];
+    if (S.cat !== 'ALL') chips.push({ label: catLabels[S.cat], remove: () => this.setState({ cat: 'ALL' }) });
+    if (S.trans !== 'ALL') chips.push({ label: transLabels[S.trans], remove: () => this.setState({ trans: 'ALL' }) });
+    if (S.seats !== 0) chips.push({ label: S.seats + ' places et plus', remove: () => this.setState({ seats: 0 }) });
+    if (S.fuel !== 'ALL') chips.push({ label: fuelLabels[S.fuel], remove: () => this.setState({ fuel: 'ALL' }) });
+    if (S.maxPrice < 1200) chips.push({ label: "Jusqu'à " + fmt(S.maxPrice) + ' MAD', remove: () => this.setState({ maxPrice: 1200 }) });
+
+    const sortDefs = [['recommended', 'Recommandées'], ['priceLow', 'Prix : du plus bas au plus haut'], ['priceHigh', 'Prix : du plus haut au plus bas'], ['newest', 'Plus récentes']];
+    const where = S.delivery === 'airport' && airports[S.city] ? airports[S.city] + ', ' + names[S.city] : (S.delivery === 'airport' ? 'Pas d\'aéroport à ' + names[S.city] + ', livraison à l\'adresse' : 'Adresse à ' + names[S.city]);
+    const clearAll = () => this.setState({ cat: 'ALL', trans: 'ALL', seats: 0, fuel: 'ALL', maxPrice: 1200 });
+
+    return {
+      c: theme === 'dark' ? dark : light,
+      logoSrc: theme === 'dark' ? '/_blob/152f03f6ff5b742796e2af17b888b292' : '/_blob/9abaf60b2ab504f47630c27f9e2ba0ad',
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      summary: names[S.city] + ', ' + (S.delivery === 'airport' ? 'aéroport' : 'adresse') + ', 12 au 15 déc.',
+      tripClass: S.tripOpen ? 'open' : '', tripOpenAria: S.tripOpen, tripBtn: S.tripOpen ? 'Fermer' : 'Modifier', toggleTrip: () => this.setState({ tripOpen: !S.tripOpen }),
+      airportOn: S.delivery === 'airport', addressOn: S.delivery === 'address',
+      pickAirport: () => this.setState({ delivery: 'airport' }),
+      pickAddress: () => this.setState({ delivery: 'address' }),
+      markerLeft: ((S.city * 2 + 1) / 12) * 100,
+      stops: names.map((name, i) => ({ name, selected: i === S.city, weight: i === S.city ? 600 : 400, hint: airports[i], pick: () => this.setState({ city: i }) })),
+      cityOptions: names.map((name, i) => ({ name, value: String(i), selected: i === S.city })),
+      pickCitySelect: (e) => this.setState({ city: Number(e.target.value) }),
+      tiles, transOpts, seatOpts, fuelOpts,
+      maxPrice: S.maxPrice, budgetText: S.maxPrice >= 1200 ? 'Tous les prix' : "Jusqu'à " + fmt(S.maxPrice) + ' MAD',
+      pickBudget: (e) => this.setState({ maxPrice: Number(e.target.value) }),
+      sortOptions: sortDefs.map((d) => ({ value: d[0], label: d[1], selected: S.sort === d[0] })),
+      pickSort: (e) => this.setState({ sort: e.target.value }),
+      countText,
+      chips, hasChips: chips.length > 0, clearAll,
+      fxClass: S.fxOpen ? 'open' : '', fxOpenAria: S.fxOpen, toggleFx: () => this.setState({ fxOpen: !S.fxOpen }),
+      filterBadge: chips.length ? ' (' + chips.length + ')' : '',
+      items, hasCars: n > 0, isEmpty: n === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

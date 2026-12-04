@@ -201,13 +201,8 @@ export class CarsService {
     */
     const carGroups = Array.from(groups.values());
 
-    /*
-    * Build pages in a round-robin fashion.
-    *
-    * This guarantees that a page never contains the same
-    * brand + model twice, as long as there are enough
-    * unique models to fill the page.
-    */
+    // Distribute model variants round-robin, repeating a model only when
+    // there are not enough distinct models to fill the page.
     const pages: (typeof cars[number])[][] = [];
 
     const indexes = new Array(carGroups.length).fill(0);
@@ -216,49 +211,38 @@ export class CarsService {
 
     while (true) {
       const pageCars: (typeof cars[number])[] = [];
-      const usedGroups = new Set<number>();
+      let pageStart = groupPointer;
 
-      let checkedGroups = 0;
+      while (pageCars.length < limit) {
+        let addedInPass = false;
+        let lastGroup = pageStart;
 
-      while (
-        pageCars.length < limit &&
-        checkedGroups < carGroups.length
-      ) {
-        const groupIndex =
-          (groupPointer + checkedGroups) % carGroups.length;
+        for (
+          let offset = 0;
+          offset < carGroups.length && pageCars.length < limit;
+          offset++
+        ) {
+          const groupIndex = (pageStart + offset) % carGroups.length;
+          const group = carGroups[groupIndex];
+          const variantIndex = indexes[groupIndex];
 
-        const group = carGroups[groupIndex];
-        const variantIndex = indexes[groupIndex];
-
-        if (variantIndex < group.length) {
-          pageCars.push(group[variantIndex]);
-          usedGroups.add(groupIndex);
+          if (variantIndex < group.length) {
+            pageCars.push(group[variantIndex]);
+            indexes[groupIndex]++;
+            addedInPass = true;
+            lastGroup = groupIndex;
+          }
         }
 
-        checkedGroups++;
-      }
-
-      if (pageCars.length === 0) {
-        break;
-      }
-
-      /*
-      * Move each used group to its next variant.
-      */
-      for (const groupIndex of usedGroups) {
-        indexes[groupIndex]++;
-      }
-
-      /*
-      * Start the next page from the group after the last
-      * group used on this page.
-      */
-      if (usedGroups.size > 0) {
-        const lastGroup = Math.max(...usedGroups);
+        if (!addedInPass) {
+          break;
+        }
 
         groupPointer = (lastGroup + 1) % carGroups.length;
+        pageStart = groupPointer;
       }
 
+      if (pageCars.length === 0) break;
       pages.push(pageCars);
     }
 
