@@ -142,12 +142,12 @@ export function CarCard({
 
         <div
           dir="ltr"
-          className="absolute inset-x-0 bottom-1 z-10 h-24 sm:h-[104px]"
+          className="absolute inset-x-0 bottom-1 z-10 h-24 sm:h-[150px]"
         >
           <div
             className={`cars-card-car relative h-full ${
               cutoutImage
-                ? "w-[calc(100%-90px)] max-w-[260px]"
+                ? "w-[calc(100%-90px)] max-w-[450px]"
                 : "w-full max-w-[250px]"
             }`}
           >
@@ -158,8 +158,8 @@ export function CarCard({
                 fill
                 priority={priority}
                 quality={80}
-                sizes="260px"
-                className="object-contain object-left-bottom"
+                sizes="450px"
+                className="object-contain object-bottom-left"
               />
             ) : (
               <div aria-hidden="true">
