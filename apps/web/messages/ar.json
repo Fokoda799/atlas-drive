@@ -250,39 +250,128 @@
     }
   },
   "carDetails": {
-    "meta": {
-      "description": "استأجر {brand} {model} ابتداءً من {price} درهم مغربي/يوم. {transmission}، {fuelType}، {seats} مقعدًا."
-    },
-    "specsHeading": "المواصفات",
-    "specs": { "ac": "تكييف الهواء", "acYes": "نعم", "acNo": "لا", "year": "سنة الصنع" },
-    "gallery": {
-      "noImages": "لا توجد صور متاحة",
-      "previous": "الصورة السابقة",
-      "next": "الصورة التالية",
-      "viewImage": "عرض الصورة {index}",
-      "imageAlt": "{alt} — صورة {index}"
-    },
     "availability": { "available": "متاحة", "unavailable": "غير متاحة حاليًا" },
-    "reservationCard": {
-      "day": "يوم",
-      "days": "{count, plural, zero {بدون أيام} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
-      "total": "المجموع التقديري",
-      "reserveCta": "احجز هذه السيارة",
-      "trustSecure": "طلب حجز آمن",
-      "trustFlexiblePickup": "مواقع استلام مرنة",
-      "trustSupport": "دعم محلي للعملاء"
-    },
-    "related": { "heading": "قد يعجبك أيضًا" },
-    "breadcrumb": { "home": "الرئيسية", "cars": "السيارات" },
     "notFound": {
       "title": "السيارة غير موجودة",
       "description": "هذه السيارة غير موجودة أو ربما تمت إزالتها.",
       "backToCars": "العودة إلى السيارات"
+    }
+  },
+  "carDetailV2": {
+    "meta": {
+      "title": "كراء {brand} {model} {year} مع التوصيل | Kelvo Cars",
+      "description": "كراء {brand} {model} ابتداءً من {price} درهم لليوم: {transmission}، {fuel}، {seats} مقاعد. التوصيل في طنجة والرباط والدار البيضاء وبرشيد والجديدة ومراكش."
     },
-    "loadError": {
-      "title": "تعذر تحميل هذه السيارة",
-      "description": "حدث خطأ أثناء التحميل. يرجى المحاولة مرة أخرى.",
-      "retry": "إعادة المحاولة"
+    "breadcrumb": {
+      "label": "مسار التنقل",
+      "home": "الرئيسية",
+      "cars": "سياراتنا"
+    },
+    "category": "كراء السيارات",
+    "loading": "جارٍ تحميل تفاصيل السيارة",
+    "heading": "كراء {brand} {model} {year}",
+    "deliveryLine": "التوصيل إلى المطار أو إلى عنوان تختاره، من طنجة إلى مراكش.",
+    "gallery": {
+      "ariaLabel": "صور السيارة",
+      "realPhotos": "صور السيارة الحقيقية.",
+      "cutout": "صورة توضيحية لسيارة مماثلة",
+      "askPhotos": "هل تريد رؤية السيارة الحقيقية قبل الحجز؟",
+      "askPhotosLink": "اطلب الصور عبر واتساب",
+      "noImages": "لا توجد صورة متاحة",
+      "previous": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "viewImage": "عرض الصورة {index}",
+      "imageAlt": "{alt} — صورة {index}",
+      "zoom": "تكبير الصورة {index}",
+      "close": "إغلاق الصورة"
+    },
+    "reservation": {
+      "heading": "اطلب هذه السيارة",
+      "perDay": "لليوم",
+      "delivery": "التوصيل",
+      "airport": "المطار",
+      "address": "العنوان",
+      "city": "المدينة",
+      "totalLine": "{days} أيام × {price} درهم",
+      "deliveryNote": "التوصيل غير مشمول. يختلف السعر حسب المنطقة ونخبرك به عند تأكيد الطلب.",
+      "request": "اطلب هذه السيارة",
+      "unavailable": "غير متاحة في هذه التواريخ",
+      "whatsapp": "راسلنا عبر واتساب",
+      "notice": "لا يوجد أداء عبر الإنترنت. يتم الأداء نقدًا عند تسليم السيارة. نجيب كل يوم من الثامنة صباحًا إلى العاشرة مساءً بتوقيت المغرب.",
+      "mobileButton": "اطلب",
+      "mobilePerDay": "لليوم، والتوصيل غير مشمول"
+    },
+    "specs": {
+      "heading": "المواصفات",
+      "seats": "المقاعد",
+      "transmission": "ناقل الحركة",
+      "fuel": "الوقود",
+      "doors": "الأبواب",
+      "year": "السنة"
+    },
+    "description": {
+      "heading": "كراء {brand} {model} مع التوصيل",
+      "variant1": "{brand} {model} سيارة من فئة {category} وتتسع لـ {seats} مقاعد. فيها ناقل حركة {transmission} وتعمل بوقود {fuel}.",
+      "variant2": "تندرج {brand} {model} ضمن فئة {category}، وتتسع لـ {seats} مقاعد، مع ناقل حركة {transmission} ووقود {fuel}.",
+      "variant3": "{brand} {model} من فئة {category}. تتسع لـ {seats} مقاعد، وناقل حركتها {transmission}، وتعمل بوقود {fuel}.",
+      "year": "سنة الصنع: {year}.",
+      "features": "التجهيزات المسجلة: {features}.",
+      "coverage": "التوصيل متاح في طنجة والرباط والدار البيضاء وبرشيد والجديدة ومراكش، إلى المطار أو إلى عنوان. يختلف السعر حسب المنطقة."
+    },
+    "equipment": {
+      "heading": "التجهيزات",
+      "none": "لا توجد تجهيزات إضافية مسجلة."
+    },
+    "features": {
+      "AIR_CONDITIONING": "تكييف الهواء",
+      "BACKUP_CAMERA": "كاميرا خلفية",
+      "CRUISE_CONTROL": "مثبت السرعة",
+      "BLUETOOTH": "بلوتوث",
+      "START_STOP": "نظام التشغيل والتوقف",
+      "GPS": "نظام تحديد المواقع",
+      "PARKING_SENSORS": "حساسات الركن",
+      "USB": "منفذ USB",
+      "APPLE_CARPLAY": "Apple CarPlay",
+      "ANDROID_AUTO": "Android Auto",
+      "CHILD_SEAT": "مقعد للأطفال",
+      "KEYLESS_ENTRY": "دخول دون مفتاح",
+      "AUTOMATIC_CLIMATE_CONTROL": "تكييف أوتوماتيكي"
+    },
+    "route": {
+      "heading": "نصل إليك أينما كنت",
+      "description": "اختر المطار أو عنوانك. يختلف سعر التوصيل حسب المنطقة، ونخبرك به قبل تأكيد الطلب.",
+      "airport": "المطار",
+      "address": "إلى العنوان"
+    },
+    "before": {
+      "heading": "قبل الحجز",
+      "driver": "السائق",
+      "driverFact": "18 سنة على الأقل، ورخصة سياقة مضى عليها أكثر من سنتين.",
+      "payment": "الأداء",
+      "paymentFact": "يتم أداء الكراء ومبلغ الضمان نقدًا.",
+      "contract": "العقد",
+      "contractFact": "يوقَّع عند تسليم السيارة.",
+      "insurance": "التأمين",
+      "insuranceFact": "تأمين شامل. يتحمل المكتري الجزء غير المشمول بالتغطية."
+    },
+    "faq": {
+      "heading": "أسئلة حول {brand} {model}",
+      "deliveryQuestion": "أين يمكن توصيل هذه السيارة؟",
+      "deliveryAnswer": "إلى المطار أو إلى عنوان في طنجة والرباط والدار البيضاء وبرشيد والجديدة ومراكش. التوصيل مؤدى عنه ويختلف سعره حسب المنطقة.",
+      "paymentQuestion": "كيف يتم الأداء؟",
+      "paymentAnswer": "لا يوجد أداء عبر الإنترنت. يتم الأداء نقدًا عند تسليم السيارة.",
+      "driverQuestion": "ما شروط القيادة؟",
+      "driverAnswer": "يجب ألا يقل عمر السائق عن 18 سنة وأن تكون لديه رخصة سياقة مضى عليها أكثر من سنتين. يوقَّع العقد عند التسليم.",
+      "photosQuestion": "هل يمكنني رؤية السيارة قبل الحجز؟",
+      "photosAnswer": "نعم، راسلنا عبر واتساب لطلب صور السيارة. نجيب كل يوم من الثامنة صباحًا إلى العاشرة مساءً بتوقيت المغرب."
+    },
+    "related": {
+      "heading": "سيارات أخرى للكراء"
+    },
+    "closing": {
+      "heading": "أخبرنا أين ومتى.",
+      "request": "أرسل طلبي",
+      "whatsapp": "راسلنا عبر واتساب"
     }
   },
   "reservation": {

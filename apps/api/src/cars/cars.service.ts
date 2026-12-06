@@ -25,6 +25,7 @@ import { UpdateCarImageDto } from './dto/update-car-image.dto';
 import { CarSort, GetCarsDto } from './dto/get-cars.dto';
 import { AdminCarDto } from './dto/admin-car.dto';
 import { BulkCreateCarsDto } from './dto/bulk-create-cars.dto';
+import { createCarSlug } from './car-slug';
 
 @Injectable()
 export class CarsService {
@@ -114,9 +115,13 @@ export class CarsService {
 
           select: {
             id: true,
+            slug: true,
             brand: true,
             model: true,
             year: true,
+            descriptionFr: true,
+            descriptionEn: true,
+            descriptionAr: true,
             basePricePerDay: true,
             markupRate: true,
             category: true,
@@ -324,14 +329,34 @@ export class CarsService {
   // $transaction with an array of Prisma operations runs them all in a
   // single DB transaction — if one insert fails (e.g. a race-condition
   // duplicate), everything rolls back instead of leaving a half-created batch.
+  const reservedSlugs = new Set<string>();
+  const variantsWithSlugs: {
+    variant: BulkCreateCarsDto['variants'][number];
+    slug: string;
+  }[] = [];
+  for (const variant of dto.variants) {
+    variantsWithSlugs.push({
+      variant,
+      slug: await this.generateUniqueSlug(
+        dto.brand,
+        dto.model,
+        dto.year,
+        reservedSlugs,
+      ),
+    });
+  }
   const cars = await this.prisma.$transaction(
-    dto.variants.map((variant) =>
+    variantsWithSlugs.map(({ variant, slug }) =>
       this.prisma.car.create({
         data: {
+          slug,
           registrationNumber: variant.registrationNumber,
           brand: dto.brand,
           model: dto.model,
           year: dto.year,
+          descriptionFr: dto.descriptionFr,
+          descriptionEn: dto.descriptionEn,
+          descriptionAr: dto.descriptionAr,
           basePricePerDay: dto.basePricePerDay,
           markupRate: dto.markupRate,
           category: variant.category ?? dto.category,
@@ -349,11 +374,21 @@ export class CarsService {
   return cars.map((car) => this.toPublicCar(car));
 }
 
+  async create(dto: CreateCarDto) {
+    const slug = await this.generateUniqueSlug(dto.brand, dto.model, dto.year);
+    const car = await this.prisma.car.create({
+      data: { ...dto, slug },
+    });
+    return this.toPublicCar(car);
+  }
+
   async findOne(id: string, role: 'admin' | 'user' = 'user') {
     const car = await this.prisma.withRetry(
       () =>
-        this.prisma.car.findUnique({
-          where: { id },
+        this.prisma.car.findFirst({
+          where: {
+            OR: [{ id }, { slug: id }],
+          },
 
           include: {
             images: {
@@ -815,9 +850,13 @@ export class CarsService {
 
     return {
       id: car.id,
+      slug: car.slug,
       brand: car.brand,
       model: car.model,
       year: car.year,
+      descriptionFr: car.descriptionFr,
+      descriptionEn: car.descriptionEn,
+      descriptionAr: car.descriptionAr,
 
       pricePerDay: customerPricePerDay.toFixed(2),
 
@@ -847,9 +886,13 @@ export class CarsService {
   private toAdminCar(car: any, availability?: any): AdminCarDto {
     return {
       id: car.id,
+      slug: car.slug,
       brand: car.brand,
       model: car.model,
       year: car.year,
+      descriptionFr: car.descriptionFr,
+      descriptionEn: car.descriptionEn,
+      descriptionAr: car.descriptionAr,
       registrationNumber: car.registrationNumber,
       status: car.status,
       currentMileage: car.currentMileage,
@@ -877,6 +920,39 @@ export class CarsService {
 
       ...(availability ? { availability } : {}),
     };
+  }
+
+  async findSitemapCars() {
+    return this.prisma.car.findMany({
+      where: { status: CarStatus.ACTIVE },
+      select: { id: true, slug: true, updatedAt: true },
+      orderBy: { updatedAt: 'desc' },
+    });
+  }
+
+  private async generateUniqueSlug(
+    brand: string,
+    model: string,
+    year?: number | null,
+    reserved: Set<string> = new Set(),
+  ): Promise<string> {
+    const base = createCarSlug(brand, model, year);
+
+    let candidate = base;
+    let suffix = 2;
+    while (
+      reserved.has(candidate) ||
+      (await this.prisma.car.findUnique({
+        where: { slug: candidate },
+        select: { id: true },
+      }))
+    ) {
+      candidate = `${base}-${suffix}`;
+      suffix += 1;
+    }
+
+    reserved.add(candidate);
+    return candidate;
   }
 
   private validateRentalDates(pickupAt?: string, returnAt?: string) {

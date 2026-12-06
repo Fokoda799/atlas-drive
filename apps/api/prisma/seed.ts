@@ -6,6 +6,7 @@ import {
   CarStatus,
   CarCategory,
 } from "@prisma/client";
+import { createCarSlug } from "../src/cars/car-slug";
 
 const connectionString = process.env.DATABASE_URL;
 
@@ -156,12 +157,22 @@ async function main() {
     },
   ];
 
+  const slugs = new Set<string>();
   for (const car of cars) {
     const { image, ...carData } = car;
+    const baseSlug = createCarSlug(car.brand, car.model, car.year);
+    let slug = baseSlug;
+    let suffix = 2;
+    while (slugs.has(slug)) {
+      slug = `${baseSlug}-${suffix}`;
+      suffix += 1;
+    }
+    slugs.add(slug);
 
     const createdCar = await prisma.car.create({
       data: {
         ...carData,
+        slug,
         basePricePerDay: carData.basePricePerDay,
         markupRate: carData.markupRate,
 

@@ -34,10 +34,14 @@ model User {
 
 model Car {
   id                 String        @id @default(cuid())
+  slug               String?       @unique
   registrationNumber String        @unique
   brand              String
   model              String
   year               Int?
+  descriptionFr      String?       @db.VarChar(600)
+  descriptionEn      String?       @db.VarChar(600)
+  descriptionAr      String?       @db.VarChar(600)
   basePricePerDay    Decimal       @db.Decimal(10, 2)
   markupRate         Decimal       @db.Decimal(5, 2)
 

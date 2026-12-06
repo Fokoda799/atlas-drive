@@ -163,7 +163,7 @@ export default async function EconomyCarsLocationPage({ params }: PageProps) {
                   name: `${car.brand} ${car.model}`,
                   price: car.pricePerDay,
                   currency: "MAD",
-                  url: `${SITE_URL}${getLocalePathname(locale, `/cars/${car.id}`)}`,
+                  url: `${SITE_URL}${getLocalePathname(locale, `/cars/${car.slug || car.id}`)}`,
                 }))
               )
             ),

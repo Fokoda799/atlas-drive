@@ -250,40 +250,128 @@
     }
   },
   "carDetails": {
-    "meta": {
-      "description": "Rent the {brand} {model} from {price} MAD/day. {transmission}, {fuelType}, {seats} seats."
-    },
-    "specsHeading": "Specifications",
-    "specs": { "ac": "Air conditioning", "acYes": "Yes", "acNo": "No", "year": "Year" },
-    "gallery": {
-      "noImages": "No images available",
-      "previous": "Previous image",
-      "next": "Next image",
-      "viewImage": "View image {index}",
-      "imageAlt": "{alt} — photo {index}"
-    },
-    
     "availability": { "available": "Available", "unavailable": "Currently unavailable" },
-    "reservationCard": {
-      "day": "day",
-      "days": "{count, plural, one {# day} other {# days}}",
-      "total":"Estimated total",
-      "reserveCta": "Reserve this car",
-      "trustSecure": "Secure reservation request",
-      "trustFlexiblePickup": "Flexible pickup locations",
-      "trustSupport": "Local customer support"
-    },
-    "related": { "heading": "You may also like" },
-    "breadcrumb": { "home": "Home", "cars": "Cars" },
     "notFound": {
       "title": "Car not found",
       "description": "This vehicle doesn't exist or may have been removed.",
       "backToCars": "Back to cars"
+    }
+  },
+  "carDetailV2": {
+    "meta": {
+      "title": "Rent {brand} {model} {year} with delivery | Kelvo Cars",
+      "description": "Rent the {brand} {model} from {price} MAD per day: {transmission}, {fuel}, {seats} seats. Delivery in Tangier, Rabat, Casablanca, Berrechid, El Jadida and Marrakech."
     },
-    "loadError": {
-      "title": "Unable to load this vehicle",
-      "description": "Something went wrong while loading this car. Please try again.",
-      "retry": "Try again"
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "home": "Home",
+      "cars": "Our cars"
+    },
+    "category": "Car rental",
+    "loading": "Loading car details",
+    "heading": "Rent {brand} {model} {year}",
+    "deliveryLine": "Delivery to the airport or an address of your choice, from Tangier to Marrakech.",
+    "gallery": {
+      "ariaLabel": "Car photos",
+      "realPhotos": "Photos of the actual car.",
+      "cutout": "Illustrative image, similar vehicle",
+      "askPhotos": "Would you like to see the actual car before booking?",
+      "askPhotosLink": "Ask for photos on WhatsApp",
+      "noImages": "No image available",
+      "previous": "Previous image",
+      "next": "Next image",
+      "viewImage": "View photo {index}",
+      "imageAlt": "{alt} — photo {index}",
+      "zoom": "Enlarge photo {index}",
+      "close": "Close image"
+    },
+    "reservation": {
+      "heading": "Request this car",
+      "perDay": "per day",
+      "delivery": "Delivery",
+      "airport": "Airport",
+      "address": "Address",
+      "city": "City",
+      "totalLine": "{days} days × {price} MAD",
+      "deliveryNote": "Delivery is extra. The fee depends on the zone and is confirmed with your request.",
+      "request": "Request this car",
+      "unavailable": "Unavailable for these dates",
+      "whatsapp": "Message us on WhatsApp",
+      "notice": "No online payment. Payment is in cash when the car is handed over. We reply daily from 8am to 10pm Morocco time.",
+      "mobileButton": "Request",
+      "mobilePerDay": "per day, delivery extra"
+    },
+    "specs": {
+      "heading": "Specifications",
+      "seats": "Seats",
+      "transmission": "Gearbox",
+      "fuel": "Fuel",
+      "doors": "Doors",
+      "year": "Year"
+    },
+    "description": {
+      "heading": "Rent the {brand} {model} with delivery",
+      "variant1": "The {brand} {model} is a {category} car with {seats} seats. It has a {transmission} gearbox and runs on {fuel}.",
+      "variant2": "The available details for the {brand} {model} list its category as {category}, with {seats} seats, a {transmission} gearbox and {fuel} fuel.",
+      "variant3": "The {brand} {model} is listed in the {category} category. It has {seats} seats, a {transmission} gearbox and uses {fuel}.",
+      "year": "Model year: {year}.",
+      "features": "Listed equipment: {features}.",
+      "coverage": "Delivery is available in Tangier, Rabat, Casablanca, Berrechid, El Jadida and Marrakech, to an airport or address. The fee depends on the zone."
+    },
+    "equipment": {
+      "heading": "Equipment",
+      "none": "No additional equipment is listed."
+    },
+    "features": {
+      "AIR_CONDITIONING": "Air conditioning",
+      "BACKUP_CAMERA": "Backup camera",
+      "CRUISE_CONTROL": "Cruise control",
+      "BLUETOOTH": "Bluetooth",
+      "START_STOP": "Start & Stop",
+      "GPS": "GPS",
+      "PARKING_SENSORS": "Parking sensors",
+      "USB": "USB",
+      "APPLE_CARPLAY": "Apple CarPlay",
+      "ANDROID_AUTO": "Android Auto",
+      "CHILD_SEAT": "Child seat",
+      "KEYLESS_ENTRY": "Keyless entry",
+      "AUTOMATIC_CLIMATE_CONTROL": "Automatic climate control"
+    },
+    "route": {
+      "heading": "Delivered where you are",
+      "description": "Choose the airport or your address. The delivery fee depends on the zone. We tell you the fee before confirming.",
+      "airport": "Airport",
+      "address": "At your address"
+    },
+    "before": {
+      "heading": "Before you book",
+      "driver": "Driver",
+      "driverFact": "At least 18 years old, with a driving licence held for more than 2 years.",
+      "payment": "Payment",
+      "paymentFact": "In cash, for the rental and the deposit.",
+      "contract": "Contract",
+      "contractFact": "Signed when the car is handed over.",
+      "insurance": "Insurance",
+      "insuranceFact": "Comprehensive insurance. Any uncovered portion remains the renter's responsibility."
+    },
+    "faq": {
+      "heading": "Questions about the {brand} {model}",
+      "deliveryQuestion": "Where can this car be delivered?",
+      "deliveryAnswer": "To an airport or address in Tangier, Rabat, Casablanca, Berrechid, El Jadida and Marrakech. Delivery is charged and the fee depends on the zone.",
+      "paymentQuestion": "How does payment work?",
+      "paymentAnswer": "There is no online payment. Payment is in cash when the car is handed over.",
+      "driverQuestion": "What are the driver requirements?",
+      "driverAnswer": "The driver must be at least 18 and have held a driving licence for more than 2 years. The contract is signed at handover.",
+      "photosQuestion": "Can I see the car before booking?",
+      "photosAnswer": "Yes. Message us on WhatsApp to ask for photos of the car. We reply daily from 8am to 10pm Morocco time."
+    },
+    "related": {
+      "heading": "Other cars to rent"
+    },
+    "closing": {
+      "heading": "Tell us where and when.",
+      "request": "Send my request",
+      "whatsapp": "Message us on WhatsApp"
     }
   },
   "reservation": {

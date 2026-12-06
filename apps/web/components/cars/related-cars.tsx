@@ -8,13 +8,15 @@ interface RelatedCarsProps {
 }
 
 export async function RelatedCars({ currentCar }: RelatedCarsProps) {
-  const t = await getTranslations("carDetails.related");
-  const tFleet = await getTranslations("fleet");
+  const t = await getTranslations("carDetailV2");
 
   let cars: PublicCarDto[] = [];
   try {
-    const response = await getCars({ brand: currentCar.brand, limit: 5 });
-    cars = response.data.filter((c) => c.id !== currentCar.id).slice(0, 4);
+    const response = await getCars({ limit: 20, sort: "recommended" });
+    cars = response.data
+      .filter((car) => car.id !== currentCar.id)
+      .sort((a, b) => Number(b.category === currentCar.category) - Number(a.category === currentCar.category))
+      .slice(0, 3);
   } catch {
     // Related cars are a nice-to-have on this page, not critical content —
     // fail silently rather than breaking the whole details page over a
@@ -26,8 +28,8 @@ export async function RelatedCars({ currentCar }: RelatedCarsProps) {
 
   return (
     <section>
-      <h2 className="mb-4 text-xl font-bold text-foreground">{t("heading")}</h2>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <h2 className="mb-4 text-2xl font-semibold text-foreground">{t("related.heading")}</h2>
+      <div className="grid grid-cols-1 border-s border-t border-border sm:grid-cols-2 lg:grid-cols-3">
         {cars.map((car) => (
           <CarCard key={car.id} car={car} />
         ))}

@@ -8,12 +8,12 @@ import { MultiSelect } from "@/components/ui/multi-selecet";
 import { Alert } from "@/components/ui/alert";
 import { AdminCarDto, CreateCarPayload, PublicCarDto, ReservationCarImage } from "@/lib/types";
 import { CarImageManager } from "@/components/admin/car-image-manager";
-import { createCar } from "@/lib/api/cars";
+import { createCar, updateCar } from "@/lib/api/cars";
 import { CreateCarVariantsDrawer } from "./create-car-variants-drawer";
 
 interface CarFormProps {
   mode: "create" | "edit";
-  initialValues?: Partial<CreateCarPayload>;
+  initialValues?: Partial<CreateCarPayload> & { slug?: string | null };
   initialCar?: PublicCarDto;
   onSubmit: (id: string) => Promise<void>;
 }
@@ -31,7 +31,7 @@ export function CarForm({ mode, initialValues, initialCar, onSubmit }: CarFormPr
   const [variantsDrawerOpen, setVariantsDrawerOpen] = useState(false);
   const [bulkCreatedCars, setBulkCreatedCars] = useState<AdminCarDto[] | null>(null);
 
-  const [values, setValues] = useState<Partial<CreateCarPayload>>({
+  const [values, setValues] = useState<Partial<CreateCarPayload> & { slug?: string | null }>({
     category: "ECONOMY",
     transmission: "AUTOMATIC",
     fuelType: "PETROL",
@@ -89,8 +89,7 @@ export function CarForm({ mode, initialValues, initialCar, onSubmit }: CarFormPr
         savedCar = await createCar(values as CreateCarPayload);
       } else {
         if (!car) throw new Error("Car is not loaded.");
-        /* Car update should happen here — replace with your real updateCar() call. */
-        savedCar = { ...car, ...values } as PublicCarDto;
+        savedCar = await updateCar(car.id, values);
       }
       setCar(savedCar);
       return savedCar;
@@ -209,6 +208,18 @@ export function CarForm({ mode, initialValues, initialCar, onSubmit }: CarFormPr
       />
 
       <form onSubmit={handleSubmit} className="max-w-2xl space-y-6">
+        {mode === "edit" && (
+          <Field label="URL slug" hint="Leave empty to use the car ID in public links.">
+            <Input
+              value={values.slug ?? ""}
+              onChange={(e) => setValues((prev) => ({ ...prev, slug: e.target.value || null }))}
+              maxLength={180}
+              pattern="[a-z0-9]+(-[a-z0-9]+)*"
+              aria-label="URL slug"
+            />
+          </Field>
+        )}
+
         <Field label="Registration number" required>
           <Input
             required
@@ -226,6 +237,38 @@ export function CarForm({ mode, initialValues, initialCar, onSubmit }: CarFormPr
             <Input required value={values.model ?? ""} onChange={(e) => set("model", e.target.value)} placeholder="e.g. Corolla" />
           </Field>
         </div>
+
+        <section className="space-y-4" aria-labelledby="car-descriptions-heading">
+          <h3 id="car-descriptions-heading" className="text-base font-semibold text-foreground">
+            Public descriptions
+          </h3>
+          {([
+            ["descriptionFr", "French description"],
+            ["descriptionEn", "English description"],
+            ["descriptionAr", "Arabic description"],
+          ] as const).map(([field, label]) => {
+            const value = values[field] ?? "";
+            return (
+              <Field
+                key={field}
+                label={label}
+                hint="Facts only: who the car suits, luggage, comfort. Leave empty for an automatic text."
+              >
+                <textarea
+                  value={value}
+                  onChange={(e) => set(field, e.target.value)}
+                  maxLength={600}
+                  rows={4}
+                  aria-label={label}
+                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                />
+                <p className="mt-1 text-end text-xs text-muted-foreground" aria-live="polite">
+                  {value.length}/600
+                </p>
+              </Field>
+            );
+          })}
+        </section>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Year" required>

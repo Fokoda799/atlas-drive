@@ -43,6 +43,13 @@ export class CarsController {
 
   @UseGuards(AccessTokenGuard, RolesGuard)
   @Roles(Role.ADMIN, Role.STAFF)
+  @Post()
+  create(@Body() dto: CreateCarDto) {
+    return this.carsService.create(dto);
+  }
+
+  @UseGuards(AccessTokenGuard, RolesGuard)
+  @Roles(Role.ADMIN, Role.STAFF)
   @Post('bulk')
   createBulk(@Body() dto: BulkCreateCarsDto) {
     return this.carsService.createBulk(dto);
@@ -51,6 +58,11 @@ export class CarsController {
   @Get("filters")
   getFilters() {
     return this.carsService.getFilters();
+  }
+
+  @Get('sitemap')
+  findSitemapCars() {
+    return this.carsService.findSitemapCars();
   }
 
   @Get(':id')

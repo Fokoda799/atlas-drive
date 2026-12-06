@@ -7,6 +7,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  MaxLength,
   Max,
   Min,
   MinLength,
@@ -40,6 +41,21 @@ export class BulkCreateCarsDto {
   @Min(1900)
   @Max(new Date().getFullYear() + 1)
   year!: number;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(600)
+  descriptionFr?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(600)
+  descriptionEn?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(600)
+  descriptionAr?: string;
 
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0)

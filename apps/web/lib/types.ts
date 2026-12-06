@@ -43,9 +43,13 @@ export type CarFeature =
 
 export interface PublicCarDto {
   id: string;
+  slug?: string | null;
   brand: string;
   model: string;
   year: number | null;
+  descriptionFr?: string | null;
+  descriptionEn?: string | null;
+  descriptionAr?: string | null;
   pricePerDay: string;
   category: CarCategory;
   transmission: Transmission;
@@ -64,9 +68,13 @@ export interface AdminCarDto {
   markupRate: number;
   status: CarStatus;
   id: string;
+  slug?: string | null;
   brand: string;
   model: string;
   year: number | null;
+  descriptionFr?: string | null;
+  descriptionEn?: string | null;
+  descriptionAr?: string | null;
   pricePerDay: string;
   category: CarCategory;
   transmission: Transmission;
@@ -230,6 +238,9 @@ export interface CreateCarPayload {
   brand: string;
   model: string;
   year: number;
+  descriptionFr?: string;
+  descriptionEn?: string;
+  descriptionAr?: string;
   basePricePerDay: number;
   markupRate: number;
   category: CarCategory;
@@ -242,7 +253,9 @@ export interface CreateCarPayload {
   currentMileage?: number;
 }
 
-export type UpdateCarPayload = Partial<Omit<CreateCarPayload, "registrationNumber">>;
+export type UpdateCarPayload = Partial<Omit<CreateCarPayload, "registrationNumber">> & {
+  slug?: string | null;
+};
 
 export type CarsFilterState = {
   brand: string | null;

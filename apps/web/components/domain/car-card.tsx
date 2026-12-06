@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Check, Clock3, Cog, Fuel, Users } from "lucide-react";
 import { CarSketch } from "@/components/cars/car-sketch";
 import { Money } from "@/components/currency/money";
-import { PublicCarDto, CarFeature } from "@/lib/types";
+import { PublicCarDto } from "@/lib/types";
 import { calculateRentalDays } from "@/lib/rental-days";
 import { getLocalePathname } from "@/lib/seo/alternates";
 import { useHydrated } from "@/lib/use-hydrated";
@@ -26,22 +26,6 @@ interface CarCardProps {
 
 const TOTAL_AMOUNT_MARKER = "__TOTAL_AMOUNT__";
 const BUSINESS_TIME_ZONE = "Africa/Casablanca";
-
-const FEATURE_LABELS: Record<CarFeature, string> = {
-  AIR_CONDITIONING: "features.AIR_CONDITIONING",
-  BACKUP_CAMERA: "features.BACKUP_CAMERA",
-  CRUISE_CONTROL: "features.CRUISE_CONTROL",
-  BLUETOOTH: "features.BLUETOOTH",
-  START_STOP: "features.START_STOP",
-  GPS: "features.GPS",
-  PARKING_SENSORS: "features.PARKING_SENSORS",
-  USB: "features.USB",
-  APPLE_CARPLAY: "features.APPLE_CARPLAY",
-  ANDROID_AUTO: "features.ANDROID_AUTO",
-  CHILD_SEAT: "features.CHILD_SEAT",
-  KEYLESS_ENTRY: "features.KEYLESS_ENTRY",
-  AUTOMATIC_CLIMATE_CONTROL: "features.AUTOMATIC_CLIMATE_CONTROL",
-};
 
 export function CarCard({
   car,
@@ -69,9 +53,10 @@ export function CarCard({
   if (returnAt) detailsParams.set("returnAt", returnAt);
   if (delivery) detailsParams.set("delivery", delivery);
   const detailsQuery = detailsParams.toString();
+  const detailsSegment = car.slug || car.id;
   const detailsHref = getLocalePathname(
     locale,
-    `/cars/${car.id}${detailsQuery ? `?${detailsQuery}` : ""}`,
+    `/cars/${detailsSegment}${detailsQuery ? `?${detailsQuery}` : ""}`,
   );
   const available = !car.availability || car.availability.available;
   const cutoutImage = car.images?.find(

@@ -8,10 +8,14 @@ import {
 
 export class AdminCarDto {
   id!: string;
+  slug?: string | null;
   registrationNumber!: string;
   brand!: string;
   model!: string;
   year!: number | null;
+  descriptionFr?: string | null;
+  descriptionEn?: string | null;
+  descriptionAr?: string | null;
   status!: string;
 
   basePriceperDay!: number;

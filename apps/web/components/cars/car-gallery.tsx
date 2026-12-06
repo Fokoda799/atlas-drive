@@ -3,9 +3,10 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { ChevronLeft, ChevronRight, Car as CarIcon, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { CarImageKind } from "@/lib/types";
+import { CarSketch } from "@/components/cars/car-sketch";
 
 interface CarGalleryProps {
   images: {
@@ -15,10 +16,11 @@ interface CarGalleryProps {
     kind?: CarImageKind;
   }[];
   alt: string;
+  category?: string;
 }
 
-export function CarGallery({ images, alt }: CarGalleryProps) {
-  const t = useTranslations("carDetails.gallery");
+export function CarGallery({ images, alt, category }: CarGalleryProps) {
+  const t = useTranslations("carDetailV2.gallery");
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxVisible, setLightboxVisible] = useState(false);
@@ -43,11 +45,9 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
   // mounting and immediately setting opacity in the same tick would skip
   // the transition on open, and unmounting immediately would skip it on close.
   useEffect(() => {
-    if (lightboxOpen) {
-      const raf = requestAnimationFrame(() => setLightboxVisible(true));
-      return () => cancelAnimationFrame(raf);
-    }
-    setLightboxVisible(false);
+    if (!lightboxOpen) return;
+    const raf = requestAnimationFrame(() => setLightboxVisible(true));
+    return () => cancelAnimationFrame(raf);
   }, [lightboxOpen]);
 
   function closeLightbox() {
@@ -68,11 +68,12 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl border border-border bg-muted">
-        <div className="flex flex-col items-center gap-2 text-muted-foreground">
-          <CarIcon aria-hidden="true" className="h-10 w-10" />
-          <span className="text-sm">{t("noImages")}</span>
+      <div className="relative flex aspect-[16/10] w-full items-end overflow-hidden border border-border bg-surface px-[7%] pb-8 text-foreground">
+        <div dir="ltr" className="w-full">
+          <CarSketch category={category} variant="silhouette" className="relative z-10 w-2/3 max-w-[520px]" />
         </div>
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-5 h-1 bg-[repeating-linear-gradient(to_right,#F28C28_0_14px,transparent_14px_26px)]" />
+        <span className="sr-only">{t("noImages")}</span>
       </div>
     );
   }
@@ -84,38 +85,43 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
     <div>
       <div
         className={cn(
-          "relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border",
+          "relative aspect-[16/10] w-full overflow-hidden border border-border",
           activeIsCutout ? "bg-surface" : "bg-muted",
         )}
       >
-        {/* All images stay mounted and stacked; only opacity changes,
-            so switching crossfades instead of flashing on remount. */}
-        {images.map((image, index) => (
-          <Image
-            key={image.id}
-            src={image.url}
-            alt={t("imageAlt", { alt, index: index + 1 })}
-            fill
-            priority={index === 0}
-            className={cn(
-              "cursor-zoom-in transition-opacity duration-500 ease-out motion-reduce:transition-none",
-              (image.kind ?? "PHOTO") === "CUTOUT"
-                ? "object-contain"
-                : "object-cover",
-              index === activeIndex ? "opacity-100" : "pointer-events-none opacity-0"
-            )}
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            onClick={() => setLightboxOpen(true)}
-          />
-        ))}
-
-        {/* <button
+        <button
           type="button"
           onClick={() => setLightboxOpen(true)}
-          className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-foreground shadow-sm transition-colors hover:bg-surface"
+          dir={activeIsCutout ? "ltr" : undefined}
+          aria-label={t("zoom", { index: activeIndex + 1 })}
+          className="absolute inset-0 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
         >
-          <Expand aria-hidden="true" className="h-4 w-4" />
-        </button> */}
+          {/* Keeping images stacked avoids layout shifts when changing photos. */}
+          {images.map((image, index) => (
+            <Image
+              key={image.id}
+              src={image.url}
+              alt={index === activeIndex ? t("imageAlt", { alt, index: index + 1 }) : ""}
+              aria-hidden={index !== activeIndex}
+              fill
+              priority={index === 0}
+              className={cn(
+                "pointer-events-none transition-opacity duration-500 ease-out motion-reduce:transition-none",
+                (image.kind ?? "PHOTO") === "CUTOUT"
+                  ? "object-contain"
+                  : "object-cover",
+                index === activeIndex ? "opacity-100" : "opacity-0"
+              )}
+              sizes="(min-width: 1024px) 55vw, 100vw"
+            />
+          ))}
+        </button>
+        {activeIsCutout && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-2 h-1 bg-[repeating-linear-gradient(to_right,#F28C28_0_14px,transparent_14px_26px)]"
+          />
+        )}
 
         {images.length > 1 && (
           <>
@@ -123,9 +129,9 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
               type="button"
               onClick={() => goTo(activeIndex - 1)}
               aria-label={t("previous")}
-              className="absolute inset-y-0 start-2 flex items-center rtl:rotate-180"
+              className="absolute inset-y-0 start-2 flex items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-foreground shadow-sm transition-transform hover:scale-105 hover:bg-surface">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface/90 text-foreground transition-colors hover:bg-surface">
                 <ChevronLeft aria-hidden="true" className="h-5 w-5" />
               </span>
             </button>
@@ -133,9 +139,9 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
               type="button"
               onClick={() => goTo(activeIndex + 1)}
               aria-label={t("next")}
-              className="absolute inset-y-0 end-2 flex items-center rtl:rotate-180"
+              className="absolute inset-y-0 end-2 flex items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-foreground shadow-sm transition-transform hover:scale-105 hover:bg-surface">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface/90 text-foreground transition-colors hover:bg-surface">
                 <ChevronRight aria-hidden="true" className="h-5 w-5" />
               </span>
             </button>
@@ -157,7 +163,7 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
               aria-label={t("viewImage", { index: index + 1 })}
               aria-current={index === activeIndex}
               className={cn(
-                "relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all duration-200",
+                "relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 index === activeIndex
                   ? "border-primary opacity-100"
                   : "border-transparent opacity-70 hover:opacity-100"
@@ -181,6 +187,9 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
 
       {lightboxOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("zoom", { index: activeIndex + 1 })}
           className={cn(
             "fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4 transition-opacity duration-200 motion-reduce:transition-none",
             lightboxVisible ? "opacity-100" : "opacity-0"
@@ -190,7 +199,8 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
           <button
             type="button"
             onClick={closeLightbox}
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-surface/10 text-white transition-colors hover:bg-surface/20"
+            aria-label={t("close")}
+            className="absolute end-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-surface/10 text-white transition-colors hover:bg-surface/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <X className="h-5 w-5" />
           </button>
@@ -213,15 +223,17 @@ export function CarGallery({ images, alt }: CarGalleryProps) {
             <>
               <button
                 type="button"
+                aria-label={t("previous")}
                 onClick={(e) => { e.stopPropagation(); goTo(activeIndex - 1); }}
-                className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/10 text-white transition-colors hover:bg-surface/20"
+                className="absolute start-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/10 text-white transition-colors hover:bg-surface/20 rtl:rotate-180"
               >
                 <ChevronLeft className="h-6 w-6" />
               </button>
               <button
                 type="button"
+                aria-label={t("next")}
                 onClick={(e) => { e.stopPropagation(); goTo(activeIndex + 1); }}
-                className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/10 text-white transition-colors hover:bg-surface/20"
+                className="absolute end-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface/10 text-white transition-colors hover:bg-surface/20 rtl:rotate-180"
               >
                 <ChevronRight className="h-6 w-6" />
               </button>

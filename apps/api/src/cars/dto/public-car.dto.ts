@@ -8,9 +8,13 @@ import {
 
 export class PublicCarDto {
   id!: string;
+  slug?: string | null;
   brand!: string;
   model!: string;
   year!: number | null;
+  descriptionFr?: string | null;
+  descriptionEn?: string | null;
+  descriptionAr?: string | null;
 
   pricePerDay!: string;
 

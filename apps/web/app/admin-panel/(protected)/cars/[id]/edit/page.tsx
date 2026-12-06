@@ -70,6 +70,10 @@ export default function EditCarPage({
           brand: car.brand,
           model: car.model,
           year: car.year ?? undefined,
+          slug: car.slug,
+          descriptionFr: car.descriptionFr ?? "",
+          descriptionEn: car.descriptionEn ?? "",
+          descriptionAr: car.descriptionAr ?? "",
 
           category: car.category,
           transmission: car.transmission,

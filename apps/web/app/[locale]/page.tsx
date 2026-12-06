@@ -88,6 +88,7 @@ export default async function HomePage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AutoRental",
+    "@id": `${SITE_URL}/#auto-rental`,
     name: SITE_NAME,
     url: pageUrl,
     logo: `${SITE_URL}/images/logo.png`,

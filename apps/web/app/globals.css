@@ -314,6 +314,27 @@ button {
   }
 }
 
+.car-detail-search input,
+.car-detail-search button {
+  color: #f2f4f6 !important;
+}
+
+.car-detail-search input::placeholder {
+  color: #9aa5b3 !important;
+}
+
+.car-detail-search .text-muted-foreground {
+  color: #9aa5b3 !important;
+}
+
+.car-detail-search svg {
+  color: #f28c28;
+}
+
+.car-detail-search .border-border {
+  border-color: #2e3b4f;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .cars-card:hover .cars-card-car,
   .cars-card:focus-within .cars-card-car {

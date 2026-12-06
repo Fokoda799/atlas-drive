@@ -265,39 +265,128 @@
     }
   },
   "carDetails": {
-    "meta": {
-      "description": "Louez la {brand} {model} à partir de {price} MAD/jour. {transmission}, {fuelType}, {seats} places."
-    },
-    "specsHeading": "Caractéristiques",
-    "specs": { "ac": "Climatisation", "acYes": "Oui", "acNo": "Non", "year": "Année" },
-    "gallery": {
-      "noImages": "Aucune image disponible",
-      "previous": "Image précédente",
-      "next": "Image suivante",
-      "viewImage": "Voir l'image {index}",
-      "imageAlt": "{alt} — photo {index}"
-    },
     "availability": { "available": "Disponible", "unavailable": "Actuellement indisponible" },
-    "reservationCard": {
-      "day": "jour",
-      "days":"{count, plural, one {# jour} other {# jours}}",
-      "total":"Total estimé",
-      "reserveCta": "Réserver cette voiture",
-      "trustSecure": "Demande de réservation sécurisée",
-      "trustFlexiblePickup": "Lieux de prise en charge flexibles",
-      "trustSupport": "Support client local"
-    },
-    "related": { "heading": "Vous aimerez peut-être aussi" },
-    "breadcrumb": { "home": "Accueil", "cars": "Voitures" },
     "notFound": {
       "title": "Voiture introuvable",
       "description": "Ce véhicule n'existe pas ou a peut-être été retiré.",
       "backToCars": "Retour aux voitures"
+    }
+  },
+  "carDetailV2": {
+    "meta": {
+      "title": "Location {brand} {model} {year} avec livraison | Kelvo Cars",
+      "description": "{brand} {model} à partir de {price} MAD par jour : {transmission}, {fuel}, {seats} places. Livraison à Tanger, Rabat, Casablanca, Berrechid, El Jadida et Marrakech."
     },
-    "loadError": {
-      "title": "Impossible de charger ce véhicule",
-      "description": "Une erreur s'est produite lors du chargement. Veuillez réessayer.",
-      "retry": "Réessayer"
+    "breadcrumb": {
+      "label": "Fil d'Ariane",
+      "home": "Accueil",
+      "cars": "Nos voitures"
+    },
+    "category": "Location de voiture",
+    "loading": "Chargement de la fiche voiture",
+    "heading": "Location {brand} {model} {year}",
+    "deliveryLine": "Location avec livraison à l'aéroport ou à l'adresse de votre choix, de Tanger à Marrakech.",
+    "gallery": {
+      "ariaLabel": "Photos de la voiture",
+      "realPhotos": "Photos de la voiture réelle.",
+      "cutout": "Image non contractuelle, véhicule similaire",
+      "askPhotos": "Vous voulez voir la voiture réelle avant de réserver ?",
+      "askPhotosLink": "Demandez des photos sur WhatsApp",
+      "noImages": "Aucune image disponible",
+      "previous": "Image précédente",
+      "next": "Image suivante",
+      "viewImage": "Voir la photo {index}",
+      "imageAlt": "{alt} — photo {index}",
+      "zoom": "Agrandir la photo {index}",
+      "close": "Fermer l'image"
+    },
+    "reservation": {
+      "heading": "Demander cette voiture",
+      "perDay": "par jour",
+      "delivery": "Livraison",
+      "airport": "Aéroport",
+      "address": "Adresse",
+      "city": "Ville",
+      "totalLine": "{days} jours × {price} MAD",
+      "deliveryNote": "Livraison en plus, tarif selon la zone, annoncé à la confirmation.",
+      "request": "Demander cette voiture",
+      "unavailable": "Indisponible à ces dates",
+      "whatsapp": "Écrire sur WhatsApp",
+      "notice": "Aucun paiement en ligne. Le paiement se fait en espèces à la remise. Réponse tous les jours de 8h à 22h, heure du Maroc.",
+      "mobileButton": "Demander",
+      "mobilePerDay": "par jour, livraison en plus"
+    },
+    "specs": {
+      "heading": "Caractéristiques",
+      "seats": "Places",
+      "transmission": "Boîte",
+      "fuel": "Carburant",
+      "doors": "Portes",
+      "year": "Année"
+    },
+    "description": {
+      "heading": "Louer {brand} {model} avec livraison",
+      "variant1": "La {brand} {model} est une voiture de catégorie {category}, avec {seats} places. Elle dispose d'une boîte {transmission} et fonctionne au {fuel}.",
+      "variant2": "Pour la {brand} {model}, les données disponibles indiquent une catégorie {category}, {seats} places, une boîte {transmission} et une motorisation {fuel}.",
+      "variant3": "La {brand} {model} est classée dans la catégorie {category}. Elle propose {seats} places, une boîte {transmission} et une motorisation {fuel}.",
+      "year": "Année du modèle : {year}.",
+      "features": "Équipements indiqués : {features}.",
+      "coverage": "Livraison disponible à Tanger, Rabat, Casablanca, Berrechid, El Jadida et Marrakech, à l'aéroport ou à l'adresse. Le tarif dépend de la zone."
+    },
+    "equipment": {
+      "heading": "Équipements",
+      "none": "Aucun équipement supplémentaire n'est renseigné."
+    },
+    "features": {
+      "AIR_CONDITIONING": "Climatisation",
+      "BACKUP_CAMERA": "Caméra de recul",
+      "CRUISE_CONTROL": "Régulateur de vitesse",
+      "BLUETOOTH": "Bluetooth",
+      "START_STOP": "Start & Stop",
+      "GPS": "GPS",
+      "PARKING_SENSORS": "Capteurs de stationnement",
+      "USB": "USB",
+      "APPLE_CARPLAY": "Apple CarPlay",
+      "ANDROID_AUTO": "Android Auto",
+      "CHILD_SEAT": "Siège enfant",
+      "KEYLESS_ENTRY": "Ouverture sans clé",
+      "AUTOMATIC_CLIMATE_CONTROL": "Climatisation automatique"
+    },
+    "route": {
+      "heading": "Livrée là où vous êtes",
+      "description": "Choisissez l'aéroport ou votre adresse. Le tarif de livraison dépend de la zone. Nous vous l'annonçons avant la confirmation.",
+      "airport": "Aéroport",
+      "address": "À l'adresse"
+    },
+    "before": {
+      "heading": "Avant de réserver",
+      "driver": "Conducteur",
+      "driverFact": "18 ans minimum, permis de conduire de plus de 2 ans.",
+      "payment": "Paiement",
+      "paymentFact": "En espèces, pour la location et pour la caution.",
+      "contract": "Contrat",
+      "contractFact": "Signé à la remise de la voiture.",
+      "insurance": "Assurance",
+      "insuranceFact": "Assurance tous risques. La part non couverte reste à la charge du locataire."
+    },
+    "faq": {
+      "heading": "Questions sur {brand} {model}",
+      "deliveryQuestion": "Où livrez-vous cette voiture ?",
+      "deliveryAnswer": "À Tanger, Rabat, Casablanca, Berrechid, El Jadida et Marrakech, à l'aéroport ou à l'adresse. La livraison est payante et son tarif dépend de la zone.",
+      "paymentQuestion": "Comment se passe le paiement ?",
+      "paymentAnswer": "Il n'y a pas de paiement en ligne. Le règlement se fait en espèces, à la remise de la voiture.",
+      "driverQuestion": "Quelles conditions pour conduire ?",
+      "driverAnswer": "Il faut avoir 18 ans minimum et un permis de conduire de plus de 2 ans. Le contrat est signé à la remise.",
+      "photosQuestion": "Puis-je voir la voiture avant de réserver ?",
+      "photosAnswer": "Oui, écrivez-nous sur WhatsApp pour demander des photos de la voiture. Nous répondons tous les jours de 8h à 22h, heure du Maroc."
+    },
+    "related": {
+      "heading": "D'autres voitures à louer"
+    },
+    "closing": {
+      "heading": "Dites-nous où et quand.",
+      "request": "Envoyer ma demande",
+      "whatsapp": "Écrire sur WhatsApp"
     }
   },
   "reservation": {
