@@ -501,9 +501,13 @@ button {
 
 .car-detail-panel-area {
   grid-area: panel;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.car-detail-panel {
   position: sticky;
   top: calc(var(--navbar-h) + 16px);
-  min-width: 0;
 }
 
 .car-detail-rest-area {
@@ -656,6 +660,10 @@ button {
   }
 
   .car-detail-panel-area {
+    align-self: start;
+  }
+
+  .car-detail-panel {
     position: static;
   }
 
@@ -717,7 +725,7 @@ button {
 }
 
 @media (min-width: 901px) and (max-height: 850px) {
-  .car-detail-panel-area {
+  .car-detail-panel {
     position: static;
   }
 }
