@@ -1,25 +1,33 @@
 import Image from "next/image";
+import type { CarCategory } from "@/lib/types";
 
 export type CarShape = "economy" | "compact" | "sedan" | "suv" | "family" | "luxury";
 
-const CATEGORY_SHAPE: Record<string, CarShape> = {
+const CATEGORY_SHAPE: Record<CarCategory, CarShape> = {
   ECONOMY: "economy",
-  economique: "economy",
-  economy: "economy",
   COMPACT: "compact",
-  compacte: "compact",
-  compact: "compact",
   SEDAN: "sedan",
-  berline: "sedan",
-  sedan: "sedan",
   SUV: "suv",
   FAMILY: "family",
+  LUXURY: "luxury",
+};
+
+const CATEGORY_ALIASES: Partial<Record<string, CarShape>> = {
+  economique: "economy",
+  economy: "economy",
+  compacte: "compact",
+  compact: "compact",
+  berline: "sedan",
+  sedan: "sedan",
   familiale: "family",
   family: "family",
-  LUXURY: "luxury",
   luxe: "luxury",
   luxury: "luxury",
 };
+
+function isCarCategory(category: string): category is CarCategory {
+  return Object.hasOwn(CATEGORY_SHAPE, category);
+}
 
 const CAR_IMAGES: Record<"economy" | "compact" | "suv", { light: string; dark: string; alt: string }> = {
   economy: {
@@ -46,10 +54,11 @@ interface CarSketchProps {
 }
 
 export function CarSketch({ category, className, variant = "image" }: CarSketchProps) {
-  const shape =
-    CATEGORY_SHAPE[category ?? ""] ??
-    CATEGORY_SHAPE[category?.toLowerCase() ?? ""] ??
-    "economy";
+  const shape = (
+    category && isCarCategory(category)
+      ? CATEGORY_SHAPE[category]
+      : undefined
+  ) ?? CATEGORY_ALIASES[category?.toLowerCase() ?? ""] ?? "economy";
 
   if (variant === "silhouette") {
     return (

@@ -4,6 +4,8 @@ import { SITE_URL } from "@/lib/seo/site";
 import { getLocalePathname } from "@/lib/seo/alternates";
 import { CITY_CONTENT, CITY_PAGE_SLUGS } from "@/lib/city-content";
 
+export const revalidate = 3600;
+
 interface SitemapCar {
   id: string;
   slug: string | null;
@@ -15,7 +17,7 @@ async function getActiveCarsForSitemap(): Promise<SitemapCar[]> {
     .replace(/\/+$/, "");
   try {
     const response = await fetch(`${apiUrl}/cars/sitemap`, {
-      cache: "no-store",
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) {
@@ -30,7 +32,7 @@ async function getActiveCarsForSitemap(): Promise<SitemapCar[]> {
     }
     return payload.data;
   } catch (error) {
-    console.error("Could not load active cars for the sitemap.", error);
+    console.warn("Could not load active cars for the sitemap.", error);
     return [];
   }
 }
