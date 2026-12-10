@@ -714,6 +714,11 @@ button {
 
   .car-detail-route-dot {
     flex: 0 0 20px;
+    margin-inline: 0;
+  }
+
+  .car-detail-route-content {
+    flex: 1;
   }
 
   .car-detail-route-label {
