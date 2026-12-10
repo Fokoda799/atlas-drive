@@ -18,6 +18,7 @@ import type { PublicCarDto, CarFeature } from "@/lib/types";
 import { buildLocaleAlternates, getLocalePathname } from "@/lib/seo/alternates";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 import { Container } from "@/components/ui/container";
+import { FinalCta } from "@/components/home/final-cta";
 
 interface CarDetailsPageProps {
   params: Promise<{ locale: string; id: string }>;
@@ -194,9 +195,6 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
   const descriptionParagraphs = await getVisibleDescription(car, locale, t, tHero, tCar);
   const shownDescription = descriptionParagraphs.join(" ");
   const year = car.year ? String(car.year) : "";
-  const heading = t("heading", { brand: car.brand, model: car.model, year })
-    .replace(/\s+/g, " ")
-    .trim();
   const category = tHero(`carCategories.${car.category}`);
   const transmission = tCar(`transmission.${car.transmission}`);
   const fuel = tCar(`fuelType.${car.fuelType}`);
@@ -252,7 +250,7 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
     <>
       <SimpleNavbar />
       <main className="pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
-        <Container className="max-w-[1200px] px-5 pt-4 sm:px-6 lg:px-10">
+        <Container className="max-w-300 px-5 pt-4 sm:px-6 lg:px-10">
           <TrackVehicleView car={car} uiLocation="vehicle_detail" />
           <script
             type="application/ld+json"
@@ -277,7 +275,14 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
             <p className="mb-2 text-sm text-muted-foreground">{category}</p>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h1 className="text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.04] tracking-tight text-foreground">
-                {heading}
+                {t.rich("heading", {
+                  brand: car.brand,
+                  model: car.model,
+                  year,
+                  highlight: (chunks) => (
+                    <span className="font-extralight">{chunks}</span>
+                  ),
+                })}
               </h1>
               <CarAvailabilityBadge availability={car.availability} />
             </div>
@@ -286,22 +291,13 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
 
           <div className="grid grid-cols-1 items-start gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1fr)_380px]">
             <section aria-label={t("gallery.ariaLabel")} className="min-w-0 lg:col-start-1 lg:row-start-1">
-              {realPhotos.length > 0 ? (
-                <p className="mb-3 text-sm text-muted-foreground">{t("gallery.realPhotos")}</p>
-              ) : (
-                <p className="mb-3 text-sm text-muted-foreground">
-                  {photos.length > 0 || cutout
-                    ? t("gallery.cutout")
-                    : t("gallery.noImages")}
-                </p>
-              )}
               <CarGallery
                 images={galleryImages}
                 alt={`${car.brand} ${car.model}`}
                 category={car.category}
               />
               {realPhotos.length === 0 && (
-                <p className="mt-3 text-sm text-muted-foreground">
+                <p className="mb-3 text-sm text-muted-foreground">
                   {t("gallery.askPhotos")}{" "}
                   <TrackedContactLink
                     href={WHATSAPP_URL}
@@ -314,6 +310,16 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
                     {t("gallery.askPhotosLink")}
                   </TrackedContactLink>
                   .
+                </p>
+              )}
+
+              {realPhotos.length > 0 ? (
+                <p className="mt-3 text-sm text-muted-foreground">{t("gallery.realPhotos")}</p>
+              ) : (
+                <p className="mb-3 text-sm text-muted-foreground">
+                  {photos.length > 0 || cutout
+                    ? t("gallery.cutout")
+                    : t("gallery.noImages")}
                 </p>
               )}
             </section>
@@ -429,27 +435,13 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
               <div className="mt-12">
                 <RelatedCars currentCar={car} />
               </div>
-
-              <section className="mt-14 border-y border-border bg-surface px-5 py-8 sm:px-8 sm:py-10" aria-labelledby="closing-heading">
-                <div className="flex flex-wrap items-center justify-between gap-5">
-                  <h2 id="closing-heading" className="max-w-[14ch] text-3xl font-semibold leading-tight tracking-tight text-foreground">
-                    {t("closing.heading")}
-                  </h2>
-                  <div className="flex flex-wrap gap-3">
-                    <Link href="#reserver" className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#F28C28] px-5 font-medium text-[#0B1220] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] focus-visible:ring-offset-2">
-                      {t("closing.request")}
-                    </Link>
-                    <TrackedContactLink href={WHATSAPP_URL} kind="whatsapp" uiLocation="vehicle_detail" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-md border border-foreground px-5 font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                      {t("closing.whatsapp")}
-                    </TrackedContactLink>
-                  </div>
-                </div>
-              </section>
             </div>
           </div>
         </Container>
+        <div id="final-cta">
+          <FinalCta />
+        </div>
       </main>
-      <SimpleFooter />
       <MobileReservationBar car={car} />
     </>
   );

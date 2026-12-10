@@ -284,7 +284,7 @@
     },
     "category": "Location de voiture",
     "loading": "Chargement de la fiche voiture",
-    "heading": "Location {brand} {model} {year}",
+    "heading": "Location {brand} <highlight>{model} {year}</highlight>",
     "deliveryLine": "Location avec livraison à l'aéroport ou à l'adresse de votre choix, de Tanger à Marrakech.",
     "gallery": {
       "ariaLabel": "Photos de la voiture",

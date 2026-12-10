@@ -269,7 +269,7 @@
     },
     "category": "كراء السيارات",
     "loading": "جارٍ تحميل تفاصيل السيارة",
-    "heading": "كراء {brand} {model} {year}",
+    "heading": "كراء {brand} <highlight>{model} {year}</highlight>",
     "deliveryLine": "التوصيل إلى المطار أو إلى عنوان تختاره، من طنجة إلى مراكش.",
     "gallery": {
       "ariaLabel": "صور السيارة",

@@ -269,7 +269,7 @@
     },
     "category": "Car rental",
     "loading": "Loading car details",
-    "heading": "Rent {brand} {model} {year}",
+    "heading": "Rent {brand} <highlight>{model} {year}</highlight>",
     "deliveryLine": "Delivery to the airport or an address of your choice, from Tangier to Marrakech.",
     "gallery": {
       "ariaLabel": "Car photos",
