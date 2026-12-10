@@ -371,7 +371,7 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
                 )}
               </section>
 
-              <section className="mt-12 border-t border-border pt-10" aria-labelledby="route-heading">
+              <section className="mt-12 pt-10" aria-labelledby="route-heading">
                 <h2 id="route-heading" className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                   {t("route.heading")}
                 </h2>
