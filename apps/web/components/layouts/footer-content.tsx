@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/container";
 import { TrackedContactLink } from "@/components/analytics/tracked-contact-link";
 import { DELIVERY_CITIES, type DeliveryCitySlug } from "@/lib/locations";
-import { isCityPageReady } from "@/lib/city-content";
+import { isCityPageReady, type CityPageSlug } from "@/lib/city-content";
 import { getLocalePathname } from "@/lib/seo/alternates";
 import { BrandWordmark } from "./brand-wordmark";
 
@@ -17,7 +17,10 @@ const CITY_LINKS = [
   { slug: "tanger", key: "tanger" },
   { slug: "berrechid", key: "berrechid" },
   { slug: "el-jadida", key: "elJadida" },
-] as const satisfies readonly { slug: DeliveryCitySlug; key: string }[];
+] as const satisfies readonly {
+  slug: DeliveryCitySlug | CityPageSlug;
+  key: string;
+}[];
 
 const SOCIAL_LINKS = [
   { key: "whatsapp", href: "https://wa.me/212673524015" },

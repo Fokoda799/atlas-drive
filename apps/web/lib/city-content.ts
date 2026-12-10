@@ -5,7 +5,7 @@ export const CITY_PAGE_SLUGS = [
   "rabat",
   "berrechid",
   "el-jadida",
-] as const satisfies readonly DeliveryCitySlug[];
+] as const;
 
 export type CityPageSlug = (typeof CITY_PAGE_SLUGS)[number];
 export type CityPageLocale = "fr" | "en" | "ar";
@@ -339,7 +339,7 @@ export const CITY_CONTENT = {
   }
 } satisfies Record<CityPageSlug, CityContentEntry>;
 
-export const CITY_PAGE_READINESS: Record<DeliveryCitySlug, boolean> = {
+export const CITY_PAGE_READINESS: Record<DeliveryCitySlug | CityPageSlug, boolean> = {
   tanger: CITY_CONTENT.tanger.ready,
   rabat: CITY_CONTENT.rabat.ready,
   casablanca: true,
@@ -401,6 +401,6 @@ export function isCityContentSlug(value: string): value is CityPageSlug {
   return CITY_PAGE_SLUGS.some((slug) => slug === value);
 }
 
-export function isCityPageReady(slug: DeliveryCitySlug): boolean {
+export function isCityPageReady(slug: DeliveryCitySlug | CityPageSlug): boolean {
   return CITY_PAGE_READINESS[slug];
 }

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Kelvo Cars, fiche voiture</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.page{font-family:'Readex Pro',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100%}
+.page *{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:-0.02em}
+.brand img{width:40px;height:auto;display:block}
+.brand b{font-weight:600}.brand span{font-weight:300}
+.tools{display:flex;align-items:center;gap:6px}
+.lang{color:var(--muted);text-decoration:none;font-size:15px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}
+.lang:hover{color:var(--ink)}
+.lang.on{color:var(--ink);font-weight:600}
+.iconbtn{width:44px;height:44px;border-radius:6px;border:1.5px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.crumbs{font-size:15px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs span{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font:inherit;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer;border:1.5px solid transparent;gap:8px}
+.btn.primary{background:var(--accent);color:var(--onaccent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.block{width:100%}
+.btn[disabled]{background:transparent;color:var(--muted);border-color:var(--line);cursor:not-allowed}
+.btn:focus-visible,.th:focus-visible,.iconbtn:focus-visible,.lang:focus-visible,.dseg button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.crumbs a:focus-visible,.stopl:focus-visible,.cell a:focus-visible,.wa:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1{margin:0;font-size:clamp(36px,4.6vw,60px);font-weight:600;letter-spacing:-0.04em;line-height:1.04}
+h1 span{font-weight:300}
+h2{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-0.03em;line-height:1.12}
+
+.head{padding:8px 0 28px}
+.catline{margin:0 0 10px;font-size:16px;color:var(--muted)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.chipav{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;background:var(--surface)}
+.chipav.no{color:var(--muted)}
+.sub{margin:14px 0 0;font-size:18px;color:var(--muted);max-width:56ch}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"g panel" "rest panel";column-gap:56px;align-items:start}
+.g{grid-area:g}
+.rest{grid-area:rest;min-width:0}
+.panelcol{grid-area:panel;position:sticky;top:20px}
+
+.stage{position:relative;aspect-ratio:16/10;background:var(--surface);border:1px solid var(--line);overflow:hidden;display:flex;align-items:flex-end}
+.ph{position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 16px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
+.ph svg{opacity:.35;width:46%;height:auto}
+.ph em{position:absolute;left:20px;bottom:16px;font-style:normal;background:var(--paper);padding:4px 10px;border-radius:4px;border:1px solid var(--line);color:var(--ink);font-size:14px}
+.cut{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;padding:0 0 0 7%}
+.cut svg{width:64%;height:auto;color:var(--ink);margin-bottom:4px;display:block}
+.road{position:absolute;left:0;right:0;bottom:10px;height:4px;background-image:repeating-linear-gradient(to right,var(--accent) 0 14px,transparent 14px 26px)}
+.stagenote{position:absolute;left:24px;top:20px;margin:0;font-size:14px;color:var(--muted);max-width:60%}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.th{position:relative;aspect-ratio:4/3;background:var(--surface);border:0;border-right:1px solid var(--line);border-top:1px solid var(--line);cursor:pointer;color:var(--muted);font:inherit;font-size:14px;padding:0}
+.th[aria-pressed="true"]{color:var(--ink);background:var(--paper)}
+.th[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:repeating-linear-gradient(to right,var(--accent) 0 12px,transparent 12px 20px)}
+.gcap{margin:12px 0 0;font-size:15px;color:var(--muted)}
+.wa{color:var(--ink);text-underline-offset:3px}
+
+.specs5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:40px 0 0;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs5 div{padding:18px 16px 18px 0}
+.specs5 div+div{border-left:1px solid var(--line);padding-left:18px}
+.specs5 dt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.specs5 dd{margin:6px 0 0;font-size:20px;font-weight:500;letter-spacing:-0.015em}
+
+.blk{padding:64px 0 0}
+.blk p{margin:16px 0 0;font-size:18px;color:var(--muted);max-width:62ch}
+.blk p b{color:var(--ink);font-weight:500}
+.feats{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.feats li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px}
+.feats svg{color:var(--accent);flex:none}
+
+.route{position:relative;margin-top:32px}
+.rail{position:absolute;left:calc(100% / 12);right:calc(100% / 12);top:6px;height:4px;background:repeating-linear-gradient(to right,var(--accent) 0 12px,transparent 12px 24px)}
+.stops{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.stops li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.stops i{width:16px;height:16px;border-radius:50%;background:var(--accent);margin-bottom:12px;position:relative;z-index:1}
+.stopl{color:var(--ink);font-size:17px;font-weight:500;text-decoration:none;letter-spacing:-0.01em;min-height:36px;display:inline-flex;align-items:center}
+.stopl:hover{text-decoration:underline}
+.stops small{font-size:13px;color:var(--muted);line-height:1.3}
+
+.know{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.know li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.know b{font-weight:500;font-size:17px}
+.know span{color:var(--muted);font-size:17px}
+
+.faq{margin-top:22px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-size:19px;font-weight:500;letter-spacing:-0.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:300;color:var(--muted);flex:none;width:28px;text-align:center}
+.faq details[open] summary::after{content:"\2212";color:var(--accent)}
+.faq details p{margin:0 0 20px;font-size:17px;color:var(--muted);max-width:60ch}
+
+.panel{background:var(--panel);color:var(--panelink);border:1px solid var(--line);border-radius:16px;padding:26px 26px 24px}
+.pprice{font-size:44px;font-weight:500;letter-spacing:-0.04em;line-height:1}
+.pprice small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--panelmuted);margin-left:6px}
+.pwhere{margin:14px 0 0;font-size:16px;color:var(--panelmuted)}
+.pwhere b{color:var(--panelink);font-weight:500}
+.pf{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.pf>label,.pf>span{font-size:14px;color:var(--panelmuted)}
+.pf select,.pf input{height:48px;border:1.5px solid #2E3B4F;background:transparent;color:var(--panelink);border-radius:6px;padding:0 14px;font:inherit;font-size:16px;width:100%}
+.pf select option{color:#0B1220}
+.dseg{display:flex;border:1.5px solid #2E3B4F;border-radius:6px;overflow:hidden;height:48px}
+.dseg button{flex:1 1 0;background:transparent;color:var(--panelink);border:0;font:inherit;font-size:16px;cursor:pointer}
+.dseg button[aria-pressed="true"]{background:var(--accent);color:var(--onaccent);font-weight:500}
+.dseg button:focus-visible{outline-offset:-3px}
+.pdates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ptotal{margin-top:20px;padding-top:16px;border-top:1px solid #1D2838;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ptotal b{font-size:26px;font-weight:500;letter-spacing:-0.025em}
+.ptotal span{font-size:15px;color:var(--panelmuted)}
+.pnote{margin:6px 0 0;font-size:14px;color:var(--panelmuted)}
+.pcta{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.panel .btn.ghost{color:var(--panelink);border-color:var(--panelink)}
+.panel .btn[disabled]{border-color:#2E3B4F;color:var(--panelmuted)}
+.pfine{margin:16px 0 0;font-size:14px;color:var(--panelmuted)}
+
+.sec{padding:88px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line);margin-top:28px}
+.cell{position:relative;display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.cell:hover{background:var(--surface)}
+.art{position:relative;height:150px;display:flex;align-items:flex-end;padding:0 0 0 28px;color:var(--ink);overflow:hidden}
+.art svg{width:210px;height:auto;display:block;transition:transform .6s cubic-bezier(.6,.1,.2,1)}
+.cell:hover .art svg,.cell:focus-within .art svg{transform:translateX(18px)}
+.cat{position:absolute;top:18px;left:28px;font-size:15px;color:var(--muted)}
+.cbody{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:18px 28px 24px;flex-wrap:wrap}
+.cbody h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-0.025em;line-height:1.15}
+.cbody h3 span{font-weight:300}
+.cbody p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.cprice{font-size:26px;font-weight:500;letter-spacing:-0.03em;line-height:1;text-align:right}
+.cprice small{display:block;margin-top:5px;font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
+.cell a.stretch{position:absolute;inset:0;z-index:1;font-size:0}
+
+.cta{background:var(--panel);color:var(--panelink);border-top:1px solid var(--line);margin-top:96px}
+.cta .wrap{display:flex;gap:40px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:72px;padding-bottom:72px}
+.cta h2{font-size:clamp(30px,4vw,52px);letter-spacing:-0.04em;line-height:1.05;max-width:14ch}
+.cta .btn.ghost{color:var(--panelink);border-color:var(--panelink)}
+.foot{padding:64px 0 40px;color:var(--muted);font-size:15px}
+.fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.fcols h4{margin:0 0 14px 0;font-size:15px;font-weight:600;color:var(--ink)}
+.fcols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.fcols a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+.fcols a:hover{color:var(--ink);text-decoration:underline}
+.foot p{margin:12px 0 0 0;max-width:36ch}
+.fbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.mbar{display:none}
+
+@media (max-width:1000px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+.wrap{padding:0 20px}
+.crumbs{display:none}
+.head{padding:8px 0 20px}
+.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"g" "panel" "rest"}
+.panelcol{position:static;margin-top:28px}
+.panel{padding:22px 20px 20px}
+.thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.th{font-size:0}
+.specs5{grid-template-columns:1fr 1fr;margin-top:32px}
+.specs5 div{padding:16px 12px 16px 0}
+.specs5 div:nth-child(2n+1){border-left:0;padding-left:0}
+.specs5 div:nth-child(2n){border-left:1px solid var(--line);padding-left:16px}
+.specs5 div:nth-child(n+3){border-top:1px solid var(--line)}
+.blk{padding-top:48px}
+.feats{grid-template-columns:1fr}
+.rail{display:none}
+.stops{grid-template-columns:1fr 1fr;gap:4px 16px}
+.stops li{flex-direction:row;text-align:left;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+.stops i{margin:0;width:12px;height:12px;flex:none}
+.stops small{display:none}
+.know li{grid-template-columns:1fr;gap:4px}
+.sec{padding-top:56px}
+.grid{grid-template-columns:1fr}
+.art{padding-left:20px}
+.cat{left:20px}
+.cbody{padding:16px 20px 22px}
+.cta{margin-top:64px}
+.cta .wrap{padding-top:56px;padding-bottom:56px}
+.fcols{grid-template-columns:1fr 1fr;gap:32px}
+.fcols .fbrand{grid-column:1 / -1}
+.mbar{display:flex;position:sticky;bottom:0;z-index:5;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--paper);border-top:1px solid var(--line)}
+.mbar .p{font-size:24px;font-weight:500;letter-spacing:-0.03em;line-height:1}
+.mbar .p small{display:block;margin-top:4px;font-size:13px;color:var(--muted);font-weight:400;letter-spacing:0}
+}
+@media (prefers-reduced-motion:reduce){.art svg{transition:none!important}}
+</style>
+</helmet>
+<div class="page" style="--paper:{{c.paper}};--surface:{{c.surface}};--ink:{{c.ink}};--muted:{{c.muted}};--line:{{c.line}};--panel:{{c.panel}};--panelink:{{c.panelink}};--panelmuted:{{c.panelmuted}};--accent:#F28C28;--onaccent:#0B1220">
+
+<header class="wrap">
+<div class="bar">
+<div class="brand"><img src="{{logoSrc}}" alt="" width="40"><div><b>Kelvo</b><span>Cars</span></div></div>
+<div class="tools">
+<a class="lang on" href="#" aria-current="true">FR</a>
+<a class="lang" href="#">EN</a>
+<a class="lang" href="#">AR</a>
+<button class="iconbtn" type="button" aria-label="Changer de thème" onClick="{{toggleTheme}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg>
+</button>
+</div>
+</div>
+</header>
+
+<main>
+<div class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="#">Accueil</a> / <a href="#">Nos voitures</a> / <span aria-current="page">Dacia Logan</span></nav>
+
+<section class="head">
+<p class="catline">Économique</p>
+<div class="hrow">
+<h1>Location Dacia <span>Logan 2023</span></h1>
+<p class="chipav {{availClass}}">
+<sc-if value="{{isAvail}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Disponible pour vos dates</sc-if>
+<sc-if value="{{isUnavail}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Disponible dès le 18 déc.</sc-if>
+</p>
+</div>
+<p class="sub">Location avec livraison à l'aéroport ou à l'adresse de votre choix, de Tanger à Marrakech.</p>
+</section>
+
+<div class="layout">
+<section class="g" aria-label="Photos de la voiture">
+<div class="stage">
+<sc-if value="{{showPhotos}}" hint-placeholder-val="{{ true }}">
+<div class="ph" role="img" aria-label="Dacia Logan 2023, photo {{photoNo}} sur 5"><svg viewBox="0 0 320 122" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 88V72Q24 62 36 60L74 54L104 30Q108 26 114 26H196Q204 26 210 32L232 54L284 60Q298 62 298 76V88"></path><path d="M24 88H56M108 88H212M264 88H298"></path><circle cx="82" cy="90" r="19"></circle><circle cx="238" cy="90" r="19"></circle></svg><em>{{photoLabel}}</em></div>
+</sc-if>
+<sc-if value="{{showCutout}}" hint-placeholder-val="{{ false }}">
+<p class="stagenote">Image non contractuelle, véhicule similaire</p>
+<div class="cut">
+<svg viewBox="0 0 320 122" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Dacia Logan, illustration"><path d="M24 88V72Q24 62 36 60L74 54L104 30Q108 26 114 26H196Q204 26 210 32L232 54L284 60Q298 62 298 76V88"></path><path d="M24 88H56M108 88H212M264 88H298"></path><circle cx="82" cy="90" r="19"></circle><circle cx="82" cy="90" r="6"></circle><circle cx="238" cy="90" r="19"></circle><circle cx="238" cy="90" r="6"></circle><path d="M110 34L92 54H150V34Z"></path><path d="M158 34V54H220L200 34Z"></path></svg>
+</div>
+<span class="road" aria-hidden="true"></span>
+</sc-if>
+</div>
+
+<sc-if value="{{showPhotos}}" hint-placeholder-val="{{ true }}">
+<div class="thumbs" role="group" aria-label="Choisir une photo">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="5">
+<button class="th" type="button" aria-pressed="{{t.on}}" aria-label="Voir la photo {{t.n}}" onClick="{{t.pick}}">{{t.n}}</button>
+</sc-for>
+</div>
+<p class="gcap">Photos de la voiture réelle.</p>
+</sc-if>
+<sc-if value="{{showCutout}}" hint-placeholder-val="{{ false }}">
+<p class="gcap">Vous voulez voir la voiture réelle avant de réserver ? <a class="wa" href="#">Demandez des photos sur WhatsApp</a>.</p>
+</sc-if>
+</section>
+
+<aside class="panelcol" aria-labelledby="res-t">
+<div class="panel">
+<h2 id="res-t" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Demander cette voiture</h2>
+<div class="pprice">350 MAD<small>par jour</small></div>
+<p class="pwhere">Livraison <b>{{summary}}</b></p>
+
+<div class="pf"><span id="p-lieu">Lieu de livraison</span>
+<div class="dseg" role="group" aria-labelledby="p-lieu">
+<button type="button" aria-pressed="{{airportOn}}" onClick="{{pickAirport}}">Aéroport</button>
+<button type="button" aria-pressed="{{addressOn}}" onClick="{{pickAddress}}">Adresse</button>
+</div></div>
+<div class="pf"><label for="p-city">Ville</label>
+<select id="p-city" onChange="{{pickCity}}">
+<sc-for list="{{cityOptions}}" as="o" hint-placeholder-count="6"><option value="{{o.value}}" selected="{{o.selected}}">{{o.name}}</option></sc-for>
+</select></div>
+<div class="pdates">
+<div class="pf"><label for="p-d1">Début</label><input id="p-d1" type="text" readonly value="12 déc. 2026"></div>
+<div class="pf"><label for="p-d2">Fin</label><input id="p-d2" type="text" readonly value="15 déc. 2026"></div>
+</div>
+
+<div class="ptotal"><span>3 jours × 350 MAD</span><b>1 050 MAD</b></div>
+<p class="pnote">Livraison en plus, tarif selon la zone, annoncé à la confirmation.</p>
+
+<div class="pcta">
+<sc-if value="{{isAvail}}" hint-placeholder-val="{{ true }}"><a class="btn primary block" href="#">Demander cette voiture</a></sc-if>
+<sc-if value="{{isUnavail}}" hint-placeholder-val="{{ false }}"><button class="btn block" type="button" disabled>Indisponible à ces dates</button></sc-if>
+<a class="btn ghost block" href="#">Écrire sur WhatsApp</a>
+</div>
+<p class="pfine">Aucun paiement en ligne. Le paiement se fait en espèces à la remise. Réponse tous les jours de 8h à 22h, heure du Maroc.</p>
+</div>
+</aside>
+
+<div class="rest">
+<dl class="specs5">
+<div><dt><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .6 3.5 2.4 3.5 5.5"></path></svg>Places</dt><dd>5</dd></div>
+<div><dt><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path></svg>Boîte</dt><dd>Manuelle</dd></div>
+<div><dt><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"></path><path d="M3 21h14M15 10h2.5a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9l-3-3"></path><path d="M8 8h4"></path></svg>Carburant</dt><dd>Diesel</dd></div>
+<div><dt><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v14"></path><path d="M5 12h14M9 9v1.5"></path></svg>Portes</dt><dd>4</dd></div>
+<div><dt><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Année</dt><dd>2023</dd></div>
+</dl>
+
+<section class="blk" aria-labelledby="desc-t">
+<h2 id="desc-t">Louer une Dacia Logan avec livraison</h2>
+<p>La Dacia Logan est une <b>berline simple et robuste</b>, pensée pour les longs trajets comme pour la ville. Elle a cinq places, une grande malle et un moteur diesel, un bon choix pour une famille ou quatre personnes avec leurs bagages.</p>
+<p>Nous vous la livrons à l'aéroport ou à l'adresse de votre choix, de Tanger à Marrakech. Vous la récupérez prête à rouler, le contrat est signé à la remise et vous payez en espèces.</p>
+</section>
+
+<section class="blk" aria-labelledby="eq-t">
+<h2 id="eq-t">Équipements</h2>
+<ul class="feats">
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Climatisation</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Bluetooth</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Prise USB</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Caméra de recul</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Régulateur de vitesse</li>
+</ul>
+</section>
+
+<section class="blk" aria-labelledby="liv-t">
+<h2 id="liv-t">Livrée là où vous êtes</h2>
+<p>Choisissez l'aéroport ou votre adresse. Le tarif de livraison dépend de la zone. Nous vous l'annonçons avant la confirmation.</p>
+<div class="route">
+<div class="rail" aria-hidden="true"></div>
+<ul class="stops">
+<li><i></i><a class="stopl" href="#">Tanger</a><small>Aéroport Ibn Battouta</small></li>
+<li><i></i><a class="stopl" href="#">Rabat</a><small>Aéroport Rabat-Salé</small></li>
+<li><i></i><a class="stopl" href="#">Casablanca</a><small>Aéroport Mohammed V</small></li>
+<li><i></i><a class="stopl" href="#">Berrechid</a><small>À l'adresse</small></li>
+<li><i></i><a class="stopl" href="#">El Jadida</a><small>À l'adresse</small></li>
+<li><i></i><a class="stopl" href="#">Marrakech</a><small>Aéroport Ménara</small></li>
+</ul>
+</div>
+</section>
+
+<section class="blk" aria-labelledby="know-t">
+<h2 id="know-t">Avant de réserver</h2>
+<ul class="know">
+<li><b>Conducteur</b><span>18 ans minimum, permis de conduire de plus de 2 ans.</span></li>
+<li><b>Paiement</b><span>En espèces, pour la location et pour la caution.</span></li>
+<li><b>Contrat</b><span>Signé à la remise de la voiture.</span></li>
+<li><b>Assurance</b><span>Assurance tous risques. La part non couverte reste à la charge du locataire.</span></li>
+</ul>
+</section>
+
+<section class="blk" aria-labelledby="faq-t">
+<h2 id="faq-t">Questions sur la Dacia Logan</h2>
+<div class="faq">
+<details open><summary>Où livrez-vous la Dacia Logan ?</summary><p>À l'aéroport ou à l'adresse de votre choix, à Tanger, Rabat, Casablanca, Berrechid, El Jadida et Marrakech. La livraison est payante, selon la zone.</p></details>
+<details><summary>Comment se passe le paiement ?</summary><p>Il n'y a pas de paiement en ligne. Vous payez la location et la caution en espèces, à la remise de la voiture.</p></details>
+<details><summary>Quelles conditions pour conduire ?</summary><p>Avoir 18 ans minimum et un permis de conduire de plus de 2 ans. Le contrat est signé à la remise.</p></details>
+<details><summary>Puis-je voir la voiture avant de réserver ?</summary><p>Oui, écrivez-nous sur WhatsApp et nous vous envoyons des photos de la voiture. Nous répondons de 8h à 22h, heure du Maroc.</p></details>
+</div>
+</section>
+</div>
+</div>
+
+<section class="sec" aria-labelledby="rel-t">
+<h2 id="rel-t">D'autres voitures à louer</h2>
+<ul class="grid" style="list-style:none;padding:0">
+<li style="display:contents"><article class="cell"><div class="art"><span class="cat">Économique</span>
+<svg viewBox="0 0 320 122" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 88V72Q24 62 36 60L74 54L104 30Q108 26 114 26H196Q204 26 210 32L232 54L284 60Q298 62 298 76V88"></path><path d="M24 88H56M108 88H212M264 88H298"></path><circle cx="82" cy="90" r="19"></circle><circle cx="82" cy="90" r="6"></circle><circle cx="238" cy="90" r="19"></circle><circle cx="238" cy="90" r="6"></circle></svg>
+<span class="road" style="bottom:6px" aria-hidden="true"></span></div>
+<div class="cbody"><div><h3>Renault <span>Clio 5</span></h3><p>5 places, manuelle, essence</p></div><div class="cprice">380 MAD<small>par jour</small></div></div>
+<a class="stretch" href="#">Renault Clio 5</a></article></li>
+<li style="display:contents"><article class="cell"><div class="art"><span class="cat">Berline</span>
+<svg viewBox="0 0 320 122" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 88V76Q14 66 26 64L70 58L110 36Q116 32 124 32H176Q186 32 192 38L212 56H262L294 62Q306 64 306 78V88"></path><path d="M14 88H52M108 88H220M276 88H306"></path><circle cx="80" cy="90" r="19"></circle><circle cx="80" cy="90" r="6"></circle><circle cx="248" cy="90" r="19"></circle><circle cx="248" cy="90" r="6"></circle></svg>
+<span class="road" style="bottom:6px" aria-hidden="true"></span></div>
+<div class="cbody"><div><h3>Hyundai <span>Accent</span></h3><p>5 places, automatique, essence</p></div><div class="cprice">480 MAD<small>par jour</small></div></div>
+<a class="stretch" href="#">Hyundai Accent</a></article></li>
+<li style="display:contents"><article class="cell"><div class="art"><span class="cat">SUV</span>
+<svg viewBox="0 0 320 122" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 90V68Q18 58 30 56L66 52L90 24Q94 20 100 20H214Q222 20 228 26L248 52L286 58Q302 60 302 74V90"></path><path d="M18 90H54M110 90H212M268 90H302"></path><circle cx="82" cy="92" r="21"></circle><circle cx="82" cy="92" r="7"></circle><circle cx="240" cy="92" r="21"></circle><circle cx="240" cy="92" r="7"></circle></svg>
+<span class="road" style="bottom:6px" aria-hidden="true"></span></div>
+<div class="cbody"><div><h3>Dacia <span>Duster</span></h3><p>5 places, manuelle, diesel</p></div><div class="cprice">550 MAD<small>par jour</small></div></div>
+<a class="stretch" href="#">Dacia Duster</a></article></li>
+</ul>
+</section>
+</div>
+
+<section class="cta">
+<div class="wrap">
+<h2>Dites-nous où et quand.</h2>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn primary" href="#">Envoyer ma demande</a>
+<a class="btn ghost" href="#">Écrire sur WhatsApp</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap">
+<div class="fcols">
+<div class="fbrand">
+<div class="brand" style="color:var(--ink)"><img src="{{logoSrc}}" alt="" width="32"><div><b>Kelvo</b><span>Cars</span></div></div>
+<p>Location de voiture au Maroc, avec livraison de Tanger à Marrakech. Réponse tous les jours de 8h à 22h, heure du Maroc.</p>
+</div>
+<div><h4>Villes</h4><ul><li><a href="#">Casablanca</a></li><li><a href="#">Rabat</a></li><li><a href="#">Marrakech</a></li><li><a href="#">Tanger</a></li><li><a href="#">Berrechid</a></li><li><a href="#">El Jadida</a></li></ul></div>
+<div><h4>Kelvo Cars</h4><ul><li><a href="#">Nos voitures</a></li><li><a href="#">Conditions de location</a></li><li><a href="#">Questions fréquentes</a></li><li><a href="#">À propos</a></li><li><a href="#">Contact</a></li></ul></div>
+<div><h4>Informations légales</h4><ul><li><a href="#">Conditions d'utilisation</a></li><li><a href="#">Politique de confidentialité</a></li><li><a href="#">Politique d'annulation</a></li><li><a href="#">Mentions légales</a></li></ul></div>
+</div>
+<div class="fbar"><span>© 2026 Kelvo Cars</span><span>Français · English · العربية</span></div>
+</div>
+</footer>
+
+<div class="mbar">
+<div class="p">350 MAD<small>par jour, livraison en plus</small></div>
+<a class="btn primary" href="#">Demander</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"gallery":{"editor":"enum","options":["photos","cutout"],"default":"photos"},"available":{"editor":"enum","options":["yes","no"],"default":"yes"},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { city: 2, delivery: 'airport', photo: 0, theme: null };
+  }
+  renderVals() {
+    const S = this.state;
+    const theme = S.theme || this.props.theme || 'light';
+    const gallery = this.props.gallery || 'photos';
+    const avail = (this.props.available || 'yes') !== 'no';
+    const light = { paper: '#EEF0F2', surface: '#FFFFFF', ink: '#0B1220', muted: '#566170', line: '#CDD3DA', panel: '#0B1220', panelink: '#F2F4F6', panelmuted: '#9AA5B3' };
+    const dark = { paper: '#0A0F16', surface: '#121926', ink: '#F2F4F6', muted: '#9AA5B3', line: '#243041', panel: '#05080D', panelink: '#F2F4F6', panelmuted: '#9AA5B3' };
+    const names = ['Tanger', 'Rabat', 'Casablanca', 'Berrechid', 'El Jadida', 'Marrakech'];
+    const airports = ['Aéroport Ibn Battouta', 'Aéroport Rabat-Salé', 'Aéroport Mohammed V', '', '', 'Aéroport Ménara'];
+    const hasAirport = !!airports[S.city];
+    const where = S.delivery === 'airport'
+      ? (hasAirport ? airports[S.city] + ', ' + names[S.city] : "Pas d'aéroport à " + names[S.city] + ', livraison à l\'adresse')
+      : 'Adresse à ' + names[S.city];
+    const labels = ['Vue de profil', 'Trois quarts avant', 'Arrière', 'Tableau de bord', 'Coffre'];
+    return {
+      c: theme === 'dark' ? dark : light,
+      logoSrc: theme === 'dark' ? '/_blob/152f03f6ff5b742796e2af17b888b292' : '/_blob/9abaf60b2ab504f47630c27f9e2ba0ad',
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      showPhotos: gallery === 'photos', showCutout: gallery === 'cutout',
+      photoNo: S.photo + 1, photoLabel: 'Photo ' + (S.photo + 1) + ' sur 5, ' + labels[S.photo].toLowerCase(),
+      thumbs: labels.map((l, i) => ({ n: i + 1, on: i === S.photo, pick: () => this.setState({ photo: i }) })),
+      isAvail: avail, isUnavail: !avail, availClass: avail ? '' : 'no',
+      summary: where + ', 12 au 15 déc.',
+      airportOn: S.delivery === 'airport', addressOn: S.delivery === 'address',
+      pickAirport: () => this.setState({ delivery: 'airport' }),
+      pickAddress: () => this.setState({ delivery: 'address' }),
+      cityOptions: names.map((name, i) => ({ name, value: String(i), selected: i === S.city })),
+      pickCity: (e) => this.setState({ city: Number(e.target.value) })
+    };
+  }
+}
+</script>
+</body>
+</html>

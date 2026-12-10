@@ -43,6 +43,24 @@ Customers should be able to:
 
 The rental team should be able to manage the fleet and reservations through a protected admin dashboard.
 
+## Local development
+
+Install dependencies from the repository root, then start both the NestJS API and Next.js frontend with:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+The frontend runs at `http://localhost:3000` and the API at `http://localhost:3001`. Make sure the app environment files and database are configured before starting the API.
+
+Run both apps' production builds or TypeScript checks from the root with:
+
+```bash
+pnpm build
+pnpm typecheck
+```
+
 ---
 
 ## 🎯 Goals

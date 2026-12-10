@@ -46,7 +46,10 @@ interface CarSketchProps {
 }
 
 export function CarSketch({ category, className, variant = "image" }: CarSketchProps) {
-  const shape = CATEGORY_SHAPE[category ?? category?.toLowerCase() ?? ""] ?? "economy";
+  const shape =
+    CATEGORY_SHAPE[category ?? ""] ??
+    CATEGORY_SHAPE[category?.toLowerCase() ?? ""] ??
+    "economy";
 
   if (variant === "silhouette") {
     return (
