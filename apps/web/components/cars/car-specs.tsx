@@ -1,31 +1,38 @@
-import { Gauge, Fuel, Users, Snowflake, Calendar, Route } from "lucide-react";
+import { Calendar, Cog, DoorOpen, Fuel, Users } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export interface SpecItem {
   key: string;
   label: string;
-
-  
   value: string;
-  icon: "transmission" | "fuel" | "seats" | "ac" | "year" | "mileage";
+  icon: "transmission" | "fuel" | "seats" | "doors" | "year";
 }
 
-const ICONS = { transmission: Gauge, fuel: Fuel, seats: Users, ac: Snowflake, year: Calendar, mileage: Route };
+const ICONS = {
+  transmission: Cog,
+  fuel: Fuel,
+  seats: Users,
+  doors: DoorOpen,
+  year: Calendar,
+};
 
 export function CarSpecs({ items }: { items: SpecItem[] }) {
   return (
-    <dl className="flex flex-wrap gap-4 lg:flex-nowrap">
+    <dl
+      className={cn(
+        "car-detail-specs grid grid-cols-2",
+        items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5",
+      )}
+    >
       {items.map((item) => {
         const Icon = ICONS[item.icon];
         return (
-          <div
-            key={item.key}
-            className="min-w-0 flex-1 basis-[calc(50%-0.5rem)] rounded-xl border border-border bg-surface p-4 sm:basis-[calc(33.333%-0.667rem)] lg:basis-0"
-          >
-            <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-              <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
-              <span className="truncate">{item.label}</span>
+          <div key={item.key} className="min-w-0">
+            <dt className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Icon aria-hidden="true" className="h-[17px] w-[17px] shrink-0" />
+              <span>{item.label}</span>
             </dt>
-            <dd className="mt-1.5 truncate text-sm font-semibold text-foreground">{item.value}</dd>
+            <dd className="mt-1 text-xl font-medium text-foreground">{item.value}</dd>
           </div>
         );
       })}

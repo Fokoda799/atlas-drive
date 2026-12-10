@@ -6,14 +6,14 @@ import { Check } from "lucide-react";
 import { CarAvailabilityBadge } from "@/components/cars/car-availability-badge";
 import { CarGallery } from "@/components/cars/car-gallery";
 import { CarReservationCard } from "@/components/cars/car-reservation-card";
+import { CarSpecs, type SpecItem } from "@/components/cars/car-specs";
 import { MobileReservationBar } from "@/components/cars/mobile-reservation-bar";
 import { RelatedCars } from "@/components/cars/related-cars";
 import { SimpleNavbar } from "@/components/layouts/simple-navbar";
-import { SimpleFooter } from "@/components/layouts/simple-footer";
 import { TrackVehicleView } from "@/components/analytics/track-car-view";
 import { TrackedContactLink } from "@/components/analytics/tracked-contact-link";
 import { getCarById } from "@/lib/api/cars";
-import { CITY_CONTENT, type CityPageSlug } from "@/lib/city-content";
+import { isCityPageReady } from "@/lib/city-content";
 import type { PublicCarDto, CarFeature } from "@/lib/types";
 import { buildLocaleAlternates, getLocalePathname } from "@/lib/seo/alternates";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
@@ -59,11 +59,7 @@ const DESCRIPTION_VARIANTS = [
 ] as const;
 
 function getCityPagePath(slug: (typeof ROUTE_STOPS)[number]["slug"]): string | null {
-  if (slug === "casablanca" || slug === "marrakech") {
-    return `/location-voiture/${slug}`;
-  }
-  const city = CITY_CONTENT[slug as CityPageSlug];
-  return city?.ready ? `/location-voiture/${slug}` : null;
+  return isCityPageReady(slug) ? `/location-voiture/${slug}` : null;
 }
 
 function preserveQuery(search: Record<string, string | string[] | undefined>) {
@@ -184,14 +180,16 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
   const canonicalPath = `${PATH}${segment}`;
   const canonicalUrl = `${SITE_URL}${getLocalePathname(locale, canonicalPath)}`;
   const allImages = car.images ?? [];
-  const photos = allImages
-    .filter((image) => (image.kind ?? "PHOTO") === "PHOTO")
+  const realPhotos = allImages
+    .filter(
+      (image) =>
+        (image.kind ?? "PHOTO") === "PHOTO" && !(image.isIllustrative ?? false),
+    )
     .sort((a, b) => a.position - b.position);
-  const realPhotos = photos.filter((image) => !(image.isIllustrative ?? false));
   const cutout = allImages
     .filter((image) => image.kind === "CUTOUT")
     .sort((a, b) => a.position - b.position)[0];
-  const galleryImages = photos.length > 0 ? photos : cutout ? [cutout] : [];
+  const galleryImages = realPhotos.length > 0 ? realPhotos : cutout ? [cutout] : [];
   const descriptionParagraphs = await getVisibleDescription(car, locale, t, tHero, tCar);
   const shownDescription = descriptionParagraphs.join(" ");
   const year = car.year ? String(car.year) : "";
@@ -199,13 +197,18 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
   const transmission = tCar(`transmission.${car.transmission}`);
   const fuel = tCar(`fuelType.${car.fuelType}`);
 
-  const specItems = [
-    { key: "seats", label: t("specs.seats"), value: String(car.seats) },
-    { key: "transmission", label: t("specs.transmission"), value: transmission },
-    { key: "fuel", label: t("specs.fuel"), value: fuel },
-    { key: "doors", label: t("specs.doors"), value: String(car.doors) },
+  const specItems: SpecItem[] = [
+    { key: "seats", label: t("specs.seats"), value: String(car.seats), icon: "seats" },
+    {
+      key: "transmission",
+      label: t("specs.transmission"),
+      value: transmission,
+      icon: "transmission",
+    },
+    { key: "fuel", label: t("specs.fuel"), value: fuel, icon: "fuel" },
+    { key: "doors", label: t("specs.doors"), value: String(car.doors), icon: "doors" },
     ...(car.year !== null
-      ? [{ key: "year", label: t("specs.year"), value: String(car.year) }]
+      ? [{ key: "year", label: t("specs.year"), value: String(car.year), icon: "year" as const }]
       : []),
   ];
 
@@ -249,8 +252,8 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
   return (
     <>
       <SimpleNavbar />
-      <main className="pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
-        <Container className="max-w-300 px-5 pt-4 sm:px-6 lg:px-10">
+      <main className="pt-[calc(var(--navbar-h)_+_24px)] pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
+        <Container className="max-w-300 px-5 sm:px-6 lg:px-10">
           <TrackVehicleView car={car} uiLocation="vehicle_detail" />
           <script
             type="application/ld+json"
@@ -261,11 +264,14 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
             dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
           />
 
-          <nav aria-label={t("breadcrumb.label")} className="mb-5 text-sm text-muted-foreground">
+          <nav
+            aria-label={t("breadcrumb.label")}
+            className="mb-5 hidden text-[15px] text-muted-foreground md:block"
+          >
             <ol className="flex min-h-8 flex-wrap items-center gap-2">
-              <li><Link className="rounded-sm hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href={getLocalePathname(locale, "/")}>{t("breadcrumb.home")}</Link></li>
+              <li><Link className="inline-flex min-h-8 items-center hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href={getLocalePathname(locale, "/")}>{t("breadcrumb.home")}</Link></li>
               <li aria-hidden="true">/</li>
-              <li><Link className="rounded-sm hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href={getLocalePathname(locale, "/cars")}>{t("breadcrumb.cars")}</Link></li>
+              <li><Link className="inline-flex min-h-8 items-center hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href={getLocalePathname(locale, "/cars")}>{t("breadcrumb.cars")}</Link></li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="text-foreground">{car.brand} {car.model}</li>
             </ol>
@@ -289,8 +295,11 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">{t("deliveryLine")}</p>
           </header>
 
-          <div className="grid grid-cols-1 items-start gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1fr)_380px]">
-            <section aria-label={t("gallery.ariaLabel")} className="min-w-0 lg:col-start-1 lg:row-start-1">
+          <div className="car-detail-layout">
+            <section
+              aria-label={t("gallery.ariaLabel")}
+              className="car-detail-gallery-area"
+            >
               <CarGallery
                 images={galleryImages}
                 alt={`${car.brand} ${car.model}`}
@@ -305,7 +314,7 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
                     uiLocation="vehicle_detail"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center rounded-sm text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="inline-flex min-h-11 items-center text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     {t("gallery.askPhotosLink")}
                   </TrackedContactLink>
@@ -313,18 +322,15 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
                 </p>
               )}
 
-              {realPhotos.length > 0 ? (
+              {realPhotos.length > 0 && (
                 <p className="mt-3 text-sm text-muted-foreground">{t("gallery.realPhotos")}</p>
-              ) : (
-                <p className="mb-3 text-sm text-muted-foreground">
-                  {photos.length > 0 || cutout
-                    ? t("gallery.cutout")
-                    : t("gallery.noImages")}
-                </p>
+              )}
+              {realPhotos.length === 0 && galleryImages.length === 0 && (
+                <p className="mt-3 text-sm text-muted-foreground">{t("gallery.noImages")}</p>
               )}
             </section>
 
-            <aside className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-5">
+            <aside className="car-detail-panel-area">
               <CarReservationCard
                 car={car}
                 pricePerDay={car.pricePerDay}
@@ -335,17 +341,10 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
               />
             </aside>
 
-            <div className="min-w-0 lg:col-start-1 lg:row-start-2">
-              <dl className="my-8 grid grid-cols-2 border-y border-border sm:grid-cols-3 lg:grid-cols-5">
-                {specItems.map((item) => (
-                  <div key={item.key} className="border-b border-border py-4 pe-3 last:border-b-0 sm:border-b-0 sm:py-5 sm:pe-4 sm:[&:nth-child(n+4)]:border-t lg:border-t-0 lg:pe-5">
-                    <dt className="text-sm text-muted-foreground">{item.label}</dt>
-                    <dd className="mt-1 text-lg font-medium text-foreground">{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="car-detail-rest-area">
+              <CarSpecs items={specItems} />
 
-              <section className="border-t border-border pt-10" aria-labelledby="car-description-heading">
+              <section className="mt-10" aria-labelledby="car-description-heading">
                 <h2 id="car-description-heading" className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                   {t("description.heading", { brand: car.brand, model: car.model })}
                 </h2>
@@ -362,7 +361,7 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
                   <ul className="mt-5 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
                     {featureLabels.map((label, index) => (
                       <li key={`${car.features[index]}-${label}`} className="flex min-h-12 items-center gap-3 border-b border-border py-3 text-foreground">
-                        <Check aria-hidden="true" className="h-5 w-5 shrink-0 text-[#F28C28]" />
+                        <Check aria-hidden="true" className="h-5 w-5 shrink-0 text-[var(--accent)]" />
                         {label}
                       </li>
                     ))}
@@ -377,25 +376,31 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
                   {t("route.heading")}
                 </h2>
                 <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{t("route.description")}</p>
-                <div className="relative mt-8">
-                  <span aria-hidden="true" className="absolute inset-x-[8%] top-2 hidden h-1 bg-[repeating-linear-gradient(to_right,#F28C28_0_12px,transparent_12px_24px)] sm:block" />
-                  <ul className="relative grid grid-cols-1 gap-x-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-8">
+                  <ul className="car-detail-route-list">
                     {ROUTE_STOPS.map((stop) => {
                       const cityPath = getCityPagePath(stop.slug);
                       const name = tHero(stop.nameKey);
                       return (
-                        <li key={stop.slug} className="flex min-h-16 items-center gap-3 border-b border-border py-3 sm:flex-col sm:items-center sm:justify-start sm:border-0 sm:pt-0 sm:text-center">
-                          <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-[#F28C28] sm:mb-2 sm:h-4 sm:w-4" />
-                          {cityPath ? (
-                            <Link href={getLocalePathname(locale, cityPath)} className="min-h-11 rounded-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                              {name}
-                            </Link>
-                          ) : (
-                            <span className="min-h-11 content-center font-medium text-foreground">{name}</span>
-                          )}
-                          <span className="text-sm text-muted-foreground">
-                            {"airportKey" in stop ? tHero(stop.airportKey) : t("route.address")}
-                          </span>
+                        <li key={stop.slug}>
+                          <span aria-hidden="true" className="car-detail-route-dot" />
+                          <div className="car-detail-route-content">
+                            {cityPath ? (
+                              <Link
+                                href={getLocalePathname(locale, cityPath)}
+                                className="car-detail-route-label font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                              >
+                                {name}
+                              </Link>
+                            ) : (
+                              <span className="car-detail-route-label font-medium text-foreground">
+                                {name}
+                              </span>
+                            )}
+                            <span className="block text-xs leading-snug text-muted-foreground">
+                              {"airportKey" in stop ? tHero(stop.airportKey) : t("route.address")}
+                            </span>
+                          </div>
                         </li>
                       );
                     })}
@@ -424,7 +429,7 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
                     <details key={key} className="group border-b border-border">
                       <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 text-start text-lg font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
                         {t(`faq.${key}Question`)}
-                        <span aria-hidden="true" className="shrink-0 text-2xl font-light text-muted-foreground group-open:text-[#F28C28]">+</span>
+                        <span aria-hidden="true" className="shrink-0 text-2xl font-light text-muted-foreground group-open:text-[var(--accent)]">+</span>
                       </summary>
                       <p className="max-w-3xl pb-5 pe-8 leading-relaxed text-muted-foreground">{t(`faq.${key}Answer`)}</p>
                     </details>
@@ -432,10 +437,10 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
                 </div>
               </section>
 
-              <div className="mt-12">
-                <RelatedCars currentCar={car} />
-              </div>
             </div>
+          </div>
+          <div className="mt-16">
+            <RelatedCars currentCar={car} />
           </div>
         </Container>
         <div id="final-cta">

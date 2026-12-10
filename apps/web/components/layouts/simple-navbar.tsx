@@ -12,7 +12,7 @@ export async function SimpleNavbar() {
   const locale = await getLocale();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
+    <header className="fixed inset-x-0 top-0 z-50 h-[var(--navbar-h)] border-b border-border bg-background">
       <Container className="flex h-16 items-center justify-between">
         <Link
           href={getLocalePathname(locale, "/")}
