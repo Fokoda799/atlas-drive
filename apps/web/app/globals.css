@@ -724,7 +724,7 @@ button {
   }
 }
 
-@media (min-width: 901px) and (max-height: 850px) {
+@media (min-width: 901px) and (max-height: 680px) {
   .car-detail-panel {
     position: static;
   }
