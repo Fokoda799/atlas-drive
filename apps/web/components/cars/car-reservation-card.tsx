@@ -11,13 +11,13 @@ import { analytics } from "@/lib/analytics";
 import { publicCarToAnalyticsItem } from "@/lib/analytics/mappers";
 import { PublicCarDto } from "@/lib/types";
 import { getLocalePathname } from "@/lib/seo/alternates";
-import { DeliveryType } from "@/lib/locations";
+import { DeliveryCitySlug, DeliveryType } from "@/lib/locations";
 import { TrackedContactLink } from "@/components/analytics/tracked-contact-link";
 
 interface CarReservationCardProps {
   car: PublicCarDto;
   pricePerDay: string;
-  initialLocation?: string;
+  initialLocation?: DeliveryCitySlug;
   initialPickupAt?: string;
   initialReturnAt?: string;
   delivery?: DeliveryType;
@@ -112,7 +112,7 @@ export function CarReservationCard({
         variant="summary"
         value={search}
         onChange={setSearch}
-        className="car-detail-search mt-4 rounded-none border border-white/15 bg-transparent shadow-none backdrop-blur-0"
+        className="car-detail-search mt-4 rounded-none border border-white/15 bg-bg shadow-none"
         dateClassName="min-h-12 w-full rounded-none border-white/15 bg-transparent px-3 py-2 text-sm"
         showSearchButton={false}
         hideDatePrompt

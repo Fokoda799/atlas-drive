@@ -1,22 +1,24 @@
+
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarDays, Check, MapPin } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { LocationSelector } from "./location-selector";
 import { RentalDateField } from "@/components/home/rental-date-field";
 import { RentalDateTimeModal } from "@/components/home/rental-date-time-modal";
+import { CityPicker } from "../location/city-picker";
+
 import { cn } from "@/lib/utils";
 import { analytics } from "@/lib/analytics";
 import { AnalyticsUiLocation } from "@/lib/analytics/events";
 import { getLocalePathname } from "@/lib/seo/alternates";
+import type { DeliveryCitySlug } from "@/lib/locations";
 
 export interface RentalSearchState {
-  pickupCity: string | null;
+  pickupCity: DeliveryCitySlug | null;
   pickupAt: string;
   returnAt: string;
 }
@@ -31,29 +33,10 @@ export interface RentalSearchProps {
   buttonClassName?: string;
   showSearchButton?: boolean;
   hideDatePrompt?: boolean;
-  flipLocationSelector?: boolean;
   uiLocation?: AnalyticsUiLocation;
 }
 
 type DateField = "pickup" | "return";
-
-/**
- * Where the portaled location menu should sit, in viewport (`fixed`)
- * coordinates. Only one of `top`/`bottom` is set at a time — `bottom` for
- * the "open upward" case, `top` for the normal "open downward" case.
- */
-interface MenuPosition {
-  top?: number;
-  bottom?: number;
-  left: number;
-  width: number;
-}
-
-// Matches LocationSelector's max height. Used purely to decide whether
-// there's enough room below the field to open downward.
-const LOCATION_MENU_HEIGHT = 300;
-// Gap between the field and the menu — same 0.5rem the old `mt-2`/`mb-2` gave it.
-const MENU_GAP = 8;
 
 export function RentalSearch({
   value,
@@ -65,7 +48,6 @@ export function RentalSearch({
   buttonClassName,
   showSearchButton = true,
   hideDatePrompt = false,
-  flipLocationSelector = false,
   uiLocation = "other",
 }: RentalSearchProps) {
   const router = useRouter();
@@ -78,16 +60,9 @@ export function RentalSearch({
     returnAt: value?.returnAt ?? "",
   });
 
-  const [locationQuery, setLocationQuery] = useState(
-    value?.pickupCity ?? ""
-  );
-
-  const [locationOpen, setLocationOpen] = useState(false);
-  const [menuPosition, setMenuPosition] = useState<MenuPosition | null>(null);
-  const locationFieldRef = useRef<HTMLDivElement>(null);
-
   const [datePicker, setDatePicker] = useState<DateField | null>(null);
 
+  // Synchronize with external state
   useEffect(() => {
     if (!value) return;
 
@@ -96,55 +71,7 @@ export function RentalSearch({
       pickupAt: value.pickupAt ?? "",
       returnAt: value.returnAt ?? "",
     });
-
-    setLocationQuery(value.pickupCity ?? "");
   }, [value?.pickupCity, value?.pickupAt, value?.returnAt]);
-
-  // While the menu is open, keep it anchored to the field if the page
-  // scrolls or the window resizes. `position: fixed` coordinates are
-  // viewport-relative, so without this the menu would drift away from
-  // the input as soon as the page moved under it.
-  useEffect(() => {
-    if (!locationOpen) return;
-
-    function reposition() {
-      setMenuPosition(computeMenuPosition());
-    }
-
-    // `capture: true` so this also fires for scrolling inside a nested
-    // scroll container, not just the window itself.
-    window.addEventListener("scroll", reposition, true);
-    window.addEventListener("resize", reposition);
-
-    return () => {
-      window.removeEventListener("scroll", reposition, true);
-      window.removeEventListener("resize", reposition);
-    };
-  }, [locationOpen]);
-
-  function computeMenuPosition(): MenuPosition | null {
-    const rect = locationFieldRef.current?.getBoundingClientRect();
-    if (!rect) return null;
-
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const spaceAbove = rect.top;
-    const openUpward =
-      flipLocationSelector &&
-      spaceBelow < LOCATION_MENU_HEIGHT &&
-      spaceAbove > spaceBelow;
-
-    return openUpward
-      ? {
-          bottom: window.innerHeight - rect.top + MENU_GAP,
-          left: rect.left,
-          width: rect.width,
-        }
-      : {
-          top: rect.bottom + MENU_GAP,
-          left: rect.left,
-          width: rect.width,
-        };
-  }
 
   function updateState(next: Partial<RentalSearchState>) {
     const updated = {
@@ -156,15 +83,10 @@ export function RentalSearch({
     onChange?.(updated);
   }
 
-  function handleLocationSelect(pickupCity: string) {
-    setLocationQuery(pickupCity);
-    updateState({ pickupCity: pickupCity });
-    setLocationOpen(false);
-  }
-
-  function openLocationSelector() {
-    setMenuPosition(computeMenuPosition());
-    setLocationOpen(true);
+  function handleLocationSelect(city: DeliveryCitySlug) {
+    updateState({
+      pickupCity: city,
+    });
   }
 
   function openDatePicker(field: DateField) {
@@ -175,10 +97,7 @@ export function RentalSearch({
     setDatePicker(null);
   }
 
-  function handleDateChange(
-    field: DateField,
-    value: string
-  ) {
+  function handleDateChange(field: DateField, value: string) {
     if (field === "pickup") {
       updateState({
         pickupAt: value,
@@ -192,11 +111,7 @@ export function RentalSearch({
   }
 
   function handleSearch() {
-    if (
-      !state.pickupCity ||
-      !state.pickupAt ||
-      !state.returnAt
-    ) {
+    if (!state.pickupCity || !state.pickupAt || !state.returnAt) {
       return;
     }
 
@@ -214,14 +129,15 @@ export function RentalSearch({
       ui_location: uiLocation,
     });
 
-    router.push(getLocalePathname(locale, `/cars?${params.toString()}`));
+    router.push(
+      getLocalePathname(locale, `/cars?${params.toString()}`)
+    );
   }
 
   const validDates =
     state.pickupAt &&
     state.returnAt &&
-    new Date(state.returnAt) >
-      new Date(state.pickupAt);
+    new Date(state.returnAt) > new Date(state.pickupAt);
 
   const canSearch = Boolean(
     state.pickupCity &&
@@ -238,69 +154,20 @@ export function RentalSearch({
           className
         )}
       >
-        {/* Location */}
-        <div ref={locationFieldRef} className="relative">
-          <div className="flex h-16 items-center gap-3 px-5">
-            <MapPin
-              size={19}
-              className="shrink-0 text-primary"
-            />
-
-            <input
-              type="text"
-              value={locationQuery}
-              placeholder={t("locationPlaceholder")}
-              aria-label={t("pickupLocationLabel")}
-              onFocus={openLocationSelector}
-              onChange={(event) => {
-                setLocationQuery(event.target.value);
-
-                updateState({
-                  pickupCity: null,
-                });
-
-                openLocationSelector();
-              }}
-              className={cn(
-                "min-w-0 flex-1 bg-transparent text-base font-medium",
-                "text-foreground outline-none",
-                "placeholder:text-muted-foreground",
-                locationClassName
-              )}
-            />
-
-            {state.pickupCity && (
-              <Check
-                size={18}
-                className="shrink-0 text-green-600"
-              />
+        {/* Pickup location */}
+        <div className="p-4">
+          <CityPicker
+            id="rental-pickup-city"
+            value={state.pickupCity}
+            onChange={handleLocationSelect}
+            className={cn(
+              "h-13 w-full rounded-[6px] border-[1.5px] border-border bg-surface px-3 text-base font-semibold text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary",
+              locationClassName
             )}
-          </div>
-          {locationOpen &&
-            menuPosition &&
-            createPortal(
-              <div
-                style={{
-                  position: "fixed",
-                  left: menuPosition.left,
-                  width: menuPosition.width,
-                  ...(menuPosition.top !== undefined
-                    ? { top: menuPosition.top }
-                    : { bottom: menuPosition.bottom }),
-                }}
-                className="z-[60]"
-              >
-                <LocationSelector
-                  query={locationQuery}
-                  onSelect={handleLocationSelect}
-                  onClose={() => setLocationOpen(false)}
-                />
-              </div>,
-              document.body
-            )}
+          />
         </div>
 
-        {/* Dates */}
+        {/* Rental dates */}
         {state.pickupCity && (
           <div className="border-t border-border">
             {!hideDatePrompt && (
@@ -324,9 +191,7 @@ export function RentalSearch({
                 value={state.pickupAt}
                 placeholder={t("selectPickupDate")}
                 className={dateClassName}
-                onClick={() =>
-                  openDatePicker("pickup")
-                }
+                onClick={() => openDatePicker("pickup")}
               />
 
               <RentalDateField
@@ -337,26 +202,20 @@ export function RentalSearch({
                   "border-t border-border sm:border-s",
                   dateClassName
                 )}
-                error={
-                  Boolean(
-                    state.pickupAt &&
-                      state.returnAt &&
-                      !validDates
-                  )
-                }
-                onClick={() =>
-                  openDatePicker("return")
-                }
+                error={Boolean(
+                  state.pickupAt &&
+                    state.returnAt &&
+                    !validDates
+                )}
+                onClick={() => openDatePicker("return")}
               />
             </div>
 
+            {/* Search button */}
             {showSearchButton && (
               <div className="border-t border-border p-4">
                 <Button
-                  className={cn(
-                    "w-full",
-                    buttonClassName
-                  )}
+                  className={cn("w-full", buttonClassName)}
                   disabled={!canSearch}
                   onClick={handleSearch}
                 >
@@ -382,3 +241,4 @@ export function RentalSearch({
     </>
   );
 }
+

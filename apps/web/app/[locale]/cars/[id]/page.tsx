@@ -20,6 +20,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 import { Container } from "@/components/ui/container";
 import { FinalCta } from "@/components/home/final-cta";
 import { LocationFaq } from "@/components/location/location-faq";
+import { DeliveryCitySlug } from "@/lib/locations";
 
 interface CarDetailsPageProps {
   params: Promise<{ locale: string; id: string }>;
@@ -342,7 +343,7 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
               <CarReservationCard
                 car={car}
                 pricePerDay={car.pricePerDay}
-                initialLocation={typeof search.location === "string" ? search.location : typeof search.pickupCity === "string" ? search.pickupCity : undefined}
+                initialLocation={search.pickupCity as DeliveryCitySlug}
                 initialPickupAt={typeof search.pickupAt === "string" ? search.pickupAt : undefined}
                 initialReturnAt={typeof search.returnAt === "string" ? search.returnAt : undefined}
                 delivery={search.delivery === "address" ? "address" : "airport"}

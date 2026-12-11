@@ -13,7 +13,7 @@ import {
   type SelectHTMLAttributes,
   type KeyboardEvent,
 } from "react";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface SelectProps
@@ -330,7 +330,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
               }}
               onKeyDown={handleKeyDown}
               className={cn(
-                "min-h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 pr-10 text-sm text-foreground shadow-sm transition-colors",
+                "min-h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 pe-10 text-sm text-foreground shadow-sm transition-colors",
                 "hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 "disabled:cursor-not-allowed disabled:opacity-50",
                 invalid && "border-destructive focus-visible:ring-destructive",
@@ -366,8 +366,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
               open ? closeOptions(false) : showOptions()
             }
             onKeyDown={handleKeyDown}
-            className={cn(
-              "flex min-h-10 w-full items-center justify-between gap-3 rounded-lg border border-border bg-surface px-3 py-2 text-left text-sm text-foreground shadow-sm transition-colors",
+            className={cn("flex min-h-10 w-full items-center justify-between gap-3 rounded-lg border border-border bg-bg px-3 py-2 text-start text-sm text-fourground shadow-sm transition-colors",
+              
               "hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
               "disabled:cursor-not-allowed disabled:opacity-50",
               invalid && "border-destructive focus-visible:ring-destructive",
@@ -383,10 +383,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
               {selectedOption?.label ?? ""}
             </span>
 
-            <ChevronDown
+            <ChevronRight
               aria-hidden="true"
               className={cn(
-                "size-4 shrink-0 text-muted-foreground transition-transform duration-200",
+                "pointer-events-none absolute inset-e-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground transition-transform duration-200",
                 open && "rotate-180",
               )}
             />

@@ -101,6 +101,7 @@
 
   /* Surfaces */
   --color-background: var(--paper);
+  --color-bg: #121926;
   --color-surface: var(--surface);
   --color-foreground: var(--ink);
   --color-muted: var(--paper);
@@ -315,10 +316,10 @@ button {
   }
 }
 
-.car-detail-search input,
+/* .car-detail-search input,
 .car-detail-search button {
   color: var(--panel-ink) !important;
-}
+} */
 
 .car-detail-search input::placeholder {
   color: var(--panel-muted) !important;

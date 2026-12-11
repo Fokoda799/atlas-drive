@@ -163,6 +163,12 @@ function smoothPath(pts: XY[]): string {
   return d;
 }
 
+function horizontalCityPosition(index: number, isRtl: boolean): XY {
+  const column = index < 3 ? index : 5 - index;
+  const x = ((column + 0.5) / 3) * 100;
+  return [isRtl ? 100 - x : x, index < 3 ? 20 : 100];
+}
+
 const easeInOut = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
@@ -190,11 +196,14 @@ export function RouteSelector({
   const routeMaskId = useId();
   const fadeId = useId();
 
-  const targetIdx = STOPS.findIndex((s) => s.city.slug === selectedCity);
+  const targetIdx =
+    variant === "horizontal"
+      ? DELIVERY_CITIES.findIndex((city) => city.slug === selectedCity)
+      : STOPS.findIndex((s) => s.city.slug === selectedCity);
 
   // Measure where each city sits along the curved path
   useEffect(() => {
-    if (variant !== "map") return;
+    if (variant !== "map" && variant !== "horizontal") return;
     const path = pathRef.current;
     if (!path) return;
     const total = path.getTotalLength();
@@ -204,12 +213,18 @@ export function RouteSelector({
       const p = path.getPointAtLength(l);
       return { l, x: p.x, y: p.y };
     });
+    const stops =
+      variant === "horizontal"
+        ? DELIVERY_CITIES.map((_, index) =>
+            horizontalCityPosition(index, isRtl),
+          )
+        : STOPS.map((stop) => stop.xy);
     setLens(
-      STOPS.map((s) => {
+      stops.map((stop) => {
         let best = samples[0];
         let bd = Infinity;
         for (const sm of samples) {
-          const d = (sm.x - s.xy[0]) ** 2 + (sm.y - s.xy[1]) ** 2;
+          const d = (sm.x - stop[0]) ** 2 + (sm.y - stop[1]) ** 2;
           if (d < bd) {
             bd = d;
             best = sm;
@@ -218,11 +233,17 @@ export function RouteSelector({
         return best.l;
       }),
     );
-  }, [variant]);
+  }, [isRtl, variant]);
 
   // Animate the car along the path
   useEffect(() => {
-    if (variant !== "map" || !lens || targetIdx < 0) return;
+    if (
+      (variant !== "map" && variant !== "horizontal") ||
+      !lens ||
+      targetIdx < 0
+    ) {
+      return;
+    }
     const target = lens[targetIdx];
 
     if (!initialised.current) {
@@ -268,6 +289,8 @@ export function RouteSelector({
     if (lens && path) {
       const p = path.getPointAtLength(dist);
       carPos = [p.x, p.y];
+    } else if (variant === "horizontal") {
+      carPos = horizontalCityPosition(targetIdx, isRtl);
     } else {
       carPos = STOPS[targetIdx].xy;
     }
@@ -284,41 +307,46 @@ export function RouteSelector({
   }, [variant]);
 
   if (variant === "horizontal") {
-    const selectedCityIdx = DELIVERY_CITIES.findIndex(
-      (city) => city.slug === selectedCity,
-    );
-    const markerLeft =
-      selectedCityIdx < 0
-        ? undefined
-        : `${
-            ((isRtl
-              ? DELIVERY_CITIES.length - selectedCityIdx - 0.5
-              : selectedCityIdx + 0.5) /
-              DELIVERY_CITIES.length) *
-            100
-          }%`;
-    const railInset = `${50 / DELIVERY_CITIES.length}%`;
+    const routePath = isRtl
+      ? "M83.333 20 H16.667 C11 20 9 23 9 30 V90 C9 97 11 100 16.667 100 H83.333"
+      : "M16.667 20 H83.333 C89 20 91 23 91 30 V90 C91 97 89 100 83.333 100 H16.667";
 
     return (
-      <fieldset className="min-w-0">
+      <fieldset className="min-w-0" dir={isRtl ? "rtl" : "ltr"}>
         <div className="relative">
-          <div
+          <svg
             aria-hidden="true"
-            className="absolute top-5 h-1 bg-[repeating-linear-gradient(to_right,var(--accent)_0_12px,transparent_12px_24px)]"
-            style={{ left: railInset, right: railInset }}
-          />
-          <div className="relative grid grid-cols-4 gap-1">
-            {DELIVERY_CITIES.map((city) => (
+            className="pointer-events-none absolute inset-0 size-full text-primary"
+            viewBox="0 0 100 160"
+            preserveAspectRatio="none"
+          >
+            <path
+              ref={pathRef}
+              d={routePath}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeDasharray="8 8"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          <div className="relative grid grid-cols-3">
+            {DELIVERY_CITIES.map((city, index) => (
               <button
                 key={city.slug}
                 type="button"
                 aria-pressed={selectedCity === city.slug}
                 onClick={() => onSelectCity(city.slug)}
-                className="flex min-h-11 min-w-0 flex-col items-center gap-1 rounded-md px-1 pb-1 pt-0 text-center text-sm text-secondary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary aria-pressed:font-semibold"
+                style={{
+                  gridColumn: index < 3 ? index + 1 : 6 - index,
+                  gridRow: index < 3 ? 1 : 2,
+                }}
+                className="relative z-10 flex min-h-20 min-w-0 flex-col items-center gap-1 rounded-md px-1 pb-1 pt-0 text-center text-sm text-secondary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary aria-pressed:font-semibold"
               >
                 <span
                   aria-hidden="true"
-                  className={`z-10 flex size-10 items-center justify-center rounded-full border-2 ${
+                  className={`flex size-10 items-center justify-center rounded-full border-2 ${
                     selectedCity === city.slug
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-background"
@@ -328,11 +356,14 @@ export function RouteSelector({
               </button>
             ))}
           </div>
-          {markerLeft && (
+          {carPos && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 z-20 flex size-10 -translate-x-1/2 items-center justify-center rounded-full border-2 border-primary bg-primary text-primary-foreground shadow-lg transition-[left] duration-500 ease-in-out motion-reduce:transition-none"
-              style={{ left: markerLeft }}
+              className="pointer-events-none absolute z-20 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-primary bg-primary text-primary-foreground shadow-lg"
+              style={{
+                left: `${carPos[0]}%`,
+                top: `${(carPos[1] / 160) * 100}%`,
+              }}
             >
               <CarFront aria-hidden="true" size={18} />
             </span>

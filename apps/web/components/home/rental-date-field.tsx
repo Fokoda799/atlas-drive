@@ -45,7 +45,7 @@ export function RentalDateField({
           className="text-primary"
         />
 
-        <span className="text-xs font-medium text-muted-foreground">
+        <span className="text-xs font-medium text-muted-foreground/80 uppercase tracking-wide">
           {label}
         </span>
       </div>
@@ -54,7 +54,7 @@ export function RentalDateField({
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={cn(
-              "text-sm font-semibold text-foreground",
+              "text-sm font-semibold text-muted-foreground hover:text-foreground",
               error && "text-destructive"
             )}
           >
