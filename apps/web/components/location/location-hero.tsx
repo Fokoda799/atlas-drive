@@ -3,12 +3,13 @@ import { RentalSearch } from "@/components/home/rental-search";
 import { LanguageSwitcher } from "../layouts/language-switcher";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { DeliveryCitySlug } from "@/lib/locations";
 
 interface LocationHeroProps {
   eyebrow: string;
   title: string;
   description: string;
-  city?: string;
+  city?: DeliveryCitySlug;
   bg: string;
   locale: string;
 }

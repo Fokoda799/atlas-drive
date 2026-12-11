@@ -11,6 +11,7 @@ import { buildLocaleAlternates, getLocalePathname } from "@/lib/seo/alternates";
 import { buildLocalBusinessJsonLd } from "@/lib/seo/json-ld";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
 import Link from "next/link";
+import { DeliveryCitySlug } from "@/lib/locations";
 
 const PATH = "/location-voiture/casablanca";
 
@@ -95,7 +96,7 @@ export default async function CasablancaLocationPage({ params }: PageProps) {
         </div>
       </div>
 
-      <LocationHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} city={t("hero.location")} locale={locale} bg="casablanca" />
+      <LocationHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} city={t("hero.location") as DeliveryCitySlug} locale={locale} bg="casablanca" />
 
       <LocationSection heading={t("whyRent.heading")}>
         <p>{t("whyRent.paragraph1")}</p>

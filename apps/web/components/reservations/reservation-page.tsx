@@ -14,10 +14,10 @@ import { getCarForReservation, checkReservationAvailability, createReservation }
 import { cn } from "@/lib/utils";
 import { useLoadingOverlay } from "../loading/loading-overlay";
 import { analytics } from "@/lib/analytics";
-import { getDeliveryCity, DeliveryType } from "@/lib/locations";
+import { getDeliveryCity, DeliveryType, DeliveryCitySlug } from "@/lib/locations";
 
 interface ReservationPageSearchParams {
-  pickupCity: string | null;
+  pickupCity: DeliveryCitySlug | null;
   pickupAt: string | null;
   returnAt: string | null;
   delivery: DeliveryType | null;
@@ -44,7 +44,9 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
   const [status, setStatus] = useState<LoadStatus>("ready");
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [pickupLocation, setPickupLocation] = useState(searchParams.pickupCity ?? "");
+  const [pickupLocation, setPickupLocation] = useState<DeliveryCitySlug | null>(
+    searchParams.pickupCity,
+  );
   const [pickupAt, setPickupAt] = useState(searchParams.pickupAt ?? "");
   const [returnAt, setReturnAt] = useState(searchParams.returnAt ?? "");
   const [customer, setCustomer] = useState<CustomerFormValues>({
@@ -138,7 +140,7 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
   }
 
   async function handleSubmit() {
-    if (!car || submitting) return;
+    if (!car || submitting || !pickupLocation) return;
     setSubmitting(true);
     setSubmitError(false);
 
@@ -196,7 +198,7 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
         <ReservationSuccess
           referenceNumber={result.referenceNumber}
           car={car}
-          pickupLocation={pickupLocation}
+          pickupLocation={pickupLocation ?? ""}
           pickupAt={pickupAt}
           returnAt={returnAt}
         />
@@ -236,7 +238,7 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
               pickupLocation={pickupLocation}
               pickupAt={pickupAt}
               returnAt={returnAt}
-              onChangeLocation={(loc) => {
+              onChangeLocation={(loc: DeliveryCitySlug) => {
                 setPickupLocation(loc);
                 setAvailabilityError(null);
               }}
@@ -263,7 +265,7 @@ export function ReservationPage({ searchParams, car }: ReservationPageProps) {
 
          {step > 1 &&( <aside className="xl:sticky xl:top-24 xl:self-start">
             <div className="rounded-2xl border border-border bg-surface p-4 shadow-sm">
-              <ReservationPriceSummary car={car} pickupLocation={pickupLocation} pickupAt={pickupAt} returnAt={returnAt} />
+              <ReservationPriceSummary car={car} pickupLocation={pickupLocation ?? ""} pickupAt={pickupAt} returnAt={returnAt} />
             </div>
           </aside>)}
         </div>

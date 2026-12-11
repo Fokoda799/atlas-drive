@@ -5,13 +5,14 @@ import { Button } from "@/components/ui/button";
 import { RentalSearch, type RentalSearchState } from "@/components/home/rental-search";
 import { calculateRentalDays, calculateEstimatedTotal } from "@/lib/reservation-pricing";
 import { Money } from "@/components/currency/money";
+import { DeliveryCitySlug } from "@/lib/locations";
 
 interface ReservationRentalDetailsProps {
   pricePerDay: string;
-  pickupLocation: string;
+  pickupLocation: DeliveryCitySlug | null;
   pickupAt: string;
   returnAt: string;
-  onChangeLocation: (location: string) => void;
+  onChangeLocation: (location: DeliveryCitySlug) => void;
   onChangePickupAt: (value: string) => void;
   onChangeReturnAt: (value: string) => void;
   onContinue: () => void;
@@ -68,7 +69,6 @@ export function ReservationRentalDetails({
             dateClassName="min-h-[76px] w-full bg-background text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             showSearchButton={false}
             hideDatePrompt={true}
-            flipLocationSelector
           />
         </div>
 

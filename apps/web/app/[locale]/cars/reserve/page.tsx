@@ -4,13 +4,13 @@ import { ReservationPage } from "@/components/reservations/reservation-page";
 import { getCarById } from "@/lib/api/cars";
 import { getCarForReservation } from "@/lib/api/reservations";
 import type { Metadata } from "next";
-import type { DeliveryType } from "@/lib/locations";
+import type { DeliveryCitySlug, DeliveryType } from "@/lib/locations";
 
 interface ReserveRouteProps {
   searchParams: Promise<{
     carId?: string;
-    pickupCity?: string;
-    location?: string;
+    pickupCity?: DeliveryCitySlug;
+    location?: DeliveryCitySlug;
     pickupAt?: string;
     returnAt?: string;
     delivery?: string;

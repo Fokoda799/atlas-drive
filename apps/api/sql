@@ -1,0 +1,16 @@
+mkdir -p recovery-export
+
+TABLES=(
+  CarImage
+)
+
+for table in "${TABLES[@]}"; do
+  echo "Exporting $table..."
+
+  psql "postgresql://neondb_owner:npg_pdAQ0SOgvUo2@ep-noisy-poetry-ay1vy26n-pooler.c-5.us-east-2.aws.neon.tech/atlasdb?sslmode=require&channel_binding=require" \
+    -v ON_ERROR_STOP=1 \
+    -t -A -c \
+    "SELECT COALESCE(json_agg(t), '[]'::json)
+     FROM public.\"$table\" t;" \
+    > "recovery-export/${table}.json"
+done

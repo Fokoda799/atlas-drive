@@ -7,10 +7,11 @@ import { ReservationCar } from "@/lib/types";
 import { CustomerFormValues } from "./reservation-customer-form";
 import { calculateRentalDays, calculateEstimatedTotal } from "@/lib/reservation-pricing";
 import { Money } from "@/components/currency/money";
+import { DeliveryCitySlug } from "@/lib/locations";
 
 interface ReservationReviewProps {
   car: ReservationCar;
-  pickupLocation: string;
+  pickupLocation: DeliveryCitySlug | null;
   pickupAt: string;
   returnAt: string;
   customer: CustomerFormValues;
@@ -110,7 +111,7 @@ export function ReservationReview({
   );
 }
 
-function RowItem({ label, value }: { label: string; value: string }) {
+function RowItem({ label, value }: { label: string; value: DeliveryCitySlug | string | null }) {
   return (
     <div className="flex justify-between gap-4">
       <span className="text-muted-foreground">{label}</span>

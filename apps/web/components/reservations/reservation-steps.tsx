@@ -5,14 +5,15 @@ import { ReservationCarSummary } from "./reservation-car-summary";
 import { ReservationRentalDetails } from "./reservation-rental-summary";
 import { ReservationCustomerForm, CustomerFormValues } from "./reservation-customer-form";
 import { ReservationReview } from "./reservation-review";
+import { DeliveryCitySlug } from "@/lib/locations";
 
 interface ReservationStepsProps {
   step: 1 | 2 | 3 | 4;
   car: ReservationCar;
-  pickupLocation: string;
+  pickupLocation: DeliveryCitySlug | null;
   pickupAt: string;
   returnAt: string;
-  onChangeLocation: (location: string) => void;
+  onChangeLocation: (location: DeliveryCitySlug) => void;
   onChangePickupAt: (value: string) => void;
   onChangeReturnAt: (value: string) => void;
   customer: CustomerFormValues;

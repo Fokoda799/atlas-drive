@@ -15,7 +15,7 @@ import {
   isCityContentSlug,
   type CityPageLocale,
 } from "@/lib/city-content";
-import { DELIVERY_CITIES } from "@/lib/locations";
+import { DELIVERY_CITIES, DeliveryCitySlug } from "@/lib/locations";
 import { buildLocaleAlternates, getLocalePathname } from "@/lib/seo/alternates";
 import { buildLocalBusinessJsonLd } from "@/lib/seo/json-ld";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
@@ -135,7 +135,7 @@ export default async function CityLocationPage({ params }: CityPageProps) {
             <div className="mt-8 max-w-2xl">
               <RentalSearch
                 variant="hero"
-                value={{ pickupCity: city.searchValue }}
+                value={{ pickupCity: city.searchValue as DeliveryCitySlug }}
               />
             </div>
           </div>

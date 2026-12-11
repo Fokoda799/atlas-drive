@@ -11,6 +11,7 @@ import { LocationCta } from "@/components/location/location-cta";
 import { buildLocaleAlternates, getLocalePathname } from "@/lib/seo/alternates";
 import { buildLocalBusinessJsonLd } from "@/lib/seo/json-ld";
 import { SITE_URL, SITE_NAME } from "@/lib/seo/site";
+import { DeliveryCitySlug } from "@/lib/locations";
 
 const PATH = "/location-voiture/marrakech";
 
@@ -83,7 +84,7 @@ export default async function MarrakechLocationPage({ params }: PageProps) {
         </div>
       </div>
 
-      <LocationHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} city={t("hero.location")} locale={locale} bg="marrakech" />
+      <LocationHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} description={t("hero.description")} city={t("hero.location") as DeliveryCitySlug} locale={locale} bg="marrakech" />
 
       <LocationSection heading={t("whyRent.heading")}>
         <p>{t("whyRent.paragraph1")}</p>
