@@ -13,7 +13,7 @@ interface FaqItem {
 interface LocationFaqProps {
   heading: string;
   items: FaqItem[];
-  variant?: "city" | "home";
+  variant?: "city" | "home" | "car";
 }
 
 export function LocationFaq({
@@ -34,6 +34,19 @@ export function LocationFaq({
             ))}
           </div>
         </Container>
+      </section>
+    );
+  } else if (variant === "car") {
+    return (
+      <section id="faq" className="border-t border-border py-16 sm:py-[88px]">
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          {heading}
+        </h2>
+        <div className="border-t border-border mt-5">
+          {items.map((item) => (
+            <FaqDisclosure key={item.question} item={item} home />
+          ))}
+        </div>
       </section>
     );
   }
@@ -80,8 +93,8 @@ function FaqDisclosure({
         <Plus
           aria-hidden="true"
           className={cn(
-            "size-5 shrink-0 text-primary transition-transform duration-300 motion-reduce:transition-none",
-            open && "rotate-45",
+            "size-5 shrink-0 text-foreground  transition-all duration-300 motion-reduce:transition-none",
+            open && "rotate-45 text-primary",
           )}
         />
       </button>

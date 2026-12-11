@@ -19,6 +19,7 @@ import { buildLocaleAlternates, getLocalePathname } from "@/lib/seo/alternates";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 import { Container } from "@/components/ui/container";
 import { FinalCta } from "@/components/home/final-cta";
+import { LocationFaq } from "@/components/location/location-faq";
 
 interface CarDetailsPageProps {
   params: Promise<{ locale: string; id: string }>;
@@ -51,6 +52,8 @@ const ROUTE_STOPS = [
   { slug: "el-jadida", nameKey: "cities.elJadida" },
   { slug: "marrakech", nameKey: "cities.marrakech", airportKey: "airports.marrakechMenara" },
 ] as const;
+
+
 
 const DESCRIPTION_VARIANTS = [
   "description.variant1",
@@ -211,6 +214,11 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
       ? [{ key: "year", label: t("specs.year"), value: String(car.year), icon: "year" as const }]
       : []),
   ];
+
+  const faqItems = ["delivery", "payment", "driver", "photos"].map((key) => ({
+    question: t(`faq.${key}Question`),
+    answer: t(`faq.${key}Answer`),
+  }));
 
   const featureLabels = car.features.map((feature) => t(FEATURE_KEYS[feature]));
   const jsonLd = {
@@ -420,22 +428,11 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
                 </dl>
               </section>
 
-              <section className="mt-12 border-t border-border pt-10" aria-labelledby="faq-heading">
-                <h2 id="faq-heading" className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                  {t("faq.heading", { brand: car.brand, model: car.model })}
-                </h2>
-                <div className="mt-5 border-t border-border">
-                  {(["delivery", "payment", "driver", "photos"] as const).map((key) => (
-                    <details key={key} className="group border-b border-border">
-                      <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 text-start text-lg font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
-                        {t(`faq.${key}Question`)}
-                        <span aria-hidden="true" className="shrink-0 text-2xl font-light text-muted-foreground group-open:text-[var(--accent)]">+</span>
-                      </summary>
-                      <p className="max-w-3xl pb-5 pe-8 leading-relaxed text-muted-foreground">{t(`faq.${key}Answer`)}</p>
-                    </details>
-                  ))}
-                </div>
-              </section>
+              <LocationFaq
+                heading={t("faq.heading", { brand: car.brand, model: car.model })}
+                items={faqItems}
+                variant="car"
+              />
 
             </div>
           </div>
@@ -443,7 +440,7 @@ export default async function CarDetailsPage({ params, searchParams }: CarDetail
             <RelatedCars currentCar={car} />
           </div>
         </Container>
-        <div id="final-cta">
+        <div id="final-cta" className="mt-16">
           <FinalCta />
         </div>
       </main>
