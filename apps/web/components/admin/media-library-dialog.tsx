@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getMediaLibrary, MediaLibraryImage } from "@/lib/api/cars";
+import { ApiError } from "@/lib/api/api-fetch";
 
 interface MediaLibraryDialogProps {
   open: boolean;
@@ -34,8 +35,14 @@ export function MediaLibraryDialog({ open, onClose, onSelect }: MediaLibraryDial
       const page = await getMediaLibrary(nextCursor);
       setImages((prev) => (nextCursor ? [...prev, ...page.images] : page.images));
       setCursor(page.nextCursor);
-    } catch {
-      setError("Couldn't load the media library. Please try again.");
+    } catch (error) {
+      if (error instanceof ApiError) {
+        setError(`${error.message} (HTTP ${error.status}, ${error.code}).`);
+      } else {
+        setError(
+          "Couldn't reach the API while loading the media library. Check that the API service and Cloudinary credentials are configured.",
+        );
+      }
     } finally {
       setLoading(false);
     }
